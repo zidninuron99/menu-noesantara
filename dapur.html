@@ -27,7 +27,7 @@ function bunyi(){if(!audio)return;const o=audio.createOscillator(),g=audio.creat
 const tahap={baru:["dimasak","🍳 Mulai Masak"],dimasak:["siap","✅ Siap Diantar"],siap:["hapus","🛎️ Sudah Diantar"]};
 window.ubah=async(id,s)=>{try{if(s==="hapus")await deleteDoc(doc(db,"pesanan",id));else await updateDoc(doc(db,"pesanan",id),{status:s});}catch(e){alert("Gagal: "+e.message);}};
 onSnapshot(collection(db,"pesanan"),snap=>{
- const list=snap.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status!=="selesai").sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+ const list=snap.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status!=="xxx").sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
  if(!pertama&&list.some(o=>!ids.has(o.id)))bunyi();
  ids=new Set(list.map(o=>o.id));pertama=false;
  document.getElementById("orders").innerHTML=list.length?list.map(o=>{
@@ -38,3 +38,14 @@ onSnapshot(collection(db,"pesanan"),snap=>{
  }).join(""):"Belum ada pesanan";
 },e=>document.getElementById("orders").textContent="Gagal memuat: "+e.message);
 </script></body></html>
+<script>
+let modeRiwayat=false;
+const tombol=document.createElement("div");
+tombol.style.margin="0 0 14px";
+tombol.innerHTML='<button id="tabAktif">Aktif</button> <button id="tabRiwayat">Riwayat</button>';
+document.getElementById("suara").after(tombol);
+function saring(){document.querySelectorAll("#orders .card").forEach(c=>{const selesai=c.querySelector(".badge")&&c.querySelector(".badge").textContent.trim()==="selesai";c.style.display=(modeRiwayat?selesai:!selesai)?"":"none";});}
+document.getElementById("tabAktif").onclick=()=>{modeRiwayat=false;saring();};
+document.getElementById("tabRiwayat").onclick=()=>{modeRiwayat=true;saring();};
+new MutationObserver(saring).observe(document.getElementById("orders"),{childList:true});
+</script>
