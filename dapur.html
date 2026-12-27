@@ -49,3 +49,18 @@ document.getElementById("tabAktif").onclick=()=>{modeRiwayat=false;saring();};
 document.getElementById("tabRiwayat").onclick=()=>{modeRiwayat=true;saring();};
 new MutationObserver(saring).observe(document.getElementById("orders"),{childList:true});
 </script>
+<script>
+let modeTab="aktif";
+let asliHapus=null;
+const tunggu=setInterval(()=>{if(window.hapus&&window.ubah){clearInterval(tunggu);asliHapus=window.hapus;window.hapus=function(id){const c=[...document.querySelectorAll("#orders .card")].find(x=>x.innerHTML.includes("'"+id+"'"));const b=c&&c.querySelector(".badge")?c.querySelector(".badge").textContent.trim():"";if(b==="dihapus"){asliHapus(id);return;}if(confirm("Pindah ke Sampah?")){localStorage.setItem("hapus_"+id,Date.now());window.ubah(id,"dihapus");}};}},500);
+const btnSampah=document.createElement("button");
+btnSampah.textContent="Sampah";
+document.getElementById("tabRiwayat").after(btnSampah);
+function idKartu(c){const m=c.innerHTML.match(/'([^']+)'/);return m?m[1]:"";}
+function saring2(){document.querySelectorAll("#orders .card").forEach(c=>{const b=c.querySelector(".badge")?c.querySelector(".badge").textContent.trim():"";const id=idKartu(c);if(b==="dihapus"){let t=+localStorage.getItem("hapus_"+id);if(!t){t=Date.now();localStorage.setItem("hapus_"+id,t);}if(asliHapus&&Date.now()-t>30*24*60*60*1000){asliHapus(id);return;}if(!c.querySelector(".btnSampah")){c.querySelectorAll("button").forEach(x=>x.style.display="none");const d=document.createElement("div");d.className="btnSampah";d.innerHTML='<button>Pulihkan</button> <button>Hapus permanen</button>';d.children[0].onclick=()=>window.ubah(id,"selesai");d.children[1].onclick=()=>asliHapus(id);c.appendChild(d);}}c.style.display=((modeTab==="aktif"&&b!=="selesai"&&b!=="dihapus")||(modeTab==="riwayat"&&b==="selesai")||(modeTab==="sampah"&&b==="dihapus"))?"":"none";});}
+document.getElementById("tabAktif").addEventListener("click",()=>{modeTab="aktif";saring2();});
+document.getElementById("tabRiwayat").addEventListener("click",()=>{modeTab="riwayat";saring2();});
+btnSampah.onclick=()=>{modeTab="sampah";saring2();};
+new MutationObserver(saring2).observe(document.getElementById("orders"),{childList:true});
+saring2();
+</script>
