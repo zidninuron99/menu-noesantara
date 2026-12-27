@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dapur Noesantara</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#faf6f0;color:#3b2a1e}
+header{background:#3b2a1e;color:#f5e6c8;padding:18px;text-align:center}
+main{max-width:620px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:15px;width:100%}
+.badge{float:right;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.harga{color:#8a5a2b;font-weight:700}.kecil{color:#777;font-size:13px}
+#suara{background:#c9962e;margin-bottom:14px}.selesai{opacity:.55}
+</style></head><body>
+<header><h2>🍳 Dapur Noesantara</h2><p>Pesanan masuk langsung nongol di sini</p></header>
+<main><button id="suara">🔔 Tap sekali buat aktifkan bunyi</button><div id="orders">Memuat...</div></main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,onSnapshot,doc,updateDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCR6Vyc7AJ4j9pmsakxCalC9U6-2F4Rzao",authDomain:"caffe-and-resto-noesantara.firebaseapp.com",projectId:"caffe-and-resto-noesantara",storageBucket:"caffe-and-resto-noesantara.firebasestorage.app",messagingSenderId:"164034575117",appId:"1:164034575117:web:15d7737da5349a2c174e44"});
+const db=getFirestore(app),rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+let audio=null,pertama=true,ids=new Set();
+document.getElementById("suara").onclick=e=>{audio=new(window.AudioContext||window.webkitAudioContext)();e.target.textContent="🔔 Bunyi aktif";bunyi();};
+function bunyi(){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=880;g.gain.value=.25;o.start();o.stop(audio.currentTime+.5);if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+const tahap={baru:["dimasak","🍳 Mulai Masak"],dimasak:["siap","✅ Siap Diantar"],siap:["selesai","🛎️ Sudah Diantar"]};
+window.ubah=(id,s)=>updateDoc(doc(db,"pesanan",id),{status:s});
+onSnapshot(collection(db,"pesanan"),snap=>{
+ const list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((a.status==="selesai")-(b.status==="selesai"))||((a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)));
+ if(!pertama&&list.some(o=>!ids.has(o.id)))bunyi();
+ ids=new Set(list.map(o=>o.id));pertama=false;
+ document.getElementById("orders").innerHTML=list.length?list.map(o=>{
+  const isi=o.items||o.item||[],st=o.status||"baru";
+  const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
+  const cat=o.catatan||o.note||"";
+  return `<div class="card ${st==="selesai"?"selesai":""}"><span class="badge">${st}</span><b>Meja ${o.meja} - ${o.nama}</b> <span class="kecil">${jam}</span><br>${isi.map(i=>i.nama+" x"+i.jumlah).join("<br>")}${cat?`<br>📝 ${cat}`:""}<br><span class="harga">${rp(o.total)}</span>${tahap[st]?`<br><br><button onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`;
+ }).join(""):"Belum ada pesanan";
+},e=>document.getElementById("orders").textContent="Gagal memuat: "+e.message);
+</script></body></html>
