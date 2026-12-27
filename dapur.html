@@ -9,7 +9,7 @@ main{max-width:620px;margin:auto;padding:16px}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
 button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:15px;width:100%}
 .badge{float:right;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
-.harga{color:#8a5a2b;font-weight:700}.kecil{color:#777;font-size:13px}
+.harga{color:#8a5a2b;font-weight:700}.jam{font-size:16px;color:#8a5a2b}
 #suara{background:#c9962e;margin-bottom:14px}.selesai{opacity:.55}
 </style></head><body>
 <header><h2>🍳 Dapur Noesantara</h2><p>Pesanan masuk langsung nongol di sini</p></header>
@@ -30,9 +30,9 @@ onSnapshot(collection(db,"pesanan"),snap=>{
  ids=new Set(list.map(o=>o.id));pertama=false;
  document.getElementById("orders").innerHTML=list.length?list.map(o=>{
   const isi=o.items||o.item||[],st=o.status||"baru";
-  const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
+  const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
   const cat=o.catatan||o.note||"";
-  return `<div class="card ${st==="selesai"?"selesai":""}"><span class="badge">${st}</span><b>Meja ${o.meja} - ${o.nama}</b> <span class="kecil">${jam}</span><br>${isi.map(i=>i.nama+" x"+i.jumlah).join("<br>")}${cat?`<br>📝 ${cat}`:""}<br><span class="harga">${rp(o.total)}</span>${tahap[st]?`<br><br><button onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`;
+  return `<div class="card ${st==="selesai"?"selesai":""}"><span class="badge">${st}</span><b>Meja ${o.meja} - ${o.nama}</b><br><span class="jam">🕐 Jam masuk: <b>${jam}</b></span><br>${isi.map(i=>i.nama+" x"+i.jumlah).join("<br>")}${cat?`<br>📝 ${cat}`:""}<br><span class="harga">${rp(o.total)}</span>${tahap[st]?`<br><br><button onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`;
  }).join(""):"Belum ada pesanan";
 },e=>document.getElementById("orders").textContent="Gagal memuat: "+e.message);
 </script></body></html>
