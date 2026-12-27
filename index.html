@@ -4,14 +4,17 @@
 <title>Caffe & Resto Noesantara</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#faf6f0;color:#3b2a1e}
-header{background:#3b2a1e;color:#f5e6c8;padding:20px;text-align:center;position:relative}
+header{background:#3b2a1e;color:#f5e6c8;padding:52px 16px 20px;text-align:center;position:relative}
 header h1{margin:0;font-size:22px}
 main{max-width:620px;margin:auto;padding:16px}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
-input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px;background:#fff}
+input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px;background:#fff}
 .harga{color:#8a5a2b;font-weight:700}
+.catatan{color:#8a7a68;font-size:14px}
+.foto{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}
+.fotoBesar{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px}
 #kirim{width:100%;padding:14px;font-size:17px;background:#c9962e}
 .qty{display:flex;gap:8px;align-items:center}.qty button{padding:6px 12px}
 .chip{background:#e8dcc8;color:#3b2a1e;margin:0 6px 12px 0}.chip.aktif{background:#8a5a2b;color:#fff}
@@ -58,6 +61,8 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;bor
 <input id="menuBaruNama" placeholder="Nama menu">
 <input id="menuBaruHarga" placeholder="Harga, contoh: 15000" inputmode="numeric">
 <input id="menuBaruKategori" placeholder="Kategori, contoh: Makanan">
+<input id="menuBaruCatatan" placeholder="Catatan menu, contoh: pedas, pakai telur">
+<label>Foto menu</label><input id="menuBaruFoto" type="file" accept="image/*">
 <button id="btnTambahMenu" class="lebar">➕ Tambah Menu</button>
 <p id="menuStatus"></p><h3>Daftar Menu</h3><div id="daftarMenu"></div>
 </div>
@@ -72,6 +77,23 @@ const db=getFirestore(app),auth=getAuth(app);
 const $=id=>document.getElementById(id);
 const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fotoAman=f=>typeof f==="string"&&(f.startsWith("data:image/")||f.startsWith("https://"))?f:"";
+
+function kecilkanFoto(file){
+ return new Promise((resolve,reject)=>{
+  if(!file)return resolve("");
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   const skala=Math.min(1,700/Math.max(img.width,img.height));
+   const c=document.createElement("canvas");
+   c.width=Math.round(img.width*skala);c.height=Math.round(img.height*skala);
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   URL.revokeObjectURL(url);
+   resolve(c.toDataURL("image/jpeg",0.72));
+  };
+  img.onerror=reject;img.src=url;
+ });
+}
 
 // ===== MENU PELANGGAN =====
 const mejaParam=new URLSearchParams(location.search).get("meja");
@@ -90,8 +112,9 @@ function renderMenu(){
  const q=$("cari").value.toLowerCase(),el=$("menu");el.innerHTML="";
  semuaMenu.filter(m=>(katAktif==="Semua"||m.kategori===katAktif)&&String(m.nama||"").toLowerCase().includes(q)).forEach(m=>{
   const harga=Number(m.harga)||0,div=document.createElement("div");
+  const foto=fotoAman(m.foto),cat=m.catatan||m.deskripsi||"";
   div.className="card row";
-  div.innerHTML=`<div><b>${esc(m.nama)}</b><br><span class="harga">${rp(harga)}</span></div><div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
+  div.innerHTML=`<div class="row" style="justify-content:flex-start">${foto?`<img class="foto" src="${foto}" alt="">`:""}<div><b>${esc(m.nama)}</b>${cat?`<br><span class="catatan">${esc(cat)}</span>`:""}<br><span class="harga">${rp(harga)}</span></div></div><div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
   const[minus,jml,plus]=div.querySelectorAll("button,span");
   const ubah=d=>{cart[m.id]=cart[m.id]||{nama:m.nama,harga,jumlah:0};cart[m.id].harga=harga;cart[m.id].jumlah=Math.max(0,cart[m.id].jumlah+d);jml.textContent=cart[m.id].jumlah;renderCart();};
   minus.onclick=()=>ubah(-1);plus.onclick=()=>ubah(1);el.appendChild(div);
@@ -136,8 +159,8 @@ onAuthStateChanged(auth,user=>{
 });
 
 // ===== TAB =====
-$("tabPesanan").onclick=()=>{panel(true);};
-$("tabMenu").onclick=()=>{panel(false);};
+$("tabPesanan").onclick=()=>panel(true);
+$("tabMenu").onclick=()=>panel(false);
 function panel(pesanan){
  $("panelPesanan").style.display=pesanan?"block":"none";
  $("panelMenu").style.display=pesanan?"none":"block";
@@ -170,27 +193,38 @@ function mulaiDengarPesanan(){
 // ===== ATUR MENU =====
 function renderDaftarMenu(){
  const el=$("daftarMenu");if(!el)return;
- el.innerHTML=semuaMenu.length?semuaMenu.map(m=>`
- <div class="card">
- <label>Nama menu</label><input id="nama-${m.id}" value="${esc(m.nama)}">
- <label>Harga</label><input id="harga-${m.id}" value="${Number(m.harga)||0}" inputmode="numeric">
- <label>Kategori</label><input id="kat-${m.id}" value="${esc(m.kategori||"")}">
- <div class="row"><button onclick="simpanMenu('${m.id}')">💾 Simpan</button>
- <button class="hapus" onclick="hapusMenu('${m.id}')">🗑️ Hapus</button></div></div>`).join(""):"Belum ada menu";
+ el.innerHTML=semuaMenu.length?semuaMenu.map(m=>{
+  const foto=fotoAman(m.foto);
+  return `<div class="card">
+  ${foto?`<img class="fotoBesar" src="${foto}" alt="">`:""}
+  <label>Nama menu</label><input id="nama-${m.id}" value="${esc(m.nama)}">
+  <label>Harga</label><input id="harga-${m.id}" value="${Number(m.harga)||0}" inputmode="numeric">
+  <label>Kategori</label><input id="kat-${m.id}" value="${esc(m.kategori||"")}">
+  <label>Catatan menu</label><input id="catmenu-${m.id}" value="${esc(m.catatan||m.deskripsi||"")}" placeholder="Contoh: pedas, pakai telur">
+  <label>Ganti foto</label><input id="foto-${m.id}" type="file" accept="image/*">
+  <div class="row"><button onclick="simpanMenu('${m.id}')">💾 Simpan</button>
+  <button class="hapus" onclick="hapusMenu('${m.id}')">🗑️ Hapus</button></div></div>`;
+ }).join(""):"Belum ada menu";
 }
 window.simpanMenu=async id=>{
+ $("menuStatus").textContent="Menyimpan...";
  try{
-  await updateDoc(doc(db,"menu",id),{nama:$("nama-"+id).value.trim(),harga:Number($("harga-"+id).value)||0,kategori:$("kat-"+id).value.trim()});
+  const data={nama:$("nama-"+id).value.trim(),harga:Number($("harga-"+id).value)||0,kategori:$("kat-"+id).value.trim(),catatan:$("catmenu-"+id).value.trim()};
+  const file=$("foto-"+id).files[0];
+  if(file)data.foto=await kecilkanFoto(file);
+  await updateDoc(doc(db,"menu",id),data);
   $("menuStatus").textContent="✅ Menu tersimpan";
  }catch(e){$("menuStatus").textContent="Gagal simpan: "+e.message;}
 };
 window.hapusMenu=id=>{if(confirm("Hapus menu ini?"))deleteDoc(doc(db,"menu",id));};
 $("btnTambahMenu").onclick=async()=>{
- const nama=$("menuBaruNama").value.trim(),harga=Number($("menuBaruHarga").value)||0,kategori=$("menuBaruKategori").value.trim();
+ const nama=$("menuBaruNama").value.trim(),harga=Number($("menuBaruHarga").value)||0;
  if(!nama||!harga){$("menuStatus").textContent="Isi nama dan harga menu dulu ya";return;}
+ $("menuStatus").textContent="Menambah...";
  try{
-  await addDoc(collection(db,"menu"),{nama,harga,kategori});
-  $("menuBaruNama").value="";$("menuBaruHarga").value="";$("menuBaruKategori").value="";
+  const foto=await kecilkanFoto($("menuBaruFoto").files[0]);
+  await addDoc(collection(db,"menu"),{nama,harga,kategori:$("menuBaruKategori").value.trim(),catatan:$("menuBaruCatatan").value.trim(),foto});
+  $("menuBaruNama").value="";$("menuBaruHarga").value="";$("menuBaruKategori").value="";$("menuBaruCatatan").value="";$("menuBaruFoto").value="";
   $("menuStatus").textContent="✅ Menu ditambahkan";
  }catch(e){$("menuStatus").textContent="Gagal tambah: "+e.message;}
 };
