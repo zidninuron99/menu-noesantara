@@ -34,7 +34,7 @@ onSnapshot(collection(db,"pesanan"),snap=>{
   const isi=o.items||o.item||[],st=o.status||"baru";
   const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
   const cat=o.catatan||o.note||"";
-  return `<div class="card"><span class="badge">${st}</span><b>Meja ${o.meja} - ${o.nama}</b><br><span class="jam">🕐 Jam masuk: <b>${jam}</b></span><br>${isi.map(i=>i.nama+" x"+i.jumlah).join("<br>")}${cat?`<br>📝 ${cat}`:""}<br><span class="harga">${rp(o.total)}</span>${tahap[st]?`<br><br><button onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`;
+  return `<div class="card"><span class="badge">${st}</span><b>Meja ${o.meja} - ${o.nama}</b><br><span class="jam">🕐 Jam masuk: <b>${jam}</b></span><br>${isi.map(i=>i.nama+" x"+i.jumlah).join("<br>")}${cat?`<br>📝 ${cat}`:""}<br><span class="harga">${rp(o.total)}</span>${tahap[st]?`<br><br><button onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`; 
  }).join(""):"Belum ada pesanan";
 },e=>document.getElementById("orders").textContent="Gagal memuat: "+e.message);
 </script></body></html>
