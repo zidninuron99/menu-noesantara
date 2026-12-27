@@ -6,7 +6,7 @@
 body{font-family:system-ui,sans-serif;margin:0;background:#faf6f0;color:#3b2a1e}
 header{background:#3b2a1e;color:#f5e6c8;padding:18px;text-align:center;position:relative}
 header h1{margin:0;font-size:21px}header p{margin:6px 0 0}
-#btnDapur{position:absolute;right:12px;top:14px;background:#c9962e;padding:8px 12px}
+#btnDapur{display:none;position:absolute;right:12px;top:14px;background:#c9962e;padding:8px 12px}
 main{max-width:620px;margin:auto;padding:16px}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
 .menuCard{display:flex;gap:12px;align-items:center}
@@ -140,9 +140,10 @@ if(mejaParam)$("meja").value=mejaParam;
 $("btnDapur").onclick=()=>{$("pelanggan").style.display="none";$("btnDapur").style.display="none";
  $("sub").textContent="Halaman dapur";
  if(auth.currentUser)$("dapur").style.display="block";else $("login").style.display="block";};
+if(new URLSearchParams(location.search).get("dapur")==="1"||location.hash==="#dapur")$("btnDapur").click();
 $("btnLogin").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
  catch(e){$("loginStatus").textContent="Gagal masuk, cek email dan passwordnya ya";}};
-$("btnKeluar").onclick=()=>signOut(auth).then(()=>location.reload());
+$("btnKeluar").onclick=()=>signOut(auth).then(()=>location.href=location.pathname);
 onAuthStateChanged(auth,u=>{if(u&&$("pelanggan").style.display==="none"){
  $("login").style.display="none";$("dapur").style.display="block";}});
 function gantiTab(menu){$("halPesanan").style.display=menu?"none":"block";
