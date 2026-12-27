@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caffe & Resto Noesantara</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#faf6f0;color:#3b2a1e}
+header{background:#3b2a1e;color:#f5e6c8;padding:20px;text-align:center}
+header h1{margin:0;font-size:22px}
+main{max-width:560px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px}
+.harga{color:#8a5a2b;font-weight:700}
+#kirim{width:100%;padding:14px;font-size:17px;background:#c9962e}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{padding:6px 12px}
+.chip{background:#e8dcc8;color:#3b2a1e;margin:0 6px 12px 0}
+.chip.aktif{background:#8a5a2b;color:#fff}
+.badge{background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>☕ Caffe & Resto Noesantara</h1><p id="sub">Pilih menu, kami antar ke mejamu</p></header>
+<main>
+<div id="pelanggan">
+<input id="cari" placeholder="🔍 Cari menu...">
+<div id="kategori"></div>
+<div id="menu">Memuat menu...</div>
+<h3>Pesananmu</h3>
+<div id="keranjang">Belum ada menu dipilih</div>
+<p><b>Total: <span id="total">Rp0</span></b></p>
+<label>Nama</label><input id="nama" placeholder="Nama kamu">
+<label>Nomor meja</label><input id="meja" placeholder="Contoh: 5" inputmode="numeric">
+<button id="kirim">Kirim Pesanan</button>
+<p id="status"></p>
+</div>
+<div id="dapur" style="display:none"><h3>Pesanan Masuk</h3><div id="orders">Memuat...</div></div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,getDocs,addDoc,onSnapshot,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCR6Vyc7AJ4j9pmsakxCalC9U6-2F4Rzao",authDomain:"caffe-and-resto-noesantara.firebaseapp.com",projectId:"caffe-and-resto-noesantara",storageBucket:"caffe-and-resto-noesantara.firebasestorage.app",messagingSenderId:"164034575117",appId:"1:164034575117:web:15d7737da5349a2c174e44"});
+const db=getFirestore(app);
+const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+if(location.hash==="#dapur"){
+  document.getElementById("pelanggan").style.display="none";
+  document.getElementById("dapur").style.display="block";
+  document.getElementById("sub").textContent="Halaman dapur";
+  onSnapshot(collection(db,"pesanan"),snap=>{
+    const list=snap.docs.map(d=>({id:d.id,...d.data()}))
+      .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    document.getElementById("orders").innerHTML=list.length?list.map(o=>{
+      const isi=o.items||o.item||[];
+      return `<div class="card"><div><b>Meja ${o.meja} - ${o.nama}</b><br>${isi.map(i=>i.nama+" x"+i.jumlah).join("<br>")}<br><span class="harga">${rp(o.total)}</span></div><div style="text-align:right"><span class="badge">${o.status||"baru"}</span><br><br>${o.status!=="selesai"?`<button onclick="selesai('${o.id}')">Selesai</button>`:""}</div></div>`;
+    }).join(""):"Belum ada pesanan";
+  },e=>{document.getElementById("orders").textContent="Gagal memuat: "+e.message;});
+  window.selesai=id=>updateDoc(doc(db,"pesanan",id),{status:"selesai"});
+}else{
+  const mejaParam=new URLSearchParams(location.search).get("meja");
+  if(mejaParam)document.getElementById("meja").value=mejaParam;
+  const cart={};let semuaMenu=[],katAktif="Semua";
+  const snap=await getDocs(collection(db,"menu"));
+  snap.forEach(d=>semuaMenu.push({id:d.id,...d.data()}));
+  const kats=["Semua",...new Set(semuaMenu.map(m=>m.kategori).filter(Boolean))];
+  const katEl=document.getElementById("kategori");
+  function renderKat(){katEl.innerHTML=kats.map(k=>`<button class="chip ${k===katAktif?"aktif":""}" data-k="${k}">${k}</button>`).join("");
+    katEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{katAktif=b.dataset.k;renderKat();renderMenu();});}
+  function renderMenu(){
+    const q=document.getElementById("cari").value.toLowerCase();
+    const menuEl=document.getElementById("menu");menuEl.innerHTML="";
+    semuaMenu.filter(m=>(katAktif==="Semua"||m.kategori===katAktif)&&m.nama.toLowerCase().includes(q)).forEach(m=>{
+      const harga=Number(m.harga)||0;
+      const div=document.createElement("div");div.className="card";
+      div.innerHTML=`<div><b>${m.nama}</b><br><span class="harga">${rp(harga)}</span></div><div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
+      const [minus,jml,plus]=div.querySelectorAll("button,span");
+      const ubah=delta=>{cart[m.id]=cart[m.id]||{nama:m.nama,harga,jumlah:0};cart[m.id].jumlah=Math.max(0,cart[m.id].jumlah+delta);jml.textContent=cart[m.id].jumlah;render();};
+      minus.onclick=()=>ubah(-1);plus.onclick=()=>ubah(1);
+      menuEl.appendChild(div);
+    });
+    if(!menuEl.children.length)menuEl.textContent="Menu tidak ditemukan";
+  }
+  document.getElementById("cari").oninput=renderMenu;
+  renderKat();renderMenu();
+  function render(){
+    const items=Object.values(cart).filter(i=>i.jumlah>0);
+    document.getElementById("keranjang").innerHTML=items.length?items.map(i=>`${i.nama} x${i.jumlah} = ${rp(i.harga*i.jumlah)}`).join("<br>"):"Belum ada menu dipilih";
+    document.getElementById("total").textContent=rp(items.reduce((s,i)=>s+i.harga*i.jumlah,0));
+  }
+  document.getElementById("kirim").onclick=async()=>{
+    const items=Object.values(cart).filter(i=>i.jumlah>0);
+    const nama=document.getElementById("nama").value.trim();
+    const meja=document.getElementById("meja").value.trim();
+    const st=document.getElementById("status");
+    if(!items.length||!nama||!meja){st.textContent="Pilih menu, isi nama dan nomor meja dulu ya";return;}
+    st.textContent="Mengirim...";
+    try{
+      await addDoc(collection(db,"pesanan"),{nama,meja,items,item:items,total:items.reduce((s,i)=>s+i.harga*i.jumlah,0),status:"baru",createdAt:serverTimestamp()});
+      st.textContent="✅ Pesanan terkirim, ditunggu ya!";
+    }catch(e){st.textContent="Gagal kirim: "+e.message;}
+  };
+}
+</script>
+</body>
+</html>
