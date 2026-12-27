@@ -74,7 +74,7 @@ if(location.hash==="#dapur"){
       const harga=Number(m.harga)||0;
       const div=document.createElement("div");div.className="card";
       div.innerHTML=`<div><b>${m.nama}</b><br><span class="harga">${rp(harga)}</span></div><div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
-      const [minus,jml,plus]=div.querySelectorAll("button,span");
+      const [harga,minus,jml,plus]=div.querySelectorAll("button,span");
       const ubah=delta=>{cart[m.id]=cart[m.id]||{nama:m.nama,harga,jumlah:0};cart[m.id].jumlah=Math.max(0,cart[m.id].jumlah+delta);jml.textContent=cart[m.id].jumlah;render();};
       minus.onclick=()=>ubah(-1);plus.onclick=()=>ubah(1);
       menuEl.appendChild(div);
