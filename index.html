@@ -4,24 +4,24 @@
 <title>Caffe & Resto Noesantara</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#faf6f0;color:#3b2a1e}
-header{background:#3b2a1e;color:#f5e6c8;padding:52px 16px 20px;text-align:center;position:relative}
-header h1{margin:0;font-size:22px}
+header{background:#3b2a1e;color:#f5e6c8;padding:18px;text-align:center;position:relative}
+header h1{margin:0;font-size:21px}header p{margin:6px 0 0}
+#btnDapur{position:absolute;right:12px;top:14px;background:#c9962e;padding:8px 12px}
 main{max-width:620px;margin:auto;padding:16px}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.menuCard{display:flex;gap:12px;align-items:center}
+.foto{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.ikon{width:64px;height:64px;border-radius:12px;background:#f0e2c8;display:flex;align-items:center;justify-content:center;font-size:32px;flex:none}
+.catatan{color:#7a6a58;font-size:14px}
 button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
-input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px;background:#fff}
+input,select{width:100%;padding:11px;margin:5px 0 10px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px;background:#fff}
 .harga{color:#8a5a2b;font-weight:700}
-.catatan{color:#8a7a68;font-size:14px}
-.foto{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}
-.fotoBesar{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px}
-#kirim{width:100%;padding:14px;font-size:17px;background:#c9962e}
-.qty{display:flex;gap:8px;align-items:center}.qty button{padding:6px 12px}
+.qty{margin-left:auto;display:flex;gap:8px;align-items:center}.qty button{padding:6px 12px}
 .chip{background:#e8dcc8;color:#3b2a1e;margin:0 6px 12px 0}.chip.aktif{background:#8a5a2b;color:#fff}
 .badge{float:right;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
-#btnDapur{position:absolute;right:12px;top:12px;background:transparent;border:1px solid #f5e6c8;color:#f5e6c8;padding:6px 10px;font-size:13px}
-.tab{flex:1;background:#e8dcc8;color:#3b2a1e}.tab.aktif{background:#8a5a2b;color:#fff}
-.selesai{opacity:.55}.hapus{background:#b03a2e}.lebar{width:100%}
+#kirim,#btnAuto{width:100%;padding:14px;font-size:16px;background:#c9962e;margin-bottom:12px}
+.tab{background:#e8dcc8;color:#3b2a1e;margin:0 6px 14px 0}.tab.aktif{background:#8a5a2b;color:#fff}
+.selesai{opacity:.55}.jam{color:#8a5a2b}
 </style></head><body>
 <header><h1>☕ Caffe & Resto Noesantara</h1><p id="sub">Pilih menu, kami antar ke mejamu</p>
 <button id="btnDapur">🔒 Dapur</button></header>
@@ -33,199 +33,182 @@ input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-rad
 <p><b>Total: <span id="total">Rp0</span></b></p>
 <label>Nama</label><input id="nama" placeholder="Nama kamu">
 <label>Nomor meja</label><input id="meja" placeholder="Contoh: 5" inputmode="numeric">
-<label>Catatan</label><input id="catatan" placeholder="Contoh: tidak pedas">
+<label>Catatan pesanan</label><input id="catatanPesanan" placeholder="Contoh: nggak pedas">
 <button id="kirim">Kirim Pesanan</button><p id="status"></p>
 </div>
 
-<div id="login" style="display:none">
+<div id="login" style="display:none"><div class="card">
 <h3>🔒 Login Dapur</h3>
-<label>Email dapur</label><input id="email" type="email" placeholder="Email dapur">
-<label>Password</label><input id="password" type="password" placeholder="Password dapur">
-<button id="btnLogin" class="lebar">Masuk</button>
-<p id="loginStatus"></p>
-<button id="btnBalik" class="chip">← Balik ke menu</button>
-</div>
+<label>Email</label><input id="email" type="email">
+<label>Password</label><input id="password" type="password">
+<button id="btnLogin" style="width:100%">Masuk</button><p id="loginStatus"></p>
+</div></div>
 
 <div id="dapur" style="display:none">
-<div class="row" style="margin-bottom:12px">
 <button class="tab aktif" id="tabPesanan">🍳 Pesanan</button>
 <button class="tab" id="tabMenu">📋 Menu</button>
-<button id="btnLogout">Keluar</button></div>
-
-<div id="panelPesanan">
-<button id="suara" class="lebar" style="background:#c9962e;margin-bottom:14px">🔔 Tap sekali buat aktifkan bunyi</button>
-<div id="orders">Memuat...</div></div>
-
-<div id="panelMenu" style="display:none">
-<h3>Tambah Menu Baru</h3>
-<input id="menuBaruNama" placeholder="Nama menu">
-<input id="menuBaruHarga" placeholder="Harga, contoh: 15000" inputmode="numeric">
-<input id="menuBaruKategori" placeholder="Kategori, contoh: Makanan">
-<input id="menuBaruCatatan" placeholder="Catatan menu, contoh: pedas, pakai telur">
-<label>Foto menu</label><input id="menuBaruFoto" type="file" accept="image/*">
-<button id="btnTambahMenu" class="lebar">➕ Tambah Menu</button>
-<p id="menuStatus"></p><h3>Daftar Menu</h3><div id="daftarMenu"></div>
-</div>
-</div>
+<button class="tab" id="btnKeluar">Keluar</button>
+<div id="halPesanan"><div id="orders">Memuat...</div></div>
+<div id="halMenu" style="display:none">
+<button id="btnAuto">✨ Isi catatan otomatis</button>
+<div class="card"><h3>Tambah Menu</h3>
+<label>Nama menu</label><input id="mNama">
+<label>Harga</label><input id="mHarga" inputmode="numeric">
+<label>Kategori</label><input id="mKategori" placeholder="Contoh: Minuman">
+<label>Catatan menu</label><input id="mCatatan">
+<label>Foto menu</label><input id="mFoto" type="file" accept="image/*">
+<button id="btnTambah" style="width:100%">Tambah Menu</button><p id="menuStatus"></p></div>
+<h3>Daftar Menu</h3><div id="daftarMenu">Memuat...</div>
+</div></div>
 </main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,addDoc,onSnapshot,doc,updateDoc,deleteDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,addDoc,onSnapshot,doc,updateDoc,deleteDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyCR6Vyc7AJ4j9pmsakxCalC9U6-2F4Rzao",authDomain:"caffe-and-resto-noesantara.firebaseapp.com",projectId:"caffe-and-resto-noesantara",storageBucket:"caffe-and-resto-noesantara.firebasestorage.app",messagingSenderId:"164034575117",appId:"1:164034575117:web:15d7737da5349a2c174e44"});
 const db=getFirestore(app),auth=getAuth(app);
 const $=id=>document.getElementById(id);
 const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fotoAman=f=>typeof f==="string"&&(f.startsWith("data:image/")||f.startsWith("https://"))?f:"";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let semuaMenu=[],katAktif="Semua";const cart={};
 
-function kecilkanFoto(file){
- return new Promise((resolve,reject)=>{
-  if(!file)return resolve("");
-  const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{
-   const skala=Math.min(1,700/Math.max(img.width,img.height));
-   const c=document.createElement("canvas");
-   c.width=Math.round(img.width*skala);c.height=Math.round(img.height*skala);
-   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-   URL.revokeObjectURL(url);
-   resolve(c.toDataURL("image/jpeg",0.72));
-  };
-  img.onerror=reject;img.src=url;
- });
-}
+function ikon(m){const t=(m.nama+" "+(m.kategori||"")).toLowerCase();
+ if(/kopi|coffee|espresso|latte/.test(t))return"☕";
+ if(/teh|wedang|jahe|susu|coklat|jus|es |minum/.test(t))return"🥤";
+ if(/mie|bakmi/.test(t))return"🍜";
+ if(/ayam/.test(t))return"🍗";
+ if(/ikan|lele|nila|gurame/.test(t))return"🐟";
+ if(/sate/.test(t))return"🍢";
+ if(/nasi|paket/.test(t))return"🍛";
+ if(/goreng|kentang|snack|camilan/.test(t))return"🍟";
+ if(/roti|kue|dessert|puding/.test(t))return"🍰";
+ return"🍽️";}
+function catatanOtomatis(m){const t=m.nama.toLowerCase();
+ if(t.includes("wedang"))return"hangat, rempah-rempah";
+ if(t.includes("jahe"))return"hangat, pedas jahe";
+ if(/kopi|coffee/.test(t))return"disajikan panas / dingin";
+ if(t.includes("teh"))return"segar, manisnya pas";
+ if(t.includes("jus"))return"buah segar, diblender dadakan";
+ if(t.includes("susu"))return"gurih dan creamy";
+ if(t.includes("coklat"))return"manis coklat, creamy";
+ if(t.startsWith("es ")||t.includes(" es "))return"dingin dan menyegarkan";
+ if(t.includes("mie"))return"bumbu gurih, dimasak dadakan";
+ if(t.includes("ayam"))return"ayam gurih, sambalnya mantap";
+ if(/ikan|lele|nila|gurame/.test(t))return"ikan segar, gurihnya pas";
+ if(t.includes("sate"))return"dibakar dadakan, bumbu kacang";
+ if(t.includes("nasi goreng"))return"wangi, gurih, dimasak dadakan";
+ if(t.includes("nasi"))return"porsi mengenyangkan";
+ if(t.includes("goreng"))return"renyah, digoreng dadakan";
+ if(t.includes("bakar"))return"dibakar dadakan, bumbu meresap";
+ if(t.includes("pedas")||t.includes("sambal"))return"pedasnya nampol";
+ return"dibuat dadakan, rasanya mantap";}
 
-// ===== MENU PELANGGAN =====
-const mejaParam=new URLSearchParams(location.search).get("meja");
-if(mejaParam)$("meja").value=mejaParam;
-const cart={};let semuaMenu=[],katAktif="Semua";
-onSnapshot(collection(db,"menu"),snap=>{
- semuaMenu=snap.docs.map(d=>({id:d.id,...d.data()}));
- renderKat();renderMenu();renderDaftarMenu();
-},e=>$("menu").textContent="Gagal memuat menu: "+e.message);
-function renderKat(){
- const kats=["Semua",...new Set(semuaMenu.map(m=>m.kategori).filter(Boolean))];
+async function muatMenu(){const snap=await getDocs(collection(db,"menu"));
+ semuaMenu=snap.docs.map(d=>({id:d.id,...d.data()}))
+ .sort((a,b)=>(a.kategori||"").localeCompare(b.kategori||"")||a.nama.localeCompare(b.nama));
+ renderKat();renderMenu();renderDaftar();}
+function renderKat(){const kats=["Semua",...new Set(semuaMenu.map(m=>m.kategori).filter(Boolean))];
  $("kategori").innerHTML=kats.map(k=>`<button class="chip ${k===katAktif?"aktif":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
- $("kategori").querySelectorAll("button").forEach(b=>b.onclick=()=>{katAktif=b.dataset.k;renderKat();renderMenu();});
-}
-function renderMenu(){
- const q=$("cari").value.toLowerCase(),el=$("menu");el.innerHTML="";
- semuaMenu.filter(m=>(katAktif==="Semua"||m.kategori===katAktif)&&String(m.nama||"").toLowerCase().includes(q)).forEach(m=>{
-  const harga=Number(m.harga)||0,div=document.createElement("div");
-  const foto=fotoAman(m.foto),cat=m.catatan||m.deskripsi||"";
-  div.className="card row";
-  div.innerHTML=`<div class="row" style="justify-content:flex-start">${foto?`<img class="foto" src="${foto}" alt="">`:""}<div><b>${esc(m.nama)}</b>${cat?`<br><span class="catatan">${esc(cat)}</span>`:""}<br><span class="harga">${rp(harga)}</span></div></div><div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
+ $("kategori").querySelectorAll("button").forEach(b=>b.onclick=()=>{katAktif=b.dataset.k;renderKat();renderMenu();});}
+function renderMenu(){const q=$("cari").value.toLowerCase();const el=$("menu");el.innerHTML="";
+ semuaMenu.filter(m=>(katAktif==="Semua"||m.kategori===katAktif)&&m.nama.toLowerCase().includes(q)).forEach(m=>{
+  const foto=m.foto||m.gambar||"",cat=m.catatan||m.deskripsi||"";
+  const div=document.createElement("div");div.className="card menuCard";
+  div.innerHTML=`${foto?`<img class="foto" src="${foto}">`:`<div class="ikon">${ikon(m)}</div>`}
+   <div><b>${esc(m.nama)}</b>${cat?`<br><span class="catatan">${esc(cat)}</span>`:""}<br><span class="harga">${rp(m.harga)}</span></div>
+   <div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
   const[minus,jml,plus]=div.querySelectorAll("button,span");
-  const ubah=d=>{cart[m.id]=cart[m.id]||{nama:m.nama,harga,jumlah:0};cart[m.id].harga=harga;cart[m.id].jumlah=Math.max(0,cart[m.id].jumlah+d);jml.textContent=cart[m.id].jumlah;renderCart();};
-  minus.onclick=()=>ubah(-1);plus.onclick=()=>ubah(1);el.appendChild(div);
- });
- if(!el.children.length)el.textContent="Menu tidak ditemukan";
-}
+  const ubah=d=>{cart[m.id]=cart[m.id]||{nama:m.nama,harga:Number(m.harga)||0,jumlah:0};
+   cart[m.id].jumlah=Math.max(0,cart[m.id].jumlah+d);jml.textContent=cart[m.id].jumlah;renderCart();};
+  minus.onclick=()=>ubah(-1);plus.onclick=()=>ubah(1);el.appendChild(div);});
+ if(!el.children.length)el.textContent="Menu tidak ditemukan";}
 $("cari").oninput=renderMenu;
-function renderCart(){
- const items=Object.values(cart).filter(i=>i.jumlah>0);
+function renderCart(){const items=Object.values(cart).filter(i=>i.jumlah>0);
  $("keranjang").innerHTML=items.length?items.map(i=>`${esc(i.nama)} x${i.jumlah} = ${rp(i.harga*i.jumlah)}`).join("<br>"):"Belum ada menu dipilih";
- $("total").textContent=rp(items.reduce((s,i)=>s+i.harga*i.jumlah,0));
-}
-$("kirim").onclick=async()=>{
- const items=Object.values(cart).filter(i=>i.jumlah>0);
- const nama=$("nama").value.trim(),meja=$("meja").value.trim(),catatan=$("catatan").value.trim();
+ $("total").textContent=rp(items.reduce((s,i)=>s+i.harga*i.jumlah,0));}
+$("kirim").onclick=async()=>{const items=Object.values(cart).filter(i=>i.jumlah>0);
+ const nama=$("nama").value.trim(),meja=$("meja").value.trim();
  if(!items.length||!nama||!meja){$("status").textContent="Pilih menu, isi nama dan nomor meja dulu ya";return;}
  $("status").textContent="Mengirim...";
- try{
-  await addDoc(collection(db,"pesanan"),{nama,meja,catatan,items,item:items,total:items.reduce((s,i)=>s+i.harga*i.jumlah,0),status:"baru",createdAt:serverTimestamp()});
-  $("status").textContent="✅ Pesanan terkirim, ditunggu ya!";
- }catch(e){$("status").textContent="Gagal kirim: "+e.message;}
-};
+ try{await addDoc(collection(db,"pesanan"),{nama,meja,items,item:items,catatan:$("catatanPesanan").value.trim(),
+  total:items.reduce((s,i)=>s+i.harga*i.jumlah,0),status:"baru",createdAt:serverTimestamp()});
+  $("status").textContent="✅ Pesanan terkirim, ditunggu ya!";}
+ catch(e){$("status").textContent="Gagal kirim: "+e.message;}};
+const mejaParam=new URLSearchParams(location.search).get("meja");
+if(mejaParam)$("meja").value=mejaParam;
 
-// ===== LOGIN DAPUR =====
-function tampil(id){
- ["pelanggan","login","dapur"].forEach(x=>$(x).style.display=x===id?"block":"none");
- $("sub").textContent=id==="pelanggan"?"Pilih menu, kami antar ke mejamu":"Halaman dapur";
- $("btnDapur").style.display=id==="pelanggan"?"block":"none";
-}
-$("btnDapur").onclick=()=>tampil(auth.currentUser?"dapur":"login");
-$("btnBalik").onclick=()=>tampil("pelanggan");
-$("btnLogin").onclick=async()=>{
- $("loginStatus").textContent="Masuk...";
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
- catch(e){$("loginStatus").textContent="❌ Email atau password salah";}
-};
-$("btnLogout").onclick=async()=>{await signOut(auth);tampil("pelanggan");};
-let unsubOrders=null;
-onAuthStateChanged(auth,user=>{
- if(user){tampil("dapur");mulaiDengarPesanan();}
- else if(unsubOrders){unsubOrders();unsubOrders=null;}
-});
+$("btnDapur").onclick=()=>{$("pelanggan").style.display="none";$("btnDapur").style.display="none";
+ $("sub").textContent="Halaman dapur";
+ if(auth.currentUser)$("dapur").style.display="block";else $("login").style.display="block";};
+$("btnLogin").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
+ catch(e){$("loginStatus").textContent="Gagal masuk, cek email dan passwordnya ya";}};
+$("btnKeluar").onclick=()=>signOut(auth).then(()=>location.reload());
+onAuthStateChanged(auth,u=>{if(u&&$("pelanggan").style.display==="none"){
+ $("login").style.display="none";$("dapur").style.display="block";}});
+function gantiTab(menu){$("halPesanan").style.display=menu?"none":"block";
+ $("halMenu").style.display=menu?"block":"none";
+ $("tabPesanan").classList.toggle("aktif",!menu);$("tabMenu").classList.toggle("aktif",menu);}
+$("tabPesanan").onclick=()=>gantiTab(false);
+$("tabMenu").onclick=()=>gantiTab(true);
 
-// ===== TAB =====
-$("tabPesanan").onclick=()=>panel(true);
-$("tabMenu").onclick=()=>panel(false);
-function panel(pesanan){
- $("panelPesanan").style.display=pesanan?"block":"none";
- $("panelMenu").style.display=pesanan?"none":"block";
- $("tabPesanan").classList.toggle("aktif",pesanan);
- $("tabMenu").classList.toggle("aktif",!pesanan);
-}
-
-// ===== PESANAN DAPUR =====
-let audio=null,pertama=true,ids=new Set();
-$("suara").onclick=e=>{audio=new(window.AudioContext||window.webkitAudioContext)();e.target.textContent="🔔 Bunyi aktif";bunyi();};
-function bunyi(){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=880;g.gain.value=.25;o.start();o.stop(audio.currentTime+.5);if(navigator.vibrate)navigator.vibrate([200,100,200]);}
 const tahap={baru:["dimasak","🍳 Mulai Masak"],dimasak:["siap","✅ Siap Diantar"],siap:["selesai","🛎️ Sudah Diantar"]};
 window.ubah=(id,s)=>updateDoc(doc(db,"pesanan",id),{status:s});
-window.hapusPesanan=id=>{if(confirm("Hapus pesanan ini?"))deleteDoc(doc(db,"pesanan",id));};
-function mulaiDengarPesanan(){
- if(unsubOrders)return;pertama=true;
- unsubOrders=onSnapshot(collection(db,"pesanan"),snap=>{
-  const list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((a.status==="selesai")-(b.status==="selesai"))||((a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)));
-  if(!pertama&&list.some(o=>!ids.has(o.id)))bunyi();
-  ids=new Set(list.map(o=>o.id));pertama=false;
-  $("orders").innerHTML=list.length?list.map(o=>{
-   const isi=o.items||o.item||[],st=o.status||"baru";
-   const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
-   const cat=o.catatan||o.note||"";
-   return `<div class="card ${st==="selesai"?"selesai":""}"><span class="badge">${esc(st)}</span><b>Meja ${esc(o.meja)} - ${esc(o.nama)}</b><br>🕐 Jam masuk: <b>${jam}</b><br>${isi.map(i=>esc(i.nama)+" x"+i.jumlah).join("<br>")}${cat?`<br>📝 ${esc(cat)}`:""}<br><span class="harga">${rp(o.total)}</span>${tahap[st]?`<br><br><button class="lebar" onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:`<br><br><button class="lebar hapus" onclick="hapusPesanan('${o.id}')">🗑️ Hapus</button>`}</div>`;
-  }).join(""):"Belum ada pesanan";
- },e=>$("orders").textContent="Gagal memuat: "+e.message);
-}
+onSnapshot(collection(db,"pesanan"),snap=>{
+ const list=snap.docs.map(d=>({id:d.id,...d.data()}))
+ .sort((a,b)=>((a.status==="selesai")-(b.status==="selesai"))||((a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)));
+ $("orders").innerHTML=list.length?list.map(o=>{const isi=o.items||o.item||[],st=o.status||"baru";
+  const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
+  return`<div class="card ${st==="selesai"?"selesai":""}"><span class="badge">${st}</span>
+  <b>Meja ${esc(o.meja)} - ${esc(o.nama)}</b><br><span class="jam">🕐 Jam masuk: <b>${jam}</b></span><br>
+  ${isi.map(i=>esc(i.nama)+" x"+i.jumlah).join("<br>")}${o.catatan?`<br>📝 ${esc(o.catatan)}`:""}
+  <br><span class="harga">${rp(o.total)}</span>
+  ${tahap[st]?`<br><br><button style="width:100%" onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`;}).join("")
+ :"Belum ada pesanan";});
 
-// ===== ATUR MENU =====
-function renderDaftarMenu(){
- const el=$("daftarMenu");if(!el)return;
- el.innerHTML=semuaMenu.length?semuaMenu.map(m=>{
-  const foto=fotoAman(m.foto);
-  return `<div class="card">
-  ${foto?`<img class="fotoBesar" src="${foto}" alt="">`:""}
-  <label>Nama menu</label><input id="nama-${m.id}" value="${esc(m.nama)}">
-  <label>Harga</label><input id="harga-${m.id}" value="${Number(m.harga)||0}" inputmode="numeric">
-  <label>Kategori</label><input id="kat-${m.id}" value="${esc(m.kategori||"")}">
-  <label>Catatan menu</label><input id="catmenu-${m.id}" value="${esc(m.catatan||m.deskripsi||"")}" placeholder="Contoh: pedas, pakai telur">
-  <label>Ganti foto</label><input id="foto-${m.id}" type="file" accept="image/*">
-  <div class="row"><button onclick="simpanMenu('${m.id}')">💾 Simpan</button>
-  <button class="hapus" onclick="hapusMenu('${m.id}')">🗑️ Hapus</button></div></div>`;
- }).join(""):"Belum ada menu";
-}
-window.simpanMenu=async id=>{
- $("menuStatus").textContent="Menyimpan...";
- try{
-  const data={nama:$("nama-"+id).value.trim(),harga:Number($("harga-"+id).value)||0,kategori:$("kat-"+id).value.trim(),catatan:$("catmenu-"+id).value.trim()};
-  const file=$("foto-"+id).files[0];
-  if(file)data.foto=await kecilkanFoto(file);
-  await updateDoc(doc(db,"menu",id),data);
-  $("menuStatus").textContent="✅ Menu tersimpan";
- }catch(e){$("menuStatus").textContent="Gagal simpan: "+e.message;}
-};
-window.hapusMenu=id=>{if(confirm("Hapus menu ini?"))deleteDoc(doc(db,"menu",id));};
-$("btnTambahMenu").onclick=async()=>{
- const nama=$("menuBaruNama").value.trim(),harga=Number($("menuBaruHarga").value)||0;
- if(!nama||!harga){$("menuStatus").textContent="Isi nama dan harga menu dulu ya";return;}
- $("menuStatus").textContent="Menambah...";
- try{
-  const foto=await kecilkanFoto($("menuBaruFoto").files[0]);
-  await addDoc(collection(db,"menu"),{nama,harga,kategori:$("menuBaruKategori").value.trim(),catatan:$("menuBaruCatatan").value.trim(),foto});
-  $("menuBaruNama").value="";$("menuBaruHarga").value="";$("menuBaruKategori").value="";$("menuBaruCatatan").value="";$("menuBaruFoto").value="";
-  $("menuStatus").textContent="✅ Menu ditambahkan";
- }catch(e){$("menuStatus").textContent="Gagal tambah: "+e.message;}
-};
+function bacaFoto(file){return new Promise(res=>{if(!file)return res("");
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const c=document.createElement("canvas"),sk=Math.min(1,600/img.width);
+  c.width=img.width*sk;c.height=img.height*sk;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.75));};
+ img.src=url;});}
+$("btnTambah").onclick=async()=>{const nama=$("mNama").value.trim();
+ if(!nama){$("menuStatus").textContent="Isi nama menunya dulu ya";return;}
+ const foto=await bacaFoto($("mFoto").files[0]);
+ await addDoc(collection(db,"menu"),{nama,harga:Number($("mHarga").value)||0,
+  kategori:$("mKategori").value.trim(),catatan:$("mCatatan").value.trim(),foto});
+ $("menuStatus").textContent="✅ Menu ditambahkan";muatMenu();};
+
+function renderDaftar(){const el=$("daftarMenu");el.innerHTML="";
+ semuaMenu.forEach(m=>{const div=document.createElement("div");div.className="card";
+  div.innerHTML=`<b>${esc(m.nama)}</b>
+   <label>Nama menu</label><input class="eNama" value="${esc(m.nama)}">
+   <label>Harga</label><input class="eHarga" inputmode="numeric" value="${Number(m.harga)||0}">
+   <label>Kategori</label><input class="eKategori" value="${esc(m.kategori||"")}">
+   <label>Catatan menu</label><input class="eCatatan" value="${esc(m.catatan||m.deskripsi||"")}">
+   <label>Foto menu</label><input class="eFoto" type="file" accept="image/*">
+   <button class="eSimpan">Simpan</button> <button class="eHapus" style="background:#b03a2e">Hapus</button> <span class="eStatus"></span>`;
+  div.querySelector(".eSimpan").onclick=async e=>{e.target.textContent="Menyimpan...";
+   const fotoBaru=await bacaFoto(div.querySelector(".eFoto").files[0]);
+   const data={nama:div.querySelector(".eNama").value.trim(),
+    harga:Number(div.querySelector(".eHarga").value)||0,
+    kategori:div.querySelector(".eKategori").value.trim(),
+    catatan:div.querySelector(".eCatatan").value.trim()};
+   if(fotoBaru)data.foto=fotoBaru;
+   await updateDoc(doc(db,"menu",m.id),data);
+   div.querySelector(".eStatus").textContent="✅ Tersimpan";e.target.textContent="Simpan";muatMenu();};
+  div.querySelector(".eHapus").onclick=async()=>{if(confirm("Hapus "+m.nama+"?")){
+   await deleteDoc(doc(db,"menu",m.id));muatMenu();}};
+  el.appendChild(div);});}
+
+$("btnAuto").onclick=async()=>{const kosong=semuaMenu.filter(m=>!(m.catatan||m.deskripsi||"").trim());
+ if(!kosong.length){alert("Semua menu sudah ada catatannya kak 🎉");return;}
+ if(!confirm("Isi catatan otomatis buat "+kosong.length+" menu?"))return;
+ $("btnAuto").textContent="⏳ Mengisi "+kosong.length+" menu...";
+ for(const m of kosong)await updateDoc(doc(db,"menu",m.id),{catatan:catatanOtomatis(m)});
+ $("btnAuto").textContent="✨ Isi catatan otomatis";
+ alert("Beres kak 🎉 "+kosong.length+" menu sudah keisi catatannya");
+ muatMenu();};
+
+muatMenu();
 </script></body></html>
