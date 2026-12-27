@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<title>QR Meja Noesantara</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>body{font-family:system-ui,sans-serif;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:2px solid #3b2a1e;border-radius:14px;padding:16px;page-break-inside:avoid}
+.card div{margin:auto;width:160px}
+h2{margin:8px 0 0}p{margin:4px 0 0;color:#666}</style></head>
+<body><h1>☕ Caffe & Resto Noesantara</h1>
+<p>Scan untuk pesan dari mejamu</p><br>
+<div class="grid" id="g"></div>
+<script>
+for(let i=1;i<=30;i++){
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<div id="q${i}"></div><h2>MEJA ${i}</h2><p>Scan untuk pesan</p>`;
+  document.getElementById("g").appendChild(c);
+  new QRCode(document.getElementById("q"+i),{
+    text:"https://zidninuron99.github.io/menu-noesantara/?meja="+i,
+    width:160,height:160});
+}
+</script></body></html>
