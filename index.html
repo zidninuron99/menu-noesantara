@@ -1,121 +1,19 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caffe & Resto Noesantara</title>
+<meta property="og:title" content="Caffe & Resto Noesantara">
+<meta property="og:description" content="Lihat menu & pesan langsung dari HP">
+<meta property="og:type" content="website">
+<meta property="og:image" content="">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#17100b;color:#f3e5cf}
 body.terang{background:#faf3e7;color:#3b2a1e}body.besar{font-size:19px}
 header{padding:34px 20px 22px;text-align:center;background:radial-gradient(circle at 50% 0,#6b4423,#17100b 70%)}
 body.terang header{background:radial-gradient(circle at 50% 0,#e8c98a,#faf3e7 75%)}
-h1{margin:0;font-size:30px;letter-spacing:1px;color:#e9c46a}body.terang h1{color:#7a4d16}
+#banner{width:100%;max-height:190px;object-fit:cover;border-radius:18px;display:none;margin-bottom:14px}
+#logo{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #c9962e;display:none;margin:auto}
+h1{margin:8px 0 0;font-size:30px;color:#e9c46a}body.terang h1{color:#7a4d16}
 .sub{opacity:.85;font-style:italic;margin:6px 0}
+#pengumuman{background:linear-gradient(135deg,#c9962e,#e9c46a);color:#241708;font-weight:bold;border-radius:14px;padding:11px;margin:14px auto 0;max-width:560px}
 .alat{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.alat button{background:transparent;color:inherit;border:1px solid #c9962e;border-radius:20px;padding:7px 14px}
-#status{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid #c9962e;border-radius:20px;color:#e9c46a;font-size:14px}
-.bar{position:sticky;top:0;z-index:5;padding:12px;background:inherit;backdrop-filter:blur(8px)}
-#cari{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #c9962e;font-size:16px;background:rgba(255,255,255,.08);color:inherit}
-#tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
-#tabs button{white-space:nowrap;border:1px solid #c9962e;background:transparent;color:inherit;border-radius:20px;padding:9px 16px;font-size:15px}
-#tabs button.aktif{background:linear-gradient(135deg,#c9962e,#e9c46a);color:#241708;font-weight:bold}
-main{max-width:640px;margin:auto;padding:0 14px 110px}
-h2{color:#e9c46a;border-bottom:1px solid #c9962e55;padding-bottom:6px}body.terang h2{color:#7a4d16}
-.item{display:flex;gap:14px;background:rgba(255,255,255,.05);border:1px solid #c9962e33;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-body.terang .item{background:#fff}
-.item img{width:92px;height:92px;object-fit:cover;border-radius:14px;background:#3b2a1e}
-.nama{font-size:18px;font-weight:bold}.desc{opacity:.75;font-size:14px;margin:4px 0;line-height:1.45}
-.harga{color:#e9c46a;font-weight:bold;font-size:17px}body.terang .harga{color:#a8741a}
-.badge{background:#b91c1c;color:#fff;font-size:11px;padding:3px 9px;border-radius:12px;vertical-align:middle}
-.qty{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:7px}
-.qty button{width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(135deg,#c9962e,#e9c46a);color:#241708;font-size:19px;font-weight:bold}
-#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;background:linear-gradient(135deg,#8a5a2b,#c9962e);color:#fff;border:0;border-radius:18px;padding:17px;font-size:17px;font-weight:bold;box-shadow:0 12px 30px rgba(0,0,0,.4);display:none;width:calc(100% - 24px)}
-#panel{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:9}
-.kotak{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#241708;color:#f3e5cf;border-radius:24px 24px 0 0;padding:22px}
-body.terang .kotak{background:#fffaf0;color:#3b2a1e}
-.kotak input,.kotak textarea{width:100%;padding:13px;margin:7px 0 13px;border-radius:12px;border:1px solid #c9962e;font-size:16px;background:transparent;color:inherit}
-#kirim{width:100%;padding:16px;border:0;border-radius:16px;background:#22c55e;color:#fff;font-size:17px;font-weight:bold}
-.baris{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #c9962e55}
-</style></head><body>
-<header><h1>☕ Noesantara</h1><p class="sub">Caffe & Resto, cita rasa Nusantara</p>
-<span id="status"></span>
-<div class="alat"><button onclick="document.body.classList.toggle('terang')">☀️/🌙</button>
-<button onclick="document.body.classList.toggle('besar')">A+ Huruf Besar</button></div></header>
-<div class="bar"><input id="cari" placeholder="🔍 Cari menu favoritmu..."><div id="tabs"></div></div>
-<main id="menu">Memuat menu...</main>
-<button id="bar" onclick="buka()"></button>
-<div id="panel"><div class="kotak">
-<h2>Pesananmu</h2><div id="isi"></div>
-<p class="baris"><b>Total</b><b id="total"></b></p>
-<label>Nama</label><input id="nama" placeholder="Nama kamu">
-<label>Nomor meja / alamat</label><input id="meja" placeholder="Contoh: Meja 5">
-<label>Catatan</label><textarea id="catatan" placeholder="Pedas sedang, tanpa bawang..."></textarea>
-<button id="kirim" onclick="kirim()">Pesan via WhatsApp</button>
-<p style="text-align:center" onclick="tutup()">Tutup</p>
-</div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const WA='6285712147646',BUKA=9,TUTUP=22;
-const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
-const jam=new Date().getHours();
-document.getElementById('status').textContent=(jam>=BUKA&&jam<TUTUP)?'🟢 Buka, sampai '+TUTUP+'.00':'🔴 Tutup, buka jam '+BUKA+'.00';
-let items=[],cart={},katAktif='Semua';
-const g=(r,...n)=>{for(const x of n)if(r[x]!=null&&r[x]!=='')return r[x];return ''};
-async function muat(){
-try{
-const adm=await(await fetch('admin.html')).text();
-const url=adm.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
-const key=adm.match(/sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+/)[0];
-const tabel=adm.match(/\.from\(['"](\w+)['"]\)/)[1];
-const db=supabase.createClient(url,key);
-const {data,error}=await db.from(tabel).select('*');
-if(error)throw error;
-items=data.map(r=>({nama:g(r,'nama','name'),harga:Number(g(r,'harga','price'))||0,
-kat:g(r,'kategori','category')||'Menu',desc:g(r,'deskripsi','description','catatan','desc'),
-foto:g(r,'foto','image_url','gambar','image'),label:g(r,'label','badge','promo')})).filter(m=>m.nama);
-renderTabs();render();
-}catch(e){document.getElementById('menu').textContent='Menu gagal dimuat: '+e.message;}
-}
-function renderTabs(){
-const kats=['Semua',...new Set(items.map(m=>m.kat))];
-document.getElementById('tabs').innerHTML=kats.map(k=>
-`<button class="${k===katAktif?'aktif':''}" onclick="pilih(this.dataset.k)" data-k="${k.replace(/"/g,'&quot;')}">${k}</button>`).join('');
-}
-function pilih(k){katAktif=k;renderTabs();render();}
-function render(){
-const q=document.getElementById('cari').value.toLowerCase();
-const list=items.map((m,i)=>({...m,i})).filter(m=>(katAktif==='Semua'||m.kat===katAktif)&&m.nama.toLowerCase().includes(q));
-let html='',katTerakhir='';
-list.forEach(m=>{
-if(katAktif==='Semua'&&m.kat!==katTerakhir){katTerakhir=m.kat;html+=`<h2>${m.kat}</h2>`;}
-html+=`<div class="item">${m.foto?`<img src="${m.foto}" onerror="this.remove()">`:''}
-<div><div class="nama">${m.nama} ${m.label?`<span class="badge">${m.label}</span>`:''}</div>
-<div class="desc">${m.desc}</div><div class="harga">${rp(m.harga)}</div></div>
-<div class="qty"><button onclick="ubah(${m.i},1)">+</button><b>${cart[m.i]||0}</b>
-<button onclick="ubah(${m.i},-1)">−</button></div></div>`;
-});
-document.getElementById('menu').innerHTML=html||'Menu tidak ditemukan.';
-const n=Object.values(cart).reduce((a,b)=>a+b,0);
-const total=Object.entries(cart).reduce((s,[i,j])=>s+items[i].harga*j,0);
-const bar=document.getElementById('bar');
-bar.style.display=n?'block':'none';
-bar.textContent=`🛒 ${n} item • ${rp(total)} • Lihat Pesanan`;
-}
-function ubah(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(!cart[i])delete cart[i];render();}
-document.getElementById('cari').oninput=render;
-function buka(){
-const list=Object.entries(cart);
-document.getElementById('isi').innerHTML=list.map(([i,j])=>
-`<div class="baris"><span>${items[i].nama} x${j}</span><span>${rp(items[i].harga*j)}</span></div>`).join('');
-document.getElementById('total').textContent=rp(list.reduce((s,[i,j])=>s+items[i].harga*j,0));
-document.getElementById('panel').style.display='block';
-}
-function tutup(){document.getElementById('panel').style.display='none';}
-function kirim(){
-const list=Object.entries(cart);if(!list.length)return;
-const nama=document.getElementById('nama').value,meja=document.getElementById('meja').value,
-cat=document.getElementById('catatan').value;
-const total=list.reduce((s,[i,j])=>s+items[i].harga*j,0);
-let t=`Halo Noesantara, saya mau pesan:\n\n`+list.map(([i,j])=>`• ${items[i].nama} x${j} = ${rp(items[i].harga*j)}`).join('\n')
-+`\n\nTotal: ${rp(total)}\nNama: ${nama}\nMeja/Alamat: ${meja}`+(cat?`\nCatatan: ${cat}`:'');
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t));
-}
-muat();
-</script></body></html>
+.alat button{background:transparent;color:inherit;border:1px solid #c9962e;border-radius:
