@@ -41,7 +41,7 @@ onSnapshot(collection(db,"pesanan"),snap=>{
 <script>
 let modeRiwayat=false;
 const tombol=document.createElement("div");
-tombol.style.margin="0 0 14px";
+tombol.style.margin="0 0 14px";tombol.gaya.display="none";
 tombol.innerHTML='<button id="tabAktif">Aktif</button> <button id="tabRiwayat">Riwayat</button>';
 document.getElementById("suara").after(tombol);
 function saring(){document.querySelectorAll("#orders .card").forEach(c=>{const selesai=c.querySelector(".badge")&&c.querySelector(".badge").textContent.trim()==="selesai";c.style.display=(modeRiwayat?selesai:!selesai)?"":"none";});}
@@ -54,7 +54,7 @@ let modeTab="aktif";
 let asliHapus=null;
 const tunggu=setInterval(()=>{if(window.hapus&&window.ubah){clearInterval(tunggu);asliHapus=window.hapus;window.hapus=function(id){const c=[...document.querySelectorAll("#orders .card")].find(x=>x.innerHTML.includes("'"+id+"'"));const b=c&&c.querySelector(".badge")?c.querySelector(".badge").textContent.trim():"";if(b==="dihapus"){asliHapus(id);return;}if(confirm("Pindah ke Sampah?")){localStorage.setItem("hapus_"+id,Date.now());window.ubah(id,"dihapus");}};}},500);
 const btnSampah=document.createElement("button");
-btnSampah.textContent="Sampah";
+btnSampah.textContent="Sampah";btnSampah.gaya.display="none";
 document.getElementById("tabRiwayat").after(btnSampah);
 function idKartu(c){const m=c.innerHTML.match(/'([^']+)'/);return m?m[1]:"";}
 function saring2(){document.querySelectorAll("#orders .card").forEach(c=>{const b=c.querySelector(".badge")?c.querySelector(".badge").textContent.trim():"";const id=idKartu(c);if(b==="dihapus"){let t=+localStorage.getItem("hapus_"+id);if(!t){t=Date.now();localStorage.setItem("hapus_"+id,t);}if(asliHapus&&Date.now()-t>30*24*60*60*1000){asliHapus(id);return;}if(!c.querySelector(".btnSampah")){c.querySelectorAll("button").forEach(x=>x.style.display="none");const d=document.createElement("div");d.className="btnSampah";d.innerHTML='<button>Pulihkan</button> <button>Hapus permanen</button>';d.children[0].onclick=()=>window.ubah(id,"selesai");d.children[1].onclick=()=>asliHapus(id);c.appendChild(d);}}c.style.display=((modeTab==="aktif"&&b!=="selesai"&&b!=="dihapus")||(modeTab==="riwayat"&&b==="selesai")||(modeTab==="sampah"&&b==="dihapus"))?"":"none";});}
