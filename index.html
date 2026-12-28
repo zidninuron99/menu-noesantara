@@ -3,19 +3,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kopi dan Resto Noesantra Kesesi</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff8ee;color:#3b2416;padding-bottom:90px}
-header{text-align:center;padding:20px;background:#5a3218;color:#fff;position:relative}
-header img{width:110px;height:110px;object-fit:cover;border-radius:50%;background:#fff}
-#gear{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.2);font-size:20px;padding:8px 11px}
-h1{font-size:22px;margin:10px 0 4px}h2{background:#e8d5b5;padding:10px 14px;margin:18px 0 0;font-size:18px}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #ead9bd;background:#fff}
-button{background:#7a451c;color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:bold}
-.qty button{padding:5px 10px}.harga{color:#7a451c;font-weight:bold;margin-top:3px}
-#bar{position:fixed;bottom:0;left:0;right:0;background:#3b2416;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
-#bar button{background:#25d366}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);padding:20px}
-.box{background:#fff;border-radius:14px;padding:18px;max-height:85vh;overflow:auto}
-input,textarea{width:100%;padding:11px;margin:6px 0 12px;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
+body{font-family:Georgia,serif;margin:0;background:#0d0d0d;color:#f5e6c4;padding-bottom:90px}
+header{text-align:center;padding:22px 16px;background:#000;border-bottom:2px solid #c9a227;position:relative}
+header img{width:130px;height:130px;object-fit:contain;border-radius:50%;border:2px solid #c9a227;background:#000}
+#gear{position:absolute;top:12px;right:12px;background:#1a1a1a;color:#c9a227;border:1px solid #c9a227;font-size:20px;padding:8px 11px}
+h1{font-size:23px;margin:12px 0 4px;color:#e8c766;letter-spacing:.5px}
+h2{background:#1a1508;color:#e8c766;padding:12px 14px;margin:20px 0 0;font-size:18px;border-top:1px solid #c9a227;border-bottom:1px solid #c9a227}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid #2a2415;background:#141414}
+button{background:#c9a227;color:#000;border:0;border-radius:8px;padding:9px 13px;font-weight:bold;white-space:nowrap}
+.qty button{padding:5px 11px}.harga{color:#c9a227;font-weight:bold;margin-top:3px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#000;color:#f5e6c4;padding:14px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid #c9a227}
+#bar button{background:#25d366;color:#fff}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);padding:20px;z-index:9}
+.box{background:#141414;border:1px solid #c9a227;border-radius:14px;padding:18px;max-height:85vh;overflow:auto;color:#f5e6c4}
+input,textarea{width:100%;padding:11px;margin:6px 0 12px;box-sizing:border-box;border:1px solid #c9a227;border-radius:8px;background:#000;color:#fff}
 </style></head><body>
 <header>
 <button id="gear" onclick="pengaturan()">⚙️</button>
@@ -29,8 +30,8 @@ input,textarea{width:100%;padding:11px;margin:6px 0 12px;box-sizing:border-box;b
 <h3>Pesanan Kamu</h3><div id="isi"></div>
 <input id="nama" placeholder="Nama kamu">
 <textarea id="catatan" placeholder="Catatan (contoh: tidak pedas)"></textarea>
-<button style="width:100%;background:#25d366" onclick="kirim()">Kirim Pesanan ke WhatsApp</button>
-<p><button style="width:100%;background:#999" onclick="document.getElementById('modal').style.display='none'">Tutup</button></p>
+<button style="width:100%;background:#25d366;color:#fff" onclick="kirim()">Kirim Pesanan ke WhatsApp</button>
+<p><button style="width:100%;background:#444;color:#fff" onclick="document.getElementById('modal').style.display='none'">Tutup</button></p>
 </div></div>
 <script>
 let WA="6285712147646";
@@ -52,29 +53,4 @@ const DATA={
 "Rempah":[["Wedang Rempah",10000],["Wedang Rempah Susu",13000],["Wedang Uwuh",13000],["Wedang Jahe Sereh",8000],["Wedang Jahe Susu",9000],["Wedang Jahe",7000],["Wedang Alang-Alang",8000]],
 "Jus":[["Jus Jambu",10000],["Jus Naga",12000],["Jus Alpukat",15000],["Jus Tomat",9000],["Jus Jeruk",9000],["Choco Lava",11000]],
 "Ice":[["Es Coklat",10000],["Es Matcha",10000],["Es Susu",9000],["Es Susu Ambyar",13000],["Es Soda Gembira",12000],["Es Sweet Manggo",15000]],
-"Drink":[["Teh Panas",4000],["Es Teh",5000],["Lemon Tea Panas",10000],["Es Lemon Tea",12000],["Teh Tarik Jamine Panas",8000],["Es Teh Tarik Jamine",10000],["Jeruk Panas",6000],["Es Jeruk",7000],["Bajigur",8000],["Es Bajigur",10000],["Sartem Panas",14000],["Es Sartem",15000]],
-"Cemilan":[["Mix Platter",13000],["Kentang Goreng",12000],["Sosis Goreng",10000],["Nuget",10000],["Dimsum Goreng Keju",18000],["Dimsum Saos Mentai",18000],["Dimsum Ori",17000],["Tahu Bakso",16000],["Ketan Santan Susu",10000],["Ketan Bakar",12000],["Pisang Goreng Cokju",10000],["Pisang Goreng Kristal",12000],["Pisang Bakar",15000],["Roti Bakar Cokju",11000],["Roti Bakar Pisang",18000],["Cireng",5000]]
-};
-let cart={},items=[];
-for(let kat in DATA){document.getElementById('menu').innerHTML+=`<h2>${kat}</h2>`;
-DATA[kat].forEach(x=>{let i=items.length;items.push(x);
-document.getElementById('menu').innerHTML+=`<div class="item"><div>${x[0]}<div class="harga">Rp${x[1].toLocaleString('id-ID')}</div></div><span id="b${i}"><button onclick="ubah(${i},1)">+ Tambah</button></span></div>`})}
-const meja=new URLSearchParams(location.search).get('meja');
-if(meja)document.getElementById('meja').textContent='Meja '+meja;
-function ubah(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];render()}
-function render(){items.forEach((x,i)=>{let q=cart[i]||0;
-document.getElementById('b'+i).innerHTML=q?`<span class="qty"><button onclick="ubah(${i},-1)">-</button> ${q} <button onclick="ubah(${i},1)">+</button></span>`:`<button onclick="ubah(${i},1)">+ Tambah</button>`});
-let n=0,t=0;for(let i in cart){n+=cart[i];t+=cart[i]*items[i][1]}
-document.getElementById('total').textContent=n?`${n} item • Rp${t.toLocaleString('id-ID')}`:'Keranjang kosong'}
-function buka(){let h='',t=0;for(let i in cart){h+=`<p>${items[i][0]} x${cart[i]} = Rp${(items[i][1]*cart[i]).toLocaleString('id-ID')}</p>`;t+=items[i][1]*cart[i]}
-document.getElementById('isi').innerHTML=h?h+`<b>Total: Rp${t.toLocaleString('id-ID')}</b>`:'Keranjang masih kosong';
-document.getElementById('modal').style.display='block'}
-function kirim(){if(!Object.keys(cart).length)return alert('Pilih menu dulu ya');
-let t=0,txt=`Halo Noesantra, saya mau pesan:\n`;
-if(meja)txt+=`Meja: ${meja}\n`;
-let nama=document.getElementById('nama').value;if(nama)txt+=`Nama: ${nama}\n`;
-txt+='\n';for(let i in cart){txt+=`- ${items[i][0]} x${cart[i]} = Rp${(items[i][1]*cart[i]).toLocaleString('id-ID')}\n`;t+=items[i][1]*cart[i]}
-txt+=`\nTotal: Rp${t.toLocaleString('id-ID')}`;
-let c=document.getElementById('catatan').value;if(c)txt+=`\nCatatan: ${c}`;
-location.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`}
-</script></body></html>
+"Drink":[["Teh Panas",4000],["Es Teh",5000],["Lemon Tea Panas",10000],["Es Lemon Tea",12000],["Teh Tarik Jamine Panas",8000],["Es Teh Tarik Jamine",10000],["Jeruk Panas",6000],["Es Jeruk",7000],["Bajigur",8000],["Es Bajigur",10000],["Sartem Panas",14000],["
