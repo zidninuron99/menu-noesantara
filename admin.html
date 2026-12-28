@@ -17,7 +17,7 @@ button{background:#c9a227;border:0;padding:11px 18px;border-radius:10px;font-wei
 <button onclick="login()">Masuk</button>
 </div>
 <div id="formBox" style="display:none">
-<input id="name" placeholder="Nama menu">
+<input id="nama" placeholder="Nama menu">
 <textarea id="description" placeholder="Deskripsi"></textarea>
 <input id="price" type="number" placeholder="Harga">
 <input id="category" placeholder="Kategori">
@@ -41,7 +41,7 @@ async function tampil(){
  <button onclick="hapus('${m.id}')">Hapus</button></div>`).join("")||"Belum ada menu di Supabase";
 }
 async function simpan(){
- const{error}=await db.from("menu_items").insert({name:name.value,description:description.value,price:Number(price.value),category:category.value,image_url:image_url.value||null});
+ const{error}=await db.from("menu_items").insert({name:nama.value,description:description.value,price:Number(price.value),category:category.value,image_url:image_url.value||null});
  if(error)return alert(error.message);
  alert("Tersimpan");tampil();
 }
