@@ -117,7 +117,7 @@ function renderMenu(){const q=$("cari").value.toLowerCase();const el=$("menu");e
   div.innerHTML=`${foto?`<img class="foto" src="${foto}">`:`<div class="ikon">${ikon(m)}</div>`}
    <div><b>${esc(m.nama)}</b>${cat?`<br><span class="catatan">${esc(cat)}</span>`:""}<br><span class="harga">${rp(m.harga)}</span></div>
    <div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
-  const[minus,jml,plus]=div.querySelectorAll(".qty button,.qty span");
+  const[minus,jml,plus]=div.querySelectorAll("button,span");
   const ubah=d=>{cart[m.id]=cart[m.id]||{nama:m.nama,harga:Number(m.harga)||0,jumlah:0};();
   
  if(!el.children.length)el.textContent="Menu tidak ditemukan";}
