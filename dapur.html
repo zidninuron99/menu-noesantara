@@ -12,10 +12,10 @@ main{max-width:620px;margin:auto;padding:16px}
 button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:15px;width:100%}
 .badge{float:right;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
 .harga{color:#8a5a2b;font-weight:700}.jam{font-size:16px;color:#8a5a2b}
-#suara{background:#c9962e;margin-bottom:14px}
+#suara{background:#c9962e;margin-bottom:14px}.tab-bar{display:flex;gap:8px;margin-bottom:12px}.tab-bar .tab-btn{flex:1;width:auto;padding:10px 0}
 </style></head><body>
 <header><h2>🍳 Dapur Noesantara</h2><p>Pesanan masuk langsung nongol di sini</p></header>
-<main><button id="suara">🔔 Tap sekali buat aktifkan bunyi</button><div id="orders">Memuat...</div></main>
+<main><button id="suara">🔔 Tap sekali buat aktifkan bunyi</button><div class="tab-bar"><button id="tabAktif" class="tab-btn">Aktif</button><button id="tabRiwayat" class="tab-btn">Riwayat</button><button id="btnSampah" class="tab-btn">Sampah</button></div><div id="orders">Memuat...</div></main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,onSnapshot,doc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
