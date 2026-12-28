@@ -36,7 +36,7 @@ input,textarea{width:100%;padding:11px;margin:6px 0 12px;box-sizing:border-box;b
 <script>
 let WA="6285712147646",PIN="1234";
 const SHEET="1sy_NSpQTlyziON3OuyzC9-anE4qDXRpj8Bz83V4Unw8";
-
+fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&range=A1:B1&headers=0&t=${Date.now()}`)
 .then(r=>r.text()).then(t=>{let p=t.trim().split(',');
 let n=(p[0]||'').replace(/[^0-9]/g,'');
 if(n.startsWith('0'))n='62'+n.slice(1);
