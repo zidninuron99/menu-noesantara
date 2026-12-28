@@ -81,3 +81,33 @@ txt+=`\nTotal: Rp${t.toLocaleString('id-ID')}`;
 let c=document.getElementById('catatan').value;if(c)txt+=`\nCatatan: ${c}`;
 location.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`}
 </script></body></html>
+<script>
+let st=document.createElement('style');
+st.textContent='#tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;position:sticky;top:0;background:#111;z-index:5}#tabs button{white-space:nowrap;padding:9px 14px;border-radius:20px;border:1px solid #c9a227;background:#222;color:#fff}#tabs button.on{background:#c9a227;color:#000;font-weight:bold}.thumb{width:64px;height:64px;border-radius:12px;flex:0 0 64px;background-image:url(IMG-20261228-WA1265.jpg);background-size:400% 500%}';
+document.head.appendChild(st);
+let rules=[['sop iga',0],['ciken pitung',1],['chicken',1],['ati',2],['kepala',3],['ayam kuda',6],['ayam rempah',5],['ayam pitung',4],['bebek rempah',8],['bebek',7],['pecak',9],['sayur',10],['tempe',11],['nasi',12],['jus',13],['kopi',14],['ayhot',15],['mie',16],['ayam',4],['es ',13],['wedang',14],['teh',14],['susu',14],['pisang',11],['roti',11],['kentang',11],['sosis',11],['nugget',11]];
+document.querySelectorAll('.item').forEach(el=>{
+ let t=el.textContent.toLowerCase(),idx=4;
+ for(let r of rules){if(t.includes(r[0])){idx=r[1];break}}
+ let d=document.createElement('div');d.className='thumb';
+ d.style.backgroundPosition=(idx%4)/3*100+'% '+Math.floor(idx/4)/4*100+'%';
+ el.prepend(d);
+});
+let heads=[...document.querySelectorAll('#menu h2')];
+let tabs=document.createElement('div');tabs.id='tabs';
+document.getElementById('menu').before(tabs);
+function pilih(n){
+ heads.forEach((h,i)=>{
+  let show=i==n;h.style.display=show?'':'none';
+  let el=h.nextElementSibling;
+  while(el&&el.tagName!='H2'){el.style.display=show?'':'none';el=el.nextElementSibling}
+ });
+ [...tabs.children].forEach((b,i)=>b.className=i==n?'on':'');
+}
+heads.forEach((h,i)=>{
+ let b=document.createElement('button');
+ b.textContent=h.textContent.split('(')[0].trim();
+ b.onclick=()=>pilih(i);tabs.appendChild(b);
+});
+pilih(0);
+</script>
