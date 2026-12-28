@@ -1,62 +1,80 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google" content="notranslate">
-<title>Dapur Noesantara</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,8 95,92 5,92' fill='%233b2a1e'/></svg>">
-<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f53a.png">
+<title>Dapur - Menu Noesantara</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#faf6f0;color:#3b2a1e}
-header{background:#3b2a1e;color:#f5e6c8;padding:18px;text-align:center}
-main{max-width:620px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:15px;width:100%}
-.badge{float:right;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
-.harga{color:#8a5a2b;font-weight:700}.jam{font-size:16px;color:#8a5a2b}
-#suara{background:#c9962e;margin-bottom:14px}.tab-bar{display:flex!important;gap:8px;margin-bottom:12px}.tab-bar .tab-btn{flex:1!important;width:auto;padding:10px 0}
-</style></head><body>
-<header><h2>🍳 Dapur Noesantara</h2><p>Pesanan masuk langsung nongol di sini</p></header>
-<main><button id="suara">🔔 Tap sekali buat aktifkan bunyi</button><div id="orders">Memuat...</div></main>
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,onSnapshot,doc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const app=initializeApp({apiKey:"AIzaSyCR6Vyc7AJ4j9pmsakxCalC9U6-2F4Rzao",authDomain:"caffe-and-resto-noesantara.firebaseapp.com",projectId:"caffe-and-resto-noesantara",storageBucket:"caffe-and-resto-noesantara.firebasestorage.app",messagingSenderId:"164034575117",appId:"1:164034575117:web:15d7737da5349a2c174e44"});
-const db=getFirestore(app),rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
-let audio=null,pertama=true,ids=new Set();
-document.getElementById("suara").onclick=e=>{audio=new(window.AudioContext||window.webkitAudioContext)();e.target.textContent="🔔 Bunyi aktif";bunyi();};
-function bunyi(){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=880;g.gain.value=.25;o.start();o.stop(audio.currentTime+.5);if(navigator.vibrate)navigator.vibrate([200,100,200]);}
-const tahap={baru:["dimasak","🍳 Mulai Masak"],dimasak:["siap","✅ Siap Diantar"],siap:["hapus","🛎️ Sudah Diantar"]};
-window.ubah=async(id,s)=>{try{if(s==="hapus")await deleteDoc(doc(db,"pesanan",id));else await updateDoc(doc(db,"pesanan",id),{status:s});}catch(e){alert("Gagal: "+e.message);}};
-onSnapshot(collection(db,"pesanan"),snap=>{
- const list=snap.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status!=="xxx").sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
- if(!pertama&&list.some(o=>!ids.has(o.id)))bunyi();
- ids=new Set(list.map(o=>o.id));pertama=false;
- document.getElementById("orders").innerHTML=list.length?list.map(o=>{
-  const isi=o.items||o.item||[],st=o.status||"baru";
-  const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
-  const cat=o.catatan||o.note||"";
-  return `<div class="card"><span class="badge">${st}</span><b>Meja ${o.meja} - ${o.nama}</b><br><span class="jam">🕐 Jam masuk: <b>${jam}</b></span><br>${isi.map(i=>i.nama+" x"+i.jumlah).join("<br>")}${cat?`<br>📝 ${cat}`:""}<br><span class="harga">${rp(o.total)}</span>${tahap[st]?`<br><br><button onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`; 
- }).join(""):"Belum ada pesanan";
-},e=>document.getElementById("orders").textContent="Gagal memuat: "+e.message);
-</script></body></html>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#fff8ee;color:#2b1a0e}
+header{background:#5b2c12;color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.9}
+#suara{width:100%;border:0;background:#f4c542;padding:12px;font-weight:700;font-size:15px;cursor:pointer}
+.tabs{display:flex;gap:10px;padding:12px}
+.tabs button{flex:1;padding:12px;border:0;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;background:#eee}
+.tabs button.on{background:#5b2c12;color:#fff}
+#orders{padding:0 12px 30px;display:grid;gap:12px}
+.card{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card b{font-size:17px}.badge{float:right;background:#f4c542;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.badge.selesai{background:#c8f0c8}
+.item{color:#555;margin:4px 0}.total{font-weight:800;margin-top:8px}
+.aksi{display:flex;gap:8px;margin-top:10px}
+.aksi button{flex:1;padding:10px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+.btnSelesai{background:#2e9e4f;color:#fff}.btnHapus{background:#eee}
+.kosong{text-align:center;color:#888;padding:40px 0}
+</style>
+</head>
+<body>
+<header><h1>Dapur</h1><p>Menu Noesantara</p></header>
+<button id="suara">🔊 Tap sekali buat aktifkan bunyi</button>
+
+<div class="tabs">
+<button id="tabAktif" class="on">Aktif</button>
+<button id="tabRiwayat">Riwayat</button>
+</div>
+
+<div id="orders"></div>
+
 <script>
 let modeRiwayat=false;
-const tombol=document.createElement("div");
-tombol.style.margin="0 0 14px";tombol.gaya.display="flex";
-tombol.innerHTML='<button id="tabAktif">Aktif</button> <button id="tabRiwayat">Riwayat</button>';
-document.document.querySelector("header").after(tombol);
+let audioCtx=null;
+document.getElementById("suara").onclick=()=>{
+  try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}
+  document.getElementById("suara").textContent="🔊 Bunyi aktif";
+};
+function bunyi(){
+  if(!audioCtx) return;
+  try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(audioCtx.currentTime+.3)}catch(e){}
+}
+function getOrders(){
+  for(const k of ["orders","pesanan","order","pesananDapur"]){
+    try{const v=JSON.parse(localStorage.getItem(k)||"[]");if(Array.isArray(v)&&v.length) return {key:k,list:v}}catch(e){}
+  }
+  return {key:"orders",list:[]};
+}
+function save(list){localStorage.setItem(getOrders().key,JSON.stringify(list))}
+function saring(){
+  const {list}=getOrders();
+  const box=document.getElementById("orders");
+  const tampil=list.filter(o=>modeRiwayat ? (o.status==="selesai") : (o.status!=="selesai"));
+  if(!tampil.length){box.innerHTML='<div class="kosong">Belum ada pesanan '+(modeRiwayat?"selesai":"aktif")+'</div>';return}
+  box.innerHTML=tampil.map((o,i)=>{
+    const idx=list.indexOf(o);
+    const items=(o.items||o.menu||[]).map(it=>typeof it==="string"?it:(it.nama+" x "+(it.qty||it.jumlah||1))).join("<br>");
+    return `<div class="card"><span class="badge ${o.status==="selesai"?"selesai":""}">${o.status||"baru"}</span>
+    <b>${o.nama||o.pelanggan||("Meja "+(o.meja||"-"))}</b><br><small>${o.meja?"Meja "+o.meja+" • ":""}${o.waktu||""}</small>
+    <div class="item">${items||o.pesanan||""}</div>
+    <div class="total">Total: Rp ${(o.total||0).toLocaleString("id-ID")}</div>
+    <div class="aksi">${o.status!=="selesai"?`<button class="btnSelesai" onclick="selesaiPesanan(${idx})">Selesai</button>`:""}
+    <button class="btnHapus" onclick="hapusPesanan(${idx})">Hapus</button></div></div>`;
+  }).join("");
+}
+function selesaiPesanan(i){const d=getOrders();d.list[i].status="selesai";save(d.list);saring()}
+function hapusPesanan(i){if(!confirm("Hapus pesanan ini?"))return;const d=getOrders();d.list.splice(i,1);save(d.list);saring()}
+document.getElementById("tabAktif").onclick=()=>{modeRiwayat=false;document.getElementById("tabAktif").classList.add("on");document.getElementById("tabRiwayat").classList.remove("on");saring()};
+document.getElementById("tabRiwayat").onclick=()=>{modeRiwayat=true;document.getElementById("tabRiwayat").classList.add("on");document.getElementById("tabAktif").classList.remove("on");saring()};
+window.addEventListener("storage",saring);
+setInterval(()=>{const n=getOrders().list.length;if(n>window._last){if(window._last!==undefined)bunyi();}window._last=n;saring()},2000);
+saring();
 </script>
-<script>
-let modeTab="aktif";
-let asliHapus=null;
-const tunggu=setInterval(()=>{if(window.hapus&&window.ubah){clearInterval(tunggu);asliHapus=window.hapus;window.hapus=function(id){const c=[...document.querySelectorAll("#orders .card")].find(x=>x.innerHTML.includes("'"+id+"'"));const b=c&&c.querySelector(".badge")?c.querySelector(".badge").textContent.trim():"";if(b==="dihapus"){asliHapus(id);return;}if(confirm("Pindah ke Sampah?")){localStorage.setItem("hapus_"+id,Date.now());window.ubah(id,"dihapus");}};}},500);
-const btnSampah=document.createElement("button");
-btnSampah.textContent="Sampah";
-document.getElementById("tabRiwayat").after(btnSampah);
-function idKartu(c){const m=c.innerHTML.match(/'([^']+)'/);return m?m[1]:"";}
-function saring2(){document.querySelectorAll("#orders .card").forEach(c=>{const b=c.querySelector(".badge")?c.querySelector(".badge").textContent.trim():"";const id=idKartu(c);if(b==="dihapus"){let t=+localStorage.getItem("hapus_"+id);if(!t){t=Date.now();localStorage.setItem("hapus_"+id,t);}if(asliHapus&&Date.now()-t>30*24*60*60*1000){asliHapus(id);return;}if(!c.querySelector(".btnSampah")){c.querySelectorAll("button").forEach(x=>x.style.display="none");const d=document.createElement("div");d.className="btnSampah";d.innerHTML='<button>Pulihkan</button> <button>Hapus permanen</button>';d.children[0].onclick=()=>window.ubah(id,"selesai");d.children[1].onclick=()=>asliHapus(id);c.appendChild(d);}}c.style.display=((modeTab==="aktif"&&b!=="selesai"&&b!=="dihapus")||(modeTab==="riwayat"&&b==="selesai")||(modeTab==="sampah"&&b==="dihapus"))?"":"none";});}
-document.getElementById("tabAktif").addEventListener("click",()=>{modeTab="aktif";saring2();});
-document.getElementById("tabRiwayat").addEventListener("click",()=>{modeTab="riwayat";saring2();});
-btnSampah.onclick=()=>{modeTab="sampah";saring2();};
-new MutationObserver(saring2).observe(document.getElementById("orders"),{childList:true});
-saring2();
-</script>
+</body>
+</html>
