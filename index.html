@@ -36,7 +36,7 @@ input,textarea{width:100%;padding:11px;margin:6px 0 12px;box-sizing:border-box;b
 <script>
 let WA="6285712147646",PIN="1234";
 const SHEET="1sy_NSpQTlyziON3OuyzC9-anE4qDXRpj8Bz83V4Unw8";
-fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&range=A1:B1&headers=0&t=${Date.now()}`)
+
 .then(r=>r.text()).then(t=>{let p=t.trim().split(',');
 let n=(p[0]||'').replace(/[^0-9]/g,'');
 if(n.startsWith('0'))n='62'+n.slice(1);
@@ -45,9 +45,8 @@ let pin=(p[1]||'').replace(/[^0-9]/g,'');
 if(pin.length>=4)PIN=pin;}).catch(()=>{});
 function pengaturan(){
  if(prompt('Masukkan PIN pengaturan:')!==PIN)return alert('PIN salah');
- alert('Kakak akan dibawa ke Google Sheet. Nomor WA di kotak A1 (awalan 62), PIN di kotak B1.');
- location.href=`https://docs.google.com/spreadsheets/d/${SHEET}/edit`;
-}
+ alert('Kakak akan dibawa ke Google Sheet. Nomor WA di kotak A1 (awalan 62), PIN di kotak B1.'); location.href=`https://docs.google.com/spreadsheets/d/${SHEET}/edit`;
+location.href='https://script.google.com/macros/s/AKfycbzqeBC9veO94-iSK6t4tlvFVsn5wKXKej7xXoq4dXnZRMcNXYNBA9IKzQUWpvBqDLkk2w/exec';}
 const DATA={
 "Menu Paket (menu utama, nasi, tempe, teh panas/es)":[["Paket Ayam Pitung",45000],["Paket Ayam Kuda",40000],["Paket Ayam Rempah",43000],["Paket Bebek Pitung",48000],["Paket Bebek Rempah",45000],["Paket Pecak Panggang",30000],["Paket Pecak Wader",35000],["Paket Pecak Belut",35000],["Paket Pecak Telor",23000],["Paket Sop Iga Sapi",45000],["Paket Tongseng Daging",55000],["Paket Ciken Pitung",30000],["Paket Ayhot Rice Bowl",20000],["Paket Kepala Ayam",20000],["Paket Ati Ampela",20000]],
 "Menu Utama":[["Ayam Pitung",35000],["Ayam Kuda",30000],["Ayam Rempah",33000],["Bebek Pitung",38000],["Bebek Rempah",35000],["Pecak Panggang",13000],["Pecak Wader",25000],["Pecak Belut",25000],["Pecak Telor",13000],["Sop Iga Sapi",35000],["Tongseng Daging",45000],["Ciken Pitung",20000],["Ayhot Rice Bowl",15000],["Kepala Ayam",10000],["Ati Ampela",10000]],
