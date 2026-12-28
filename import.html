@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import Menu</title>
+<style>body{font-family:system-ui;padding:24px;background:#faf6f0;color:#3b2a1e}
+button{background:#8a5a2b;color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;width:100%}
+#s{white-space:pre-wrap;margin-top:16px;line-height:1.6}</style></head><body>
+<h2>Import Menu Lama ke Supabase</h2>
+<button id="b">Mulai Import</button><div id="s">Siap.</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const s=document.getElementById('s');
+document.getElementById('b').onclick=async()=>{
+try{
+s.textContent='Membaca admin.html...';
+const adm=await(await fetch('admin.html')).text();
+const url=adm.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
+const key=adm.match(/sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+/)[0];
+const tabel=adm.match(/\.from\(['"](\w+)['"]\)/)[1];
+const db=supabase.createClient(url,key);
+const {data:{session}}=await db.auth.getSession();
+if(!session){s.innerHTML='Belum login. <a href="admin.html">Login di admin dulu</a>, habis itu balik ke halaman ini.';return;}
+s.textContent='Membaca menu lama dari index.html...';
+const idx=await(await fetch('index.html')).text();
+let i=idx.indexOf('DATA'),j=idx.indexOf('{',i),d=0,k=j;
+for(;k<idx.length;k++){if(idx[k]=='{')d++;if(idx[k]=='}'&&--d==0)break;}
+const DATA=new Function('return '+idx.slice(j,k+1))();
+const {data:ada,error:e1}=await db.from(tabel).select('*').limit(1);
+if(e1)throw e1;
+const kolom=ada&&ada[0]?Object.keys(ada[0]):['nama','harga','kategori','deskripsi','foto'];
+const pilih=(...n)=>n.find(x=>kolom.includes(x));
+const cN=pilih('nama','name'),cH=pilih('harga','price'),cK=pilih('kategori','category'),
+cD=pilih('deskripsi','description','catatan','desc'),cF=pilih('foto','image_url','gambar','image');
+const {data:semua}=await db.from(tabel).select(cN);
+const sudah=new Set((semua||[]).map(r=>String(r[cN]).toLowerCase()));
+let rows=[];
+for(const kat in DATA)for(const m of DATA[kat]){
+ if(sudah.has(String(m[0]).toLowerCase()))continue;
+ sudah.add(String(m[0]).toLowerCase());
+ const r={};r[cN]=m[0];if(cH)r[cH]=m[1];if(cK)r[cK]=kat;
+ if(cD)r[cD]=m[2]||'';if(cF)r[cF]=m[3]||'';rows.push(r);
+}
+if(!rows.length){s.textContent='Semua menu sudah ada di Supabase, tidak ada yang perlu diimport.';return;}
+s.textContent='Mengimport '+rows.length+' menu...';
+const {error}=await db.from(tabel).insert(rows);
+if(error)throw error;
+s.textContent='✅ Berhasil! '+rows.length+' menu masuk ke Supabase.\n\n'+rows.map(r=>'- '+r[cN]).join('\n');
+}catch(e){s.textContent='❌ Gagal: '+(e.message||e);}
+};
+</script></body></html>
