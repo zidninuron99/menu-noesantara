@@ -43,11 +43,7 @@ let modeRiwayat=false;
 const tombol=document.createElement("div");
 tombol.style.margin="0 0 14px";tombol.gaya.display="flex";
 tombol.innerHTML='<button id="tabAktif">Aktif</button> <button id="tabRiwayat">Riwayat</button>';
-document.getElementById("suara").after(tombol);
-function saring(){document.querySelectorAll("#orders .card").forEach(c=>{const selesai=c.querySelector(".badge")&&c.querySelector(".badge").textContent.trim()==="selesai";c.style.display=(modeRiwayat?selesai:!selesai)?"":"none";});}
-document.getElementById("tabAktif").onclick=()=>{modeRiwayat=false;saring();};
-document.getElementById("tabRiwayat").onclick=()=>{modeRiwayat=true;saring();};
-new MutationObserver(saring).observe(document.getElementById("orders"),{childList:true});
+document.getElementById("suara").after(tombol);;
 </script>
 <script>
 let modeTab="aktif";
