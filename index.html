@@ -80,7 +80,7 @@ $('copyright').textContent='© '+new Date().getFullYear()+' Caffe & Resto Noesan
 const jam=new Date().getHours();
 $('status').textContent=(jam>=BUKA&&jam<TUTUP)?'🟢 Buka, sampai '+TUTUP+'.00':'🔴 Tutup, buka jam '+BUKA+'.00';
 const mejaQR=new URLSearchParams(location.search).get('meja');if(mejaQR)$('meja').value='Meja '+mejaQR;
-let items=[],cart={},kataktif='Semua';
+let items=[],cart={},katAktif='Semua';
 const g=(r,...n)=>{for(const x of n)if(r[x]!=null&&r[x]!=='')return r[x];return ''};
 async function muat(){try{
 const adm=await(await fetch('admin.html')).text();
