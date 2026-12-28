@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Noesantara</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:sans-serif;background:#141414;color:#eee;padding:20px}
+input,textarea{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #555;box-sizing:border-box}
+button{background:#c9a227;border:0;padding:11px 18px;border-radius:10px;font-weight:bold;margin:5px 0}
+.card{background:#222;padding:14px;border-radius:12px;margin:10px 0}
+</style></head><body>
+<h1>Admin Menu Noesantara</h1>
+<div id="loginBox">
+<input id="email" type="email" placeholder="Email admin">
+<input id="password" type="password" placeholder="Password admin">
+<button onclick="login()">Masuk</button>
+</div>
+<div id="formBox" style="display:none">
+<input id="name" placeholder="Nama menu">
+<textarea id="description" placeholder="Deskripsi"></textarea>
+<input id="price" type="number" placeholder="Harga">
+<input id="category" placeholder="Kategori">
+<input id="image_url" placeholder="Link foto (boleh kosong)">
+<button onclick="simpan()">Simpan Menu</button>
+<button onclick="logout()">Keluar</button>
+<div id="list"></div>
+</div>
+<script>
+const db=supabase.createClient("https://fejltysvlvsgyfctbyjo.supabase.co","sb_publishable_b6ATfMZtCypIZ4LkG1SkAw_3y70_56o");
+async function login(){
+ const{error}=await db.auth.signInWithPassword({email:email.value,password:password.value});
+ if(error)return alert(error.message);
+ tampil();
+}
+async function tampil(){
+ loginBox.style.display="none";formBox.style.display="block";
+ const{data,error}=await db.from("menu_items").select("*").order("created_at");
+ if(error)return alert(error.message);
+ list.innerHTML=data.map(m=>`<div class="card"><b>${m.name}</b><br>Rp${Number(m.price).toLocaleString("id-ID")}<br>
+ <button onclick="hapus('${m.id}')">Hapus</button></div>`).join("")||"Belum ada menu di Supabase";
+}
+async function simpan(){
+ const{error}=await db.from("menu_items").insert({name:name.value,description:description.value,price:Number(price.value),category:category.value,image_url:image_url.value||null});
+ if(error)return alert(error.message);
+ alert("Tersimpan");tampil();
+}
+async function hapus(id){await db.from("menu_items").delete().eq("id",id);tampil();}
+async function logout(){await db.auth.signOut();location.reload();}
+db.auth.getSession().then(({data})=>{if(data.session)tampil();});
+</script></body></html>
