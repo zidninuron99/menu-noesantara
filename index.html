@@ -1,214 +1,133 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Caffe & Resto Noesantara</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOESANTARA - Menu</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#faf6f0;color:#3b2a1e}
-header{background:#3b2a1e;color:#f5e6c8;padding:18px;text-align:center;position:relative}
-header h1{margin:0;font-size:21px}header p{margin:6px 0 0}
-#btnDapur{display:none;position:absolute;right:12px;top:14px;background:#c9962e;padding:8px 12px}
-main{max-width:620px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-.menuCard{display:flex;gap:12px;align-items:center}
-.foto{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
-.ikon{width:64px;height:64px;border-radius:12px;background:#f0e2c8;display:flex;align-items:center;justify-content:center;font-size:32px;flex:none}
-.catatan{color:#7a6a58;font-size:14px}
-button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
-input,select{width:100%;padding:11px;margin:5px 0 10px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px;background:#fff}
-.harga{color:#8a5a2b;font-weight:700}
-.qty{margin-left:auto;display:flex;gap:8px;align-items:center}.qty button{padding:6px 12px}
-.chip{background:#e8dcc8;color:#3b2a1e;margin:0 6px 12px 0}.chip.aktif{background:#8a5a2b;color:#fff}
-.badge{float:right;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
-#kirim,#btnAuto{width:100%;padding:14px;font-size:16px;background:#c9962e;margin-bottom:12px}
-.tab{background:#e8dcc8;color:#3b2a1e;margin:0 6px 14px 0}.tab.aktif{background:#8a5a2b;color:#fff}
-.selesai{opacity:.55}.jam{color:#8a5a2b}
-</style></head><body>
-<header><h1>☕ Caffe & Resto Noesantara</h1><p id="sub">Pilih menu, kami antar ke mejamu</p>
-<button id="btnDapur">🔒 Dapur</button></header>
-<main>
-<div id="pelanggan">
-<input id="cari" placeholder="🔍 Cari menu...">
-<div id="kategori"></div><div id="menu">Memuat menu...</div>
-<h3>Pesananmu</h3><div id="keranjang">Belum ada menu dipilih</div>
-<p><b>Total: <span id="total">Rp0</span></b></p>
-<label>Nama</label><input id="nama" placeholder="Nama kamu">
-<label>Nomor meja</label><input id="meja" placeholder="Contoh: 5" inputmode="numeric">
-<label>Catatan pesanan</label><input id="catatanPesanan" placeholder="Contoh: nggak pedas">
-<button id="kirim">Kirim Pesanan</button><p id="status"></p>
-</div>
+*{box-sizing:border-box;font-family:system-ui,Arial} body{margin:0;background:#fff7ed;color:#1c1917}
+header{background:#b91c1c;color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:24px;letter-spacing:1px} header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.top{padding:12px 14px}.search{width:100%;padding:12px;border:1px solid #e7c9a9;border-radius:12px;font-size:15px}
+.cats{display:flex;gap:8px;overflow:auto;padding:4px 14px 10px} .cats button{white-space:nowrap;border:1px solid #f0c9a8;background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer} .cats button.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.grid{padding:0 14px 110px;display:grid;gap:12px} .card{background:#fff;border:1px solid #ffe4d1;border-radius:16px;padding:12px;display:flex;gap:12px;cursor:pointer}
+.card img{width:78px;height:78px;object-fit:cover;border-radius:12px;background:#fde68a}
+.card h3{margin:0;font-size:16px} .cat{font-size:11px;background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:999px;display:inline-block;margin:5px 0}
+.desc{font-size:13px;color:#78716c;margin:4px 0;line-height:1.4} .price{font-weight:800;color:#b91c1c}
+.add{margin-left:auto;background:#b91c1c;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.cartbar{position:fixed;left:12px;right:12px;bottom:12px;background:#1c1917;color:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer}
+.adminBtn{position:fixed;top:14px;right:14px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 10px;border-radius:999px;font-size:12px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:end;z-index:20} .modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+.sheet img{width:100%;height:200px;object-fit:cover;border-radius:14px;background:#fde68a}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:700;cursor:pointer;margin-top:8px} .red{background:#b91c1c;color:#fff} .dark{background:#1c1917;color:#fff} .grey{background:#eee}
+.row{display:flex;gap:8px;align-items:center} .qty button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px}
+.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee} .item small{color:#78716c}
+.adminItem{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>NOESANTARA</h1><p>Warung Rasa Nusantara • Ujungnegoro</p><button class="adminBtn" onclick="openAdmin()">⚙️ Admin</button></header>
+<div class="top"><input class="search" id="search" placeholder="Cari menu... contoh: nasi, teh..." oninput="render()"></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div class="cartbar" id="cartbar" onclick="openCart()" style="display:none"><span id="cartText">🛒 Lihat Keranjang</span><b id="cartTotal"></b></div>
 
-<div id="login" style="display:none"><div class="card">
-<h3>🔒 Login Dapur</h3>
-<label>Email</label><input id="email" type="email">
-<label>Password</label><input id="password" type="password">
-<button id="btnLogin" style="width:100%">Masuk</button><p id="loginStatus"></p>
+<!-- Detail -->
+<div class="modal" id="detailModal"><div class="sheet">
+<button onclick="closeModal('detailModal')" style="float:right;border:0;background:#eee;padding:8px 12px;border-radius:999px">✕</button>
+<img id="dImg"><h2 id="dName" style="margin:10px 0 4px"></h2><span class="cat" id="dCat"></span>
+<p class="desc" id="dDesc"></p><h3 class="price" id="dPrice"></h3>
+<label>Catatan untuk menu ini <small>(misal: pedas, tanpa gula, dll)</small></label>
+<textarea id="dNote" placeholder="Tulis catatan..."></textarea>
+<label>Jumlah</label><div class="row qty"><button onclick="chgQty(-1)">-</button><b id="dQty" style="min-width:30px;text-align:center">1</b><button onclick="chgQty(1)">+</button></div>
+<button class="btn red" onclick="addToCart()">+ Tambah ke Keranjang</button>
 </div></div>
 
-<div id="dapur" style="display:none">
-<button class="tab aktif" id="tabPesanan">🍳 Pesanan</button>
-<button class="tab" id="tabMenu">📋 Menu</button>
-<button class="tab" id="btnKeluar">Keluar</button>
-<div id="halPesanan"><div id="orders">Memuat...</div></div>
-<div id="halMenu" style="display:none">
-<button id="btnAuto">✨ Isi catatan otomatis</button>
-<div class="card"><h3>Tambah Menu</h3>
-<label>Nama menu</label><input id="mNama">
-<label>Harga</label><input id="mHarga" inputmode="numeric">
-<label>Kategori</label><input id="mKategori" placeholder="Contoh: Minuman">
-<label>Catatan menu</label><input id="mCatatan">
-<label>Foto menu</label><input id="mFoto" type="file" accept="image/*">
-<button id="btnTambah" style="width:100%">Tambah Menu</button><p id="menuStatus"></p></div>
-<h3>Daftar Menu</h3><div id="daftarMenu">Memuat...</div>
+<!-- Cart -->
+<div class="modal" id="cartModal"><div class="sheet">
+<button onclick="closeModal('cartModal')" style="float:right;border:0;background:#eee;padding:8px 12px;border-radius:999px">✕</button>
+<h2>Keranjang</h2><div id="cartItems"></div>
+<label>Nama Pemesan</label><input id="custName" placeholder="Nama kamu">
+<label>Catatan Umum (opsional)</label><textarea id="custNote" placeholder="Misal: antar ke rumah, pedas semua..."></textarea>
+<h3 id="grandTotal"></h3>
+<button class="btn red" onclick="checkout()">Pesan via WhatsApp</button>
+<button class="btn grey" onclick="clearCart()">Kosongkan Keranjang</button>
 </div></div>
-</main>
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,getDocs,addDoc,onSnapshot,doc,updateDoc,deleteDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const app=initializeApp({apiKey:"AIzaSyCR6Vyc7AJ4j9pmsakxCalC9U6-2F4Rzao",authDomain:"caffe-and-resto-noesantara.firebaseapp.com",projectId:"caffe-and-resto-noesantara",storageBucket:"caffe-and-resto-noesantara.firebasestorage.app",messagingSenderId:"164034575117",appId:"1:164034575117:web:15d7737da5349a2c174e44"});
-const db=getFirestore(app),auth=getAuth(app);
-const $=id=>document.getElementById(id);
-const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let semuaMenu=[],katAktif="Semua";const cart={};
 
-function ikon(m){const t=(m.nama+" "+(m.kategori||"")).toLowerCase();
- if(/kopi|coffee|espresso|latte/.test(t))return"☕";
- if(/teh|wedang|jahe|susu|coklat|jus|es |minum/.test(t))return"🥤";
- if(/mie|bakmi/.test(t))return"🍜";
- if(/ayam/.test(t))return"🍗";
- if(/ikan|lele|nila|gurame/.test(t))return"🐟";
- if(/sate/.test(t))return"🍢";
- if(/nasi|paket/.test(t))return"🍛";
- if(/goreng|kentang|snack|camilan/.test(t))return"🍟";
- if(/roti|kue|dessert|puding/.test(t))return"🍰";
- return"🍽️";}
-function catatanOtomatis(m){const t=m.nama.toLowerCase();
- if(t.includes("wedang"))return"hangat, rempah-rempah";
- if(t.includes("jahe"))return"hangat, pedas jahe";
- if(/kopi|coffee/.test(t))return"disajikan panas / dingin";
- if(t.includes("teh"))return"segar, manisnya pas";
- if(t.includes("jus"))return"buah segar, diblender dadakan";
- if(t.includes("susu"))return"gurih dan creamy";
- if(t.includes("coklat"))return"manis coklat, creamy";
- if(t.startsWith("es ")||t.includes(" es "))return"dingin dan menyegarkan";
- if(t.includes("mie"))return"bumbu gurih, dimasak dadakan";
- if(t.includes("ayam"))return"ayam gurih, sambalnya mantap";
- if(/ikan|lele|nila|gurame/.test(t))return"ikan segar, gurihnya pas";
- if(t.includes("sate"))return"dibakar dadakan, bumbu kacang";
- if(t.includes("nasi goreng"))return"wangi, gurih, dimasak dadakan";
- if(t.includes("nasi"))return"porsi mengenyangkan";
- if(t.includes("goreng"))return"renyah, digoreng dadakan";
- if(t.includes("bakar"))return"dibakar dadakan, bumbu meresap";
- if(t.includes("pedas")||t.includes("sambal"))return"pedasnya nampol";
- return"dibuat dadakan, rasanya mantap";}
+<!-- Admin -->
+<div class="modal" id="adminModal"><div class="sheet">
+<button onclick="closeModal('adminModal')" style="float:right;border:0;background:#eee;padding:8px 12px;border-radius:999px">✕</button>
+<h2>Admin Noesantara</h2>
+<div id="pinBox"><label>Masukkan PIN Admin</label><input id="pin" type="password" placeholder="PIN default: 1234"><button class="btn dark" onclick="checkPin()">Masuk Admin</button><p style="font-size:12px;color:#888">PIN default 1234, bisa diganti di bawah setelah masuk.</p></div>
+<div id="adminBox" style="display:none">
+<h3>Tambah / Edit Menu</h3>
+<input type="hidden" id="editId">
+<input id="fName" placeholder="Nama Menu *">
+<input id="fCat" placeholder="Kategori * misal: Makanan, Minuman, Cemilan">
+<input id="fPrice" type="number" placeholder="Harga * misal: 15000">
+<input id="fImg" placeholder="Link Foto (opsional, kosongkan = pakai gambar default)">
+<textarea id="fDesc" placeholder="Deskripsi * misal: Nasi hangat + ayam geprek pedas..."></textarea>
+<button class="btn red" onclick="saveMenu()">Simpan Menu</button>
+<button class="btn grey" onclick="resetForm()">Batal / Form Baru</button>
+<hr>
+<label>Ganti PIN Admin</label><input id="newPin" placeholder="PIN baru">
+<button class="btn dark" onclick="changePin()">Ganti PIN</button>
+<hr><h3>Daftar Menu (bisa edit / hapus)</h3><div id="adminList"></div>
+<button class="btn grey" onclick="resetDefault()">Kembalikan ke Menu Contoh</button>
+<p style="font-size:12px;color:#888">Semua perubahan tersimpan otomatis di HP ini. Pelanggan lihat menu terbaru dari HP ini kalau buka linknya di HP yang sama. Untuk update ke semua pelanggan, kakak tinggal salin kode ini kalau perlu.</p>
+</div></div></div>
 
-async function muatMenu(){const snap=await getDocs(collection(db,"menu"));
- semuaMenu=snap.docs.map(d=>({id:d.id,...d.data()}))
- .sort((a,b)=>(a.kategori||"").localeCompare(b.kategori||"")||a.nama.localeCompare(b.nama));
- renderKat();renderMenu();renderDaftar();}
-function renderKat(){const kats=["Semua",...new Set(semuaMenu.map(m=>m.kategori).filter(Boolean))];
- $("kategori").innerHTML=kats.map(k=>`<button class="chip ${k===katAktif?"aktif":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
- $("kategori").querySelectorAll("button").forEach(b=>b.onclick=()=>{katAktif=b.dataset.k;renderKat();renderMenu();});}
-function renderMenu(){const q=$("cari").value.toLowerCase();const el=$("menu");el.innerHTML="";
- semuaMenu.filter(m=>(katAktif==="Semua"||m.kategori===katAktif)&&m.nama.toLowerCase().includes(q)).forEach(m=>{
-  const foto=m.foto||m.gambar||"",cat=m.catatan||m.deskripsi||"";
-  const div=document.createElement("div");div.className="card menuCard";
-  div.innerHTML=`${foto?`<img class="foto" src="${foto}">`:`<div class="ikon">${ikon(m)}</div>`}
-   <div><b>${esc(m.nama)}</b>${cat?`<br><span class="catatan">${esc(cat)}</span>`:""}<br><span class="harga">${rp(m.harga)}</span></div>
-   <div class="qty"><button>-</button><span>${cart[m.id]?.jumlah||0}</span><button>+</button></div>`;
-  const[minus,jml,plus]=div.querySelectorAll("button,span");
-  const ubah=d=>{cart[m.id]=cart[m.id]||{nama:m.nama,harga:Number(m.harga)||0,jumlah:0};();
-  
- if(!el.children.length)el.textContent="Menu tidak ditemukan";}
-$("cari").oninput=renderMenu;
-function renderCart(){const items=Object.values(cart).filter(i=>i.jumlah>0);
- $("keranjang").innerHTML=items.length?items.map(i=>`${esc(i.nama)} x${i.jumlah} = ${rp(i.harga*i.jumlah)}`).join("<br>"):"Belum ada menu dipilih";
- $("total").textContent=rp(items.reduce((s,i)=>s+i.harga*i.jumlah,0));}
-$("kirim").onclick=async()=>{const items=Object.values(cart).filter(i=>i.jumlah>0);
- const nama=$("nama").value.trim(),meja=$("meja").value.trim();
- if(!items.length||!nama||!meja){$("status").textContent="Pilih menu, isi nama dan nomor meja dulu ya";return;}
- $("status").textContent="Mengirim...";
- try{await addDoc(collection(db,"pesanan"),{nama,meja,items,item:items,catatan:$("catatanPesanan").value.trim(),
-  total:items.reduce((s,i)=>s+i.harga*i.jumlah,0),status:"baru",createdAt:serverTimestamp()});
-  $("status").textContent="✅ Pesanan terkirim, ditunggu ya!";}
- catch(e){$("status").textContent="Gagal kirim: "+e.message;}};
-const mejaParam=new URLSearchParams(location.search).get("meja");
-if(mejaParam)$("meja").value=mejaParam;
+<script>
+const WA_NUMBER="6281234567890"; // GANTI NOMOR WA KAKAK DISINI
+const DEFAULT_MENU=[
+{id:"1",name:"Nasi Goreng Nusantara",cat:"Makanan",price:18000,desc:"Nasi goreng spesial bumbu rempah, telur, kerupuk & timun. Porsi kenyang.",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600"},
+{id:"2",name:"Mie Goreng Pedas",cat:"Makanan",price:15000,desc:"Mie goreng gurih pedas, sayur, telur & bawang goreng. Bisa request level pedas di catatan.",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600"},
+{id:"3",name:"Ayam Geprek",cat:"Makanan",price:20000,desc:"Ayam crispy digeprek sambal bawang. Nasi hangat + lalapan.",img:"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=600"},
+{id:"4",name:"Es Teh Manis",cat:"Minuman",price:5000,desc:"Teh melati diseduh fresh, manis pas. Dingin / hangat.",img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"},
+{id:"5",name:"Es Jeruk Peras",cat:"Minuman",price:8000,desc:"Jeruk peras asli 100%, tanpa pengawet. Segar banget.",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600"},
+{id:"6",name:"Pisang Goreng Madu",cat:"Cemilan",price:12000,desc:"Pisang goreng crispy siram madu, isi 5 pcs.",img:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600"},
+];
+let menus=JSON.parse(localStorage.getItem('noesantara_menus')||'null')||DEFAULT_MENU;
+let pin=localStorage.getItem('noesantara_pin')||'1234';
+let cart=JSON.parse(localStorage.getItem('noesantara_cart')||'[]');
+let activeCat='Semua', current=null, qty=1;
 
-$("btnDapur").onclick=()=>{$("pelanggan").style.display="none";$("btnDapur").style.display="none";
- $("sub").textContent="Halaman dapur";
- if(auth.currentUser)$("dapur").style.display="block";else $("login").style.display="block";};
-if(new URLSearchParams(location.search).get("dapur")==="1"||location.hash==="#dapur")$("btnDapur").click();
-$("btnLogin").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
- catch(e){$("loginStatus").textContent="Gagal masuk, cek email dan passwordnya ya";}};
-$("btnKeluar").onclick=()=>signOut(auth).then(()=>location.href=location.pathname);
-onAuthStateChanged(auth,u=>{if(u&&$("pelanggan").style.display==="none"){
- $("login").style.display="none";$("dapur").style.display="block";}});
-function gantiTab(menu){$("halPesanan").style.display=menu?"none":"block";
- $("halMenu").style.display=menu?"block":"none";
- $("tabPesanan").classList.toggle("aktif",!menu);$("tabMenu").classList.toggle("aktif",menu);}
-$("tabPesanan").onclick=()=>gantiTab(false);
-$("tabMenu").onclick=()=>gantiTab(true);
-
-const tahap={baru:["dimasak","🍳 Mulai Masak"],dimasak:["siap","✅ Siap Diantar"],siap:["selesai","🛎️ Sudah Diantar"]};
-window.ubah=(id,s)=>updateDoc(doc(db,"pesanan",id),{status:s});
-onSnapshot(collection(db,"pesanan"),snap=>{
- const list=snap.docs.map(d=>({id:d.id,...d.data()}))
- .sort((a,b)=>((a.status==="selesai")-(b.status==="selesai"))||((a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)));
- $("orders").innerHTML=list.length?list.map(o=>{const isi=o.items||o.item||[],st=o.status||"baru";
-  const jam=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
-  return`<div class="card ${st==="selesai"?"selesai":""}"><span class="badge">${st}</span>
-  <b>Meja ${esc(o.meja)} - ${esc(o.nama)}</b><br><span class="jam">🕐 Jam masuk: <b>${jam}</b></span><br>
-  ${isi.map(i=>esc(i.nama)+" x"+i.jumlah).join("<br>")}${o.catatan?`<br>📝 ${esc(o.catatan)}`:""}
-  <br><span class="harga">${rp(o.total)}</span>
-  ${tahap[st]?`<br><br><button style="width:100%" onclick="ubah('${o.id}','${tahap[st][0]}')">${tahap[st][1]}</button>`:""}</div>`;}).join("")
- :"Belum ada pesanan";});
-
-function bacaFoto(file){return new Promise(res=>{if(!file)return res("");
- const img=new Image(),url=URL.createObjectURL(file);
- img.onload=()=>{const c=document.createElement("canvas"),sk=Math.min(1,600/img.width);
-  c.width=img.width*sk;c.height=img.height*sk;
-  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.75));};
- img.src=url;});}
-$("btnTambah").onclick=async()=>{const nama=$("mNama").value.trim();
- if(!nama){$("menuStatus").textContent="Isi nama menunya dulu ya";return;}
- const foto=await bacaFoto($("mFoto").files[0]);
- await addDoc(collection(db,"menu"),{nama,harga:Number($("mHarga").value)||0,
-  kategori:$("mKategori").value.trim(),catatan:$("mCatatan").value.trim(),foto});
- $("menuStatus").textContent="✅ Menu ditambahkan";muatMenu();};
-
-function renderDaftar(){const el=$("daftarMenu");el.innerHTML="";
- semuaMenu.forEach(m=>{const div=document.createElement("div");div.className="card";
-  div.innerHTML=`<b>${esc(m.nama)}</b>
-   <label>Nama menu</label><input class="eNama" value="${esc(m.nama)}">
-   <label>Harga</label><input class="eHarga" inputmode="numeric" value="${Number(m.harga)||0}">
-   <label>Kategori</label><input class="eKategori" value="${esc(m.kategori||"")}">
-   <label>Catatan menu</label><input class="eCatatan" value="${esc(m.catatan||m.deskripsi||"")}">
-   <label>Foto menu</label><input class="eFoto" type="file" accept="image/*">
-   <button class="eSimpan">Simpan</button> <button class="eHapus" style="background:#b03a2e">Hapus</button> <span class="eStatus"></span>`;
-  div.querySelector(".eSimpan").onclick=async e=>{e.target.textContent="Menyimpan...";
-   const fotoBaru=await bacaFoto(div.querySelector(".eFoto").files[0]);
-   const data={nama:div.querySelector(".eNama").value.trim(),
-    harga:Number(div.querySelector(".eHarga").value)||0,
-    kategori:div.querySelector(".eKategori").value.trim(),
-    catatan:div.querySelector(".eCatatan").value.trim()};
-   if(fotoBaru)data.foto=fotoBaru;
-   await updateDoc(doc(db,"menu",m.id),data);
-   div.querySelector(".eStatus").textContent="✅ Tersimpan";e.target.textContent="Simpan";muatMenu();};
-  div.querySelector(".eHapus").onclick=async()=>{if(confirm("Hapus "+m.nama+"?")){
-   await deleteDoc(doc(db,"menu",m.id));muatMenu();}};
-  el.appendChild(div);});}
-
-$("btnAuto").onclick=async()=>{const kosong=semuaMenu.filter(m=>!(m.catatan||m.deskripsi||"").trim());
- if(!kosong.length){alert("Semua menu sudah ada catatannya kak 🎉");return;}
- if(!confirm("Isi catatan otomatis buat "+kosong.length+" menu?"))return;
- $("btnAuto").textContent="⏳ Mengisi "+kosong.length+" menu...";
- for(const m of kosong)await updateDoc(doc(db,"menu",m.id),{catatan:catatanOtomatis(m)});
- $("btnAuto").textContent="✨ Isi catatan otomatis";
- alert("Beres kak 🎉 "+kosong.length+" menu sudah keisi catatannya");
- muatMenu();};
-
-muatMenu();
-</script></body></html>
+function save(){localStorage.setItem('noesantara_menus',JSON.stringify(menus));localStorage.setItem('noesantara_cart',JSON.stringify(cart));}
+function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
+function render(){
+ let q=(document.getElementById('search').value||'').toLowerCase();
+ let cats=['Semua',...new Set(menus.map(m=>m.cat))];
+ document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===activeCat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+ let list=menus.filter(m=>(activeCat==='Semua'||m.cat===activeCat)&& (m.name.toLowerCase().includes(q)||m.desc.toLowerCase().includes(q)));
+ document.getElementById('grid').innerHTML=list.length?list.map(m=>`
+ <div class="card" onclick="openDetail('${m.id}')">
+ <img src="${m.img||'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600'}">
+ <div style="flex:1"><h3>${m.name}</h3><span class="cat">${m.cat}</span><p class="desc">${m.desc}</p><div class="price">${rp(m.price)}</div></div>
+ <button class="add" onclick="event.stopPropagation();quickAdd('${m.id}')">+</button></div>`).join(''):'<p style="text-align:center;color:#888">Belum ada menu di kategori ini. Tambah lewat Admin ya.</p>';
+ let total=cart.reduce((s,i)=>s+i.price*i.qty,0), count=cart.reduce((s,i)=>s+i.qty,0);
+ let bar=document.getElementById('cartbar'); bar.style.display=count?'flex':'none';
+ document.getElementById('cartText').innerText=`🛒 ${count} item • Lihat Keranjang`;
+ document.getElementById('cartTotal').innerText=rp(total);
+}
+function setCat(c){activeCat=c;render()}
+function openDetail(id){current=menus.find(m=>m.id===id); qty=1; document.getElementById('dQty').innerText=qty;
+ document.getElementById('dImg').src=current.img||'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600';
+ document.getElementById('dName').innerText=current.name; document.getElementById('dCat').innerText=current.cat;
+ document.getElementById('dDesc').innerText=current.desc; document.getElementById('dPrice').innerText=rp(current.price);
+ document.getElementById('dNote').value=''; document.getElementById('detailModal').classList.add('open')}
+function chgQty(d){qty=Math.max(1,qty+d);document.getElementById('dQty').innerText=qty}
+function quickAdd(id){current=menus.find(m=>m.id===id);qty=1;document.getElementById('dNote').value='';addToCart()}
+function addToCart(){let note=document.getElementById('dNote').value.trim();
+ let ex=cart.find(c=>c.id===current.id&&c.note===note); if(ex)ex.qty+=qty; else cart.push({id:current.id,name:current.name,price:current.price,note,qty});
+ save();closeModal('detailModal');render();alert('Ditambahkan ke keranjang ✅')}
+function openCart(){let box=document.getElementById('cartItems');
+ box.innerHTML=cart.length?cart.map((c,idx)=>`<div class="item"><div style="flex:1"><b>${c.name}</b> x ${c.qty}<br><small>${c.note? 'Catatan: '+c.note+' • ':''}${rp(c.price)} / pcs</small></div><b>${rp(c.price*c.qty)}</b><button onclick="delCart(${idx})" style="border:0;background:#fee2e2;padding:6px 10px;border-radius:8px">🗑️</button></div>`).join(''):'<p>Keranjang masih kosong</p>';
+ document.getElementById('grandTotal').innerText='Total: '+rp(cart.reduce((s,i)=>s+i.price*i.qty,0));
+ document.getElementById('cartModal').classList.add('open')}
+function delCart(i){cart.splice(i,1);save();render();openCart()}
+function clearCart(){cart=[];save();render();openCart()}
+function checkout(){if(!cart.length)return alert('Keranjang kosong');
+ let name=document.getElementById('custName').value.trim()||'Pelanggan'; let umum=document.getElementById('custNote').value.trim();
+ let msg=`Halo Noesantara! Saya mau pesan:\n\n`+cart.map(c=>`• ${c.name} x${
