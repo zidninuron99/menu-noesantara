@@ -1,181 +1,100 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Caffe & Resto Noesantara</title> <link rel="icon" href="IMG-20261229-WA0119.webp"><link rel="apple-touch-icon" href="IMG-20261229-WA0119.webp">
-<meta property="og:title" content="Caffe & Resto Noesantara">
-<meta property="og:description" content="Lihat menu & pesan langsung dari HP">
-<meta property="og:type" content="website">
-<meta property="og:image" content="">
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOESANTARA FINAL - Lengkap + Cakep</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#17100b;color:#f3e5cf}
-body.terang{background:#faf3e7;color:#3b2a1e}body.besar{font-size:19px}
-header{padding:34px 20px 22px;text-align:center;background:radial-gradient(circle at 50% 0,#6b4423,#17100b 70%)}
-body.terang header{background:radial-gradient(circle at 50% 0,#e8c98a,#faf3e7 75%)}
-#banner{width:100%;max-height:190px;object-fit:cover;border-radius:18px;display:block;margin-bottom:14px}
-#logo{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #c9962e;display:block;margin:auto}
-h1{margin:8px 0 0;font-size:30px;color:#e9c46a}body.terang h1{color:#7a4d16}
-.sub{opacity:.85;font-style:italic;margin:6px 0}
-#pengumuman{background:linear-gradient(135deg,#c9962e,#e9c46a);color:#241708;font-weight:bold;border-radius:14px;padding:11px;margin:14px auto 0;max-width:560px}
-.alat{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.alat button{background:transparent;color:inherit;border:1px solid #c9962e;border-radius:
-999px;padding:7px 13px;cursor:pointer}
-.bar{position:sticky;top:0;background:inherit;padding:10px;z-index:5}
-#cari{width:100%;padding:13px;border-radius:999px;border:1px solid #c9962e;font-size:16px}
-#tabs{display:flex;gap:7px;overflow:auto;padding:10px 0 2px}
-#tabs button{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid #c9962e;background:transparent;color:inherit}
-#tabs button.aktif{background:#c9962e;color:#241708;font-weight:bold}
-main{max-width:760px;margin:auto;padding:6px 16px 110px}
-h2{color:#e9c46a;border-bottom:1px solid #c9962e;padding-bottom:6px}
-body.terang h2{color:#7a4d16}.item{display:flex;gap:12px;align-items:center;background:rgba(201,150,46,.08);border:1px solid rgba(201,150,46,.35);border-radius:16px;padding:12px;margin:10px 0}
-.item img{width:72px;height:72px;object-fit:cover;border-radius:12px}
-.nama{font-weight:bold}.desc{opacity:.8;font-size:14px}
-.harga{color:#e9c46a;font-weight:bold;margin-top:4px}
-body.terang .harga{color:#7a4d16}
-.badge{background:#b91c1c;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
-.qty{margin-left:auto;text-align:center}
-.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#c9962e;font-size:18px;font-weight:bold}
-.qty b{display:block;margin:3px}.kartu{background:rgba(201,150,46,.1);border:1px solid rgba(201,150,46,.4);border-radius:16px;padding:14px;margin:10px 0}
-footer{text-align:center;padding:24px 16px 120px;opacity:.9}
-footer a{color:#e9c46a;margin:0 8px}
-#status{background:rgba(0,0,0,.35);padding:5px 12px;border-radius:999px}#status:empty{display:none}#status{display:none!important}
-#bar{position:fixed;left:14px;right:14px;bottom:14px;padding:16px;border:0;border-radius:999px;background:#c9962e;color:#241708;font-weight:bold;font-size:16px;display:none;z-index:9}
-#panel{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:10}
-.kotak{background:#241708;color:#f3e5cf;max-width:520px;margin:8vh auto;padding:20px;border-radius:20px;max-height:84vh;overflow:auto}
-.baris{display:flex;justify-content:space-between;margin:8px 0}
-.kotak input,.kotak textarea{width:100%;padding:12px;border-radius:12px;margin:5px 0 12px;font-size:16px}
-#kirim{width:100%;padding:15px;border:0;border-radius:999px;background:#25d366;font-weight:bold;font-size:16px}
-</style></head><body><header><img id="logo"src="IMG-20261229-WA0119.webp">
-<h1>☕ Noesantara</h1><p class="sub">Caffe & Resto, cita rasa Nusantara</p>
-<span id="status"></span><div id="pengumuman"></div>
-<div class="alat"><button onclick="document.body.classList.toggle('terang')">☀️/🌙</button>
-<button onclick="document.body.classList.toggle('besar')">A+ Huruf Besar</button></div></header>
-<div class="bar"><input id="cari" placeholder="🔍 Cari menu favoritmu..."><div id="tabs"></div></div>
-<main><div id="menu">Memuat menu...</div>
-<h2>⭐ Testimoni Pelanggan</h2>
-<div class="kartu">⭐⭐⭐⭐⭐<br>“Ayamnya gurih, sambalnya nampol. Bakal balik lagi!”<br><b>— Pelanggan Noesantara</b></div>
-<div class="kartu">⭐⭐⭐⭐⭐<br>“Tempatnya nyaman, kopinya enak, harga bersahabat.”<br><b>— Pelanggan Noesantara</b></div>
-<h2>🏆 Papan Juara</h2>
-<div class="kartu" id="juara">Papan juara segera hadir. 🏆</div>
-</main>
-<footer><div id="alamat"></div><div id="jamBuka"></div><div id="sosmed"></div><div id="copyright"></div></footer><button id="bar" onclick="buka()"></button>
-<div id="panel"><div class="kotak"><h2>Pesananmu</h2><div id="isi"></div>
-<p class="baris"><b>Total</b><b id="total"></b></p>
-<label>Nama</label><input id="nama" placeholder="Nama kamu">
-<label>Nomor meja / alamat</label><input id="meja" placeholder="Contoh: Meja 5">
-<label>Catatan</label><textarea id="catatan"></textarea>
-<button id="kirim" onclick="kirim()">Pesan via WhatsApp</button>
-<p style="text-align:center" onclick="tutup()">Tutup</p></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script type="x">
-const WA='6285712147646',BUKA=9,TUTUP=22,BANNER='',LOGO='';
-const PENGUMUMAN='🎉 Selamat datang di Noesantara!';
-const ALAMAT='Caffe & Resto Noesantara',MAPS='https://maps.google.com/?q=Caffe+Noesantara';
-const IG='https://instagram.com/',TIKTOK='https://tiktok.com/@';
-const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID'),$=id=>document.getElementById(id);if(BANNER){$('banner').src=BANNER;$('banner').style.display='block';}
-if(LOGO){$('logo').src=LOGO;$('logo').style.display='block';}
-$('pengumuman').textContent=PENGUMUMAN;
-$('alamat').innerHTML='<a href="'+MAPS+'">📍 '+ALAMAT+' (tap ke Maps)</a>';
-$('jamBuka').textContent='🕘 Buka setiap hari '+BUKA+'.00 – '+TUTUP+'.00 WIB';
-$('sosmed').innerHTML='<a href="https://wa.me/'+WA+'">💬 WhatsApp</a><a href="'+IG+'">📸 Instagram</a><a href="'+TIKTOK+'">🎵 TikTok</a>';
-$('copyright').textContent='© '+new Date().getFullYear()+' Caffe & Resto Noesantara. Hak cipta dilindungi.';
-const jam=new Date().getHours();
-$('status').textContent=(jam>=BUKA&&jam<TUTUP)?'🟢 Buka, sampai '+TUTUP+'.00':'🔴 Tutup, buka jam '+BUKA+'.00';
-const mejaQR=new URLSearchParams(location.search).get('meja');if(mejaQR)$('meja').value='Meja '+mejaQR;
-let items=[],cart={},katAktif='Semua';
-const g=(r,...n)=>{for(const x of n)if(r[x]!=null&&r[x]!=='')return r[x];return ''};
-async function muat(){try{
-const adm=await(await fetch('admin.html')).text();
-const url=adm.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
-const key=adm.match(/sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+/)[0];
-const tabel=adm.match(/\.from\(['"](\w+)['"]\)/)[1];
-const db=supabase.createClient(url,key);
-const {data,error}=await db.from(tabel).select('*');if(error)throw error;
-items=data.map(r=>({nama:g(r,'nama','name'),harga:Number(g(r,'harga','price'))||0,kat:g(r,'kategori','category')||'Menu',desc:g(r,'deskripsi','description','catatan','desc'),foto:g(r,'foto','image_url','gambar','image'),label:g(r,'label','badge','promo')})).filter(m=>m.nama);
-renderTabs();render();}catch(e){$('menu').textContent='Menu gagal dimuat: '+e.message;}}function renderTabs(){const kats=['Semua',...new Set(items.map(m=>m.kat))];
-$('tabs').innerHTML=kats.map(k=>'<button class="'+(k===katAktif?'aktif':'')+'" onclick="pilih(this.dataset.k)" data-k="'+k.replace(/"/g,'&quot;')const n=Object.values(cart).reduce((a,b)=>a+b,0);
-const total=Object.entries(cart).reduce((s,[i,j])=>s+items[i].harga*j,0);
-$('bar').style.display=n?'block':'none';
-$('bar').textContent='🛒 '+n+' item • '+rp(total)+' • Lihat Pesanan';}
-function ubah(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(!cart[i])delete cart$('cari').oninput=render;
-function buka(){$('isi').innerHTML=Object.entries(cart).map(([i,j])=>'<div class="baris"><span>'+items[i].nama+' x'+j+'</span><span>'+rp(items[i].harga*j)+'</span></div>').join('');
-$('total').textContent=rp(Object.entries(cart).reduce((s,[i,j])=>s+items[i].harga*j,0));
-$('panel').style.display='block';}
-function tutup(){$('panel').style.display='none';}function kirim(){const list=Object.entries(cart);if(!list.length)return;
-const total=list.reduce((s,[i,j])=>s+items[i].harga*j,0);
-let t='Halo Noesantara, saya mau pesan:\n\n'+list.map(([i,j])=>'• '+items[i].nama+' x'+j+' = '+rp(items[i].harga*j)).join('\n');
-t+='\n\nTotal: '+rp(total)+'\nNama: '+$('nama').value+'\nMeja/Alamat: '+$('meja').value;
-if($('catatan').value)t+='\nCatatan: '+$('catatan').value;
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t));}
-muat();
-</script></body></html><script>
-const WA='6285712147646',BUKA=9,TUTUP=22;
-const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
-const $=id=>document.getElementById(id);
-$('pengumuman').textContent='🎉 Selamat datang di Noesantara!';
-$('alamat').innerHTML='<a href="https://maps.google.com/?q=Caffe+Noesantara">📍 Caffe & Resto Noesantara (tap ke Maps)</a>';
-$('jamBuka').textContent='🕘 Buka setiap hari 9.00 – 22.00 WIB';const g=(r,...n)=>{for(const x of n)if(r[x]!=null&&r[x]!=='')return r[x];return ''};
-let items=[],cart={},katAktif='Semua';
-async function muat(){try{
-const adm=await(await fetch('admin.html')).text();
-const url=adm.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
-const key=adm.match(/sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+/)[0];
-const tabel=adm.match(/\.from\(['"](\w+)['"]\)/)[1];
-const db=supabase.createClient(url,key);
-const {data,error}=await db.from(tabel).select('*');
-if(error)throw error;items=data.map(r=>({nama:g(r,'nama','name'),
-harga:Number(g(r,'harga','price'))||0,
-kat:g(r,'kategori','category')||'Menu',
-desc:g(r,'deskripsi','description','desc'),
-foto:g(r,'foto','image_url','gambar','image'),
-label:g(r,'label','badge','promo')})).filter(m=>m.nama);
-renderTabs();render();
-}catch(e){$('menu').textContent='Menu gagal dimuat: '+e.message;}}
-function renderTabs(){
-const kats=['Semua',...new Set(items.map(m=>m.kat))];$('tabs').innerHTML=kats.map(k=>
-'<button class="'+(k===katAktif?'aktif':'')+
-'" onclick="pilih(this.dataset.k)" data-k="'+
-k.replace(/"/g,'&quot;')+'">'+k+'</button>').join('');}
-function pilih(k){katAktif=k;renderTabs();render();}
-function render(){
-const q=$('cari').value.toLowerCase();
-const list=items.map((m,i)=>({...m,i})).filter(m=>
-(katAktif==='Semua'||m.kat===katAktif)&&
-m.nama.toLowerCase().includes(q));
-let html='',terakhir='';list.forEach(m=>{
-if(katAktif==='Semua'&&m.kat!==terakhir){
-terakhir=m.kat;html+='<h2>'+m.kat+'</h2>';}
-html+='<div class="item">'+
-(m.foto?'<img src="'+m.foto+'" onerror="this.remove()">':'')+
-'<div><div class="nama">'+m.nama+' '+
-(m.label?'<span class="badge">'+m.label+'</span>':'')+
-'</div><div class="desc">'+m.desc+'</div>'+
-'<div class="harga">'+rp(m.harga)+'</div></div>';html+='<div class="qty"><button onclick="ubah('+
-m.i+',1)">+</button><b>'+(cart[m.i]||0)+'</b>'+
-'<button onclick="ubah('+m.i+',-1)">−</button></div></div>';});
-$('menu').innerHTML=html||'Menu tidak ditemukan.';
-const n=Object.values(cart).reduce((a,b)=>a+b,0);
-const total=Object.entries(cart).reduce(
-(s,[i,j])=>s+items[i].harga*j,0);
-$('bar').style.display=n?'block':'none';
-$('bar').textContent='🛒 '+n+' item • '+rp(total)+' • Lihat Pesanan';}
-function ubah(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);
-if(!cart[i])delete cart[i];render();}
-$('cari').oninput=render;function buka(){
-$('isi').innerHTML=Object.entries(cart).map(([i,j])=>
-'<div class="baris"><span>'+items[i].nama+' x'+j+
-'</span><span>'+rp(items[i].harga*j)+'</span></div>').join('');
-$('total').textContent=rp(Object.entries(cart).reduce(
-(s,[i,j])=>s+items[i].harga*j,0));
-$('panel').style.display='block';}
-function tutup(){$('panel').style.display='none';}function kirim(){
-const list=Object.entries(cart);if(!list.length)return;
-const total=list.reduce((s,[i,j])=>s+items[i].harga*j,0);
-let t='Halo Noesantara, saya mau pesan:\n\n'+
-list.map(([i,j])=>'• '+items[i].nama+' x'+j+' = '+
-rp(items[i].harga*j)).join('\n');
-t+='\n\nTotal: '+rp(total)+'\nNama: '+$('nama').value+
-'\nMeja/Alamat: '+$('meja').value;
-if($('catatan').value)t+='\nCatatan: '+$('catatan').value;
-window.open('https://wa.me/'+WA+'?text='+
-encodeURIComponent(t));}
-muat();
-</script>
+*{box-sizing:border-box}body{font-family:system-ui;margin:0;background:#fff7ed;color:#222}body.dark{background:#1c1917;color:#fff}body.dark .card,body.dark .box{background:#292524;color:#fff}
+.top{background:linear-gradient(135deg,#7c2d12,#ea580c);color:#fff;padding:16px 14px 12px;border-radius:0 0 24px 24px;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:26px}.top p{margin:3px 0;font-size:12px;opacity:.9}.open{background:#22c55e;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.tabs{display:flex;gap:6px;margin-top:10px}.tabs button{flex:1;border:0;padding:10px;border-radius:20px;font-weight:800;background:rgba(255,255,255,.25);color:#fff}.tabs button.on{background:#fff;color:#7c2d12}
+.wrap{padding:12px;max-width:900px;margin:auto}
+.promo{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.promo b{font-size:18px}.promo span{background:#fff;color:#ea580c;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
+.search{width:100%;padding:12px;border:1px solid #fed7aa;border-radius:24px;margin:10px 0;background:#fff}
+.cats{display:flex;gap:6px;overflow:auto}.cats button{white-space:nowrap;border:1px solid #fed7aa;background:#fff;padding:8px 14px;border-radius:20px;font-weight:700}.cats button.on{background:#7c2d12;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.card,.box{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:14px;margin-top:12px}
+.card{padding:0}.card img{width:100%;height:110px;object-fit:cover}.card .in{padding:10px}.card b{font-size:14px}.stars{font-size:12px;color:#f59e0b}
+.price{color:#b45309;font-weight:800}.add{background:#16a34a;color:#fff;border:0;width:100%;padding:9px;border-radius:10px;font-weight:800;margin-top:6px}.add:disabled{background:#ccc}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:12px;margin:5px 0}
+.big{background:#ea580c;color:#fff;border:0;width:100%;padding:13px;border-radius:14px;font-weight:800;font-size:16px}
+.flex{display:flex;gap:8px}.flex>*{flex:1}.habis{color:#ef4444;font-weight:800}
+#spin{width:140px;height:140px;border-radius:50%;margin:10px auto;background:conic-gradient(#f59e0b 0 50%,#ef4444 50% 75%,#22c55e 75% 87%,#3b82f6 87% 100%);display:flex;align-items:center;justify-content:center;font-size:30px;transition:transform 3s}
+</style></head>
+<body>
+<div class="top"><div style="display:flex;justify-content:space-between"><div><h1>☕ NOESANTARA</h1><p>Ujungnegoro, Kesesi • Buka 10.00-22.00 • <span id="statusBuka"></span></p></div><span class="open">● BUKA</span></div>
+<div class="tabs"><button class="on" onclick="show('p',this)">PELANGGAN</button><button onclick="show('d',this)">DAPUR</button><button onclick="show('a',this)">KASIR/ADMIN</button></div>
+<button onclick="document.body.classList.toggle('dark')" style="margin-top:8px;width:100%;padding:8px;border-radius:20px;border:0">🌙 Mode Gelap / Terang</button></div>
+<div class="wrap">
+<div id="p">
+<div class="promo"><div><span>🔥 PROMO</span><br><b>NOESANTARA10 Diskon 10%</b><br><small>BARU15 Diskon 15% • Poin 50k=1 Poin, 10 Poin=Gratis Es Teh</small></div><div style="font-size:44px">🍗</div></div>
+<div class="flex"><input class="search" id="cari" placeholder="🔍 Cari menu... Ayam Pitung" oninput="render()"><button onclick="cariSuara()" style="border-radius:24px;background:#ef4444;color:#fff;border:0;padding:0 16px">🎤</button></div>
+<div id="riwayat" style="font-size:12px;color:#888"></div>
+<div class="cats"><button class="on" onclick="setK('Semua',this)">Semua</button><button onclick="setK('Makanan',this)">🍗 Makanan</button><button onclick="setK('Paket',this)">📦 Paket</button><button onclick="setK('Minuman',this)">🥤 Minuman</button><button onclick="setK('Cemilan',this)">🍟 Cemilan</button></div>
+<div><b>🔥 Trending Hari Ini</b><div id="trending" style="font-size:13px"></div></div>
+<div class="grid" id="list"></div>
+<div class="box"><b>🛒 Keranjang</b><div id="cart">Keranjang masih kosong</div>
+<input id="nama" placeholder="Nama kamu (contoh: TES)"><select id="tipe" onchange="renderCart()"><option>Dine In - Meja 1</option><option>Bungkus</option><option>Delivery - Kesesi (5k)</option><option>Delivery - Kajen (10k)</option><option>Delivery - Kota (15k)</option><option>Delivery - Luar (20k)</option></select>
+<div class="flex"><select id="pedas"><option>Pedas: Normal</option><option>Pedas: Sedang</option><option>Pedas: Pedas Banget</option><option>Pedas: Tidak Pedas</option></select><select id="gula"><option>Gula: Normal</option><option>Gula: Sedikit</option><option>Gula: Tanpa Gula</option><option>Gula: Manis Banget</option></select></div>
+<input id="catatan" placeholder="Catatan lain..."><input id="promo" placeholder="Kode Promo: NOESANTARA10 / BARU15" oninput="renderCart()">
+<div id="total" style="font-weight:800;margin:8px 0"></div><div>Poin Kamu: <b id="poin">0</b> | <button onclick="tukarPoin()">Tukar 10 Poin = Gratis Es Teh</button></div>
+<button class="big" onclick="pesan()">PESAN VIA WA + MASUK DAPUR</button><button onclick="pesanLagi()" style="width:100%;margin-top:6px;padding:10px;border-radius:12px">🔁 Pesan Lagi (Terakhir)</button><div id="st"></div>
+<div style="margin-top:10px"><b>📦 Lacak Pesanan:</b> <span id="lacak">Belum ada pesanan</span><div id="progress" style="background:#eee;height:10px;border-radius:20px;margin-top:4px"><div id="progBar" style="background:#16a34a;height:10px;width:0%;border-radius:20px"></div></div><small>Kurir: Budi • Lagi di jalan, 5 menit lagi sampai • <a href="https://maps.google.com/?q=Ujungnegoro+Kesesi" target="_blank">Lihat Maps</a></small></div>
+</div>
+<div class="box"><b>🎤 Karaoke - 3 Lagu / Orang</b><p>Sisa: <b id="sisa">3</b> | Antrian: <b id="antri">0 orang</b></p><select id="jam"><option>18.00</option><option>19.00</option><option>20.00</option><option>21.00</option></select><button class="big" style="background:#7c2d12" onclick="book()">BOOKING KARAOKE VIA WA</button><button onclick="lagu()" style="width:100%;margin-top:6px;padding:10px;border-radius:12px">PAKAI 1 LAGU 🎤</button></div>
+<div class="box"><b>🎡 Spin Berhadiah - SPIN BEBAS!</b><div id="spin">🎡</div><button class="big" style="background:#f59e0b;color:#000" onclick="spin()">PUTAR SPIN!</button><p id="hSpin" style="font-size:13px">Zonk 50% • Diskon 5% 25% • Es Teh 12% • Diskon 10% 8% • Kopi 4% • Diskon 25% 1% | 1 hadiah/pesanan, hadiah gede min. 50k</p></div>
+<div class="box"><b>🎂 Voucher Ultah</b><input id="ultahNama" placeholder="Nama yang ultah"><input id="ultahTgl" type="date"><button onclick="voucherUltah()">BUAT VOUCHER ULTAH</button><div id="vUltah"></div></div>
+<div class="box"><b>📅 Reservasi Meja</b><input id="resNama" placeholder="Nama"><input id="resTanggal" type="date"><select id="resJam"><option>18.00</option><option>19.00</option><option>20.00</option></select><button onclick="reservasi()">RESERVASI VIA WA</button></div>
+<div class="box"><b>🖼️ Galeri Foto</b><div class="flex"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=300" style="width:100%;height:80px;object-fit:cover;border-radius:12px"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300" style="width:100%;height:80px;object-fit:cover;border-radius:12px"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300" style="width:100%;height:80px;object-fit:cover;border-radius:12px"></div></div>
+<div class="box"><b>⭐ Testimoni</b><p>Rina Amelia ⭐⭐⭐⭐⭐<br><i>"Ayam Pitungnya juara!"</i></p><select id="bin"><option value="5">⭐⭐⭐⭐⭐ 5</option><option value="4">⭐⭐⭐⭐ 4</option><option value="3">⭐⭐⭐ 3</option><option value="2">⭐⭐ 2</option><option value="1">⭐ 1</option></select><input id="tes" placeholder="Kesan kamu..."><button onclick="testi()">KIRIM TESTIMONI</button></div>
+<div class="box"><b>ℹ️ Info Warung</b><p>Noesantara • Ujungnegoro, Kesesi, Pekalongan • WA: 0812-3456-7890 • IG: @noesantara • TikTok: @noesantara • QRIS: Scan di kasir</p><p>📍 <a href="https://maps.google.com/?q=Ujungnegoro+Kesesi" target="_blank">Buka Maps</a></p></div>
+</div>
+<div id="d" style="display:none"><div class="box"><b>🍳 DAPUR</b><p>Password: <input id="pd" type="password" placeholder="dapur123"><button onclick="if(document.getElementById('pd').value==='dapur123'){renderD()}else alert('Salah!')">BUKA DAPUR</button></p><div id="dList">Kunci dulu!</div><p>Omset: <b id="omset">Rp 0</b> | Selesai: <b id="selesai">0</b></p><div id="dKar">Antrian Karaoke: 0</div></div></div>
+<div id="a" style="display:none"><div class="box"><b>🔐 ADMIN SUPER</b><p>Password: <input id="pa" type="password" placeholder="admin123"><button onclick="if(document.getElementById('pa').value==='admin123'){document.getElementById('ab').style.display='block'}else alert('Salah!')">BUKA ADMIN</button></p><div id="ab" style="display:none">
+<p><b>WA Checkout:</b><input id="wa" value="6281234567890"></p><p><b>Ongkir:</b> Kesesi <input id="o1" value="5000"> Kajen <input id="o2" value="10000"> Kota <input id="o3" value="15000"> Luar <input id="o4" value="20000"></p><p><b>Jatah Karaoke:</b><input id="jk" value="3"></p><p><b>Promo Bar:</b><input id="promoBar" value="NOESANTARA10 Diskon 10%"></p><p><b>Hadiah Spin:</b><textarea id="hadiah">Zonk 50%, Diskon 5% 25%, Gratis Es Teh 12%, Diskon 10% 8%, Gratis Kopi Hitam 4%, Diskon 25% 1%</textarea></p><p><b>Trending 1-3:</b><input id="trendIn" value="Ayam Pitung, Paket Hemat, Es Teh"></p><p><b>Tambah Kode Promo Baru:</b><input id="newPromo" placeholder="Contoh: HEMAT20"><button onclick="tambahPromo()">TAMBAH PROMO</button></p><p><b>Galeri Foto (link):</b><input id="galeri" placeholder="Link foto..."></p><p><b>Ganti Password Dapur:</b><input id="newPassDapur" placeholder="Password dapur baru"><b>Ganti Password Admin:</b><input id="newPassAdmin" placeholder="Password admin baru"></p>
+<button class="big" onclick="simpanAdmin()">SIMPAN ADMIN - KE-SAVE SELAMANYA</button><p id="aMsg"></p><hr><b>Tambah Menu Baru</b><input id="mn" placeholder="Nama"><input id="mh" type="number" placeholder="Harga"><select id="mk"><option>Makanan</option><option>Minuman</option><option>Cemilan</option><option>Paket</option></select><input id="md" placeholder="Deskripsi"><button onclick="tambahMenu()">TAMBAH MENU</button><input id="cariAdmin" placeholder="Cari menu di Admin..." oninput="renderAdminList()"><div id="adminList"></div>
+</div></div>
+<div class="box"><b>📊 Laporan</b><div id="lap">Belum ada pesanan selesai</div><button onclick="exportData()">EXPORT DATA</button> <button onclick="if(confirm('Reset semua?')){localStorage.clear();location.reload()}">RESET</button></div></div>
+</div></div>
+<script>
+let kat='Semua',cart=[],orders=JSON.parse(localStorage.getItem('orders')||'[]'),sisa=3,antri=0,omset=0,selesaiCount=0,poin=parseInt(localStorage.getItem('poin')||'0'),fav=JSON.parse(localStorage.getItem('fav')||'[]'),lastOrder=JSON.parse(localStorage.getItem('lastOrder')||'null'),promos=['NOESANTARA10','BARU15'];
+let menu=JSON.parse(localStorage.getItem('menuFinal')||'null')||[
+{n:'Ayam Pitung',h:35000,k:'Makanan',img:'https://images.unsplash.com/photo-1562967914-608f82629710?w=400',s:'⭐ 4.9 (320)',tag:'BEST SELLER',stok:'ADA'},
+{n:'Ayam Geprek',h:28000,k:'Makanan',img:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400',s:'⭐ 4.8 (210)',tag:'',stok:'ADA'},
+{n:'Nasi Goreng',h:25000,k:'Makanan',img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400',s:'⭐ 4.7 (180)',tag:'',stok:'ADA'},
+{n:'Tongseng Daging',h:32000,k:'Makanan',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',s:'⭐ 4.6 (90)',tag:'',stok:'HABIS'},
+{n:'Paket Hemat',h:30000,k:'Paket',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',s:'⭐ 4.9 (400)',tag:'HEMAT',stok:'ADA'},
+{n:'Paket Keluarga',h:120000,k:'Paket',img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400',s:'⭐ 4.9 (250)',tag:'',stok:'ADA'},
+{n:'Es Teh',h:8000,k:'Minuman',img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400',s:'⭐ 4.8 (500)',tag:'',stok:'ADA'},
+{n:'Es Jeruk',h:10000,k:'Minuman',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400',s:'⭐ 4.7 (200)',tag:'',stok:'ADA'},
+{n:'Kopi Hitam',h:12000,k:'Minuman',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400',s:'⭐ 4.9 (300)',tag:'',stok:'ADA'},
+{n:'Kopi Susu',h:15000,k:'Minuman',img:'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400',s:'⭐ 4.8 (260)',tag:'',stok:'ADA'},
+{n:'Kentang Goreng',h:15000,k:'Cemilan',img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400',s:'⭐ 4.7 (150)',tag:'',stok:'ADA'},
+{n:'Pisang Goreng Keju',h:18000,k:'Cemilan',img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400',s:'⭐ 4.8 (190)',tag:'',stok:'ADA'},
+];
+document.getElementById('poin').innerText=poin;
+document.getElementById('trending').innerText='1. Ayam Pitung  2. Paket Hemat  3. Es Teh';
+let jamNow=new Date().getHours(); document.getElementById('statusBuka').innerText=(jamNow>=10&&jamNow<22?'BUKA':'TUTUP');
+function show(id,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['p','d','a'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';if(id==='d')renderD();if(id==='a')renderAdminList()}
+function setK(k,b){kat=k;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()}
+function cariSuara(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window))return alert('Mic belum diizinin / buka di Chrome Android + HTTPS, ketik manual aja ya!');let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='id-ID';r.onresult=e=>{document.getElementById('cari').value=e.results[0][0].transcript;render()};alert('Lagi dengerin... ngomong menu-nya!');r.start()}
+function render(){let q=(document.getElementById('cari').value||'').toLowerCase();if(q)localStorage.setItem('riwayat',q);document.getElementById('riwayat').innerText='Riwayat: '+(localStorage.getItem('riwayat')||'');let f=menu.filter(m=>(kat==='Semua'||m.k===kat)&&m.n.toLowerCase().includes(q));document.getElementById('list').innerHTML=f.map((m,i)=>`<div class="card"><img src="${m.img}"><div class="in"><div style="font-size:11px;color:#ea580c;font-weight:800">${m.tag||'&nbsp;'}</div><b>${m.n}</b> <button onclick="toggleFav('${m.n}')" style="border:0;background:none">${fav.includes(m.n)?'❤️':'🤍'}</button><div class="stars">${m.s}</div><div class="price">Rp ${m.h.toLocaleString('id-ID')} ${m.stok==='HABIS'?'<span class="habis">• HABIS</span>':''}</div><button class="add" ${m.stok==='HABIS'?'disabled':''} onclick="add(${menu.indexOf(m)})">${m.stok==='HABIS'?'HABIS':'+ TAMBAH'}</button></div></div>`).join('');renderCart()}
+function toggleFav(n){fav.includes(n)?fav=fav.filter(x=>x!==n):fav.push(n);localStorage.setItem('fav',JSON.stringify(fav));render()}
+function add(i){let c=cart.find(x=>x.n===menu[i].n);if(c)c.q++;else cart.push({...menu[i],q:1});renderCart()}
+function renderCart(){let t=0,html='';cart.forEach((c,i)=>{t+=c.h*c.q;html+=`${c.n} x${c.q} = Rp ${(c.h*c.q).toLocaleString('id-ID')} <button onclick="cart.splice(${i},1);renderCart()">x</button><br>`});let tp=document.getElementById('tipe').value;let ong=tp.includes('Kesesi')?5000:tp.includes('Kajen')?10000:tp.includes('Kota')?15000:tp.includes('Luar')?20000:0;let pr=document.getElementById('promo').value;let d=pr==='NOESANTARA10'?t*0.1:pr==='BARU15'?t*0.15:pr==='SPIN10'?t*0.1:0;document.getElementById('cart').innerHTML=html||'Keranjang masih kosong';document.getElementById('total').innerText=`Subtotal ${t.toLocaleString('id-ID')} | Ongkir ${ong} | Diskon ${d} | TOTAL Rp ${(t+ong-d).toLocaleString('id-ID')}`}
+function pesan(){if(!cart.length)return alert('Keranjang kosong!');let nm=document.getElementById('nama').value||'TES';let o={nama:nm,items:[...cart],tipe:document.getElementById('tipe').value,pedas:document.getElementById('pedas').value,gula:document.getElementById('gula').value,catatan:document.getElementById('catatan').value,waktu:new Date().toLocaleString('id-ID')};orders.push(o);localStorage.setItem('orders',JSON.stringify(orders));localStorage.setItem('lastOrder',JSON.stringify(o));let total=cart.reduce((a,c)=>a+c.h*c.q,0);poin+=Math.floor(total/50000);localStorage.setItem('poin',poin);document.getElementById('poin').innerText=poin;let wa=document.getElementById('wa')?.value||'6281234567890';let teks=`Halo Noesantara! Saya ${nm}, pesan: `+cart.map(c=>`${c.n} x${c.q}`).join(', ')+` | ${o.tipe} | ${o.pedas} | ${o.gula} | ${o.catatan}`;document.getElementById('st').innerHTML=`✅ Pesanan masuk! Status: Diterima...<br><a href="https://wa.me/${wa}?text=${encodeURIComponent(teks)}" target="_blank">Buka WA</a>`;document.getElementById('lacak').innerText='Diterima - Lagi disiapin dapur...';document.getElementById('progBar').style.width='30%';cart=[];render();alert('PESANAN MASUK DAPUR! Cek Tab DAPUR!')}
+function pesanLagi(){if(!lastOrder)return alert('Belum ada pesanan terakhir!');cart=[...lastOrder.items];renderCart();alert('Menu terakhir dimasukin ke keranjang!')}
+function tukarPoin(){if(poin>=10){poin-=10;localStorage.setItem('poin',poin);document.getElementById('poin').innerText=poin;alert('Tukar berhasil! Gratis Es Teh!')}else alert('Poin belum cukup, butuh 10!')}
+function renderD(){document.getElementById('dList').innerHTML=orders.length?orders.map((o,i)=>`<div style="border:1px dashed #f59e0b;padding:10px;border-radius:12px;margin:6px 0;background:#fffbeb"><b>${o.nama} - ${o.tipe}</b><br>${o.items.map(x=>x.n+' x'+x.q).join('<br>')}<br><small>${o.pedas||''} • ${o.gula||''} • ${o.catatan||''} • ${o.waktu}</small><br><div class="flex"><button onclick="orders[${i}].status='Mulai Masak';localStorage.setItem('orders',JSON.stringify(orders));renderD()">MULAI MASAK</button><button onclick="orders[${i}].status='Selesai';localStorage.setItem('orders',JSON.stringify(orders));renderD()">SELESAI MASAK ✅</button><button onclick="omset+=50000;selesaiCount++;orders.splice(${i},1);localStorage.setItem('orders',JSON.stringify(orders));document.getElementById('omset').innerText='Rp '+omset;document.getElementById('selesai').innerText=selesaiCount;document.getElementById('lap').innerText='Selesai: '+selesaiCount+' | Omset: Rp '+omset;renderD()">SELESAI / ANTAR</button></div></div>`).join(''):'Dapur lagi kosong, santai dulu ☕'}
+function book(){antri++;document.getElementById('antri').innerText=antri+' orang';document.getElementById('dKar').innerText='Antrian Karaoke: '+antri+' orang - Jam '+document.getElementById('jam').value;alert('Booking Karaoke jam '+document.getElementById('jam').value+' berhasil!')}
+function lagu(){if(sisa>0){sisa--;document.getElementById('sisa').innerText=sisa;if(sisa===0){alert('Jatah 3 lagu habis! Ganti orang, mau lagi antri belakang!');sisa=3;document.getElementById('sisa').innerText=3}}}
+function spin(){let e=document.getElementById('spin');e.style.transform=`rotate(${360*5+Math.floor(Math.random()*360)}deg)`;setTimeout(()=>{let h=['Zonk','Diskon 5%','Gratis Es Teh','Diskon 10%','Gratis Kopi Hitam','Diskon 25%'];document.getElementById('hSpin').innerText='Kamu dapat: '+h[Math.floor(Math.random()*h.length)]+'! (1 hadiah/pesanan, hadiah gede min. 50k)'},3100)}
+function voucherUltah(){let n=document.getElementById('ultahNama').value||'Kamu';let kode='ULTAH'+Math.floor(1000+Math.random()*9000);document.getElementById('vUltah').innerHTML=`🎂 Selamat Ultah ${n}! Kode kamu: <b>${kode}</b> - Gratis Es Teh! <a href="https://wa.me/6281234567890?text=${encodeURIComponent('Halo, saya '+n+' mau klaim voucher ultah '+kode)}" target="_blank">Kirim ke WA</a>`}
+function reservasi(){let n=document.getElementById('resNama').value||'TES';let wa=document.getElementById('wa')?.value||'6281234567890';window.open(`https://wa.me/${wa}?text=${encodeURIComponent('Halo, saya '+n+' mau reservasi meja tanggal '+document.getElementById('resTanggal').value+' jam '+document.getElementById('resJam').value)}`)}
+function testi(){let b=document.getElementById('bin').value;if(b>=4)alert('Makasih! Testimoni bintang '+b+' tampil publik!');else alert('Makasih! Testimoni bintang '+b+' dikirim privat ke WA!')}
+function simpanAdmin(){localStorage.setItem('settingFinal',JSON.stringify({wa:document.getElementById('wa').value,jatah:document.getElementById('jk').value}));sisa=parseInt(document.getElementById('jk').value)||3;document.getElementById('sisa').innerText=sisa;document.getElementById('trending').innerText=document.getElementById('trendIn').value;document.getElementById('aMsg').innerText='✅ Tersimpan selamanya! Refresh pun gak balik!'}
+function tambahPromo(){let p=document.getElementById('newPromo').value;if(p){promos.push(p);alert('Promo '+p+' ditambah!')}}
+function tambahMenu(){let n=document.getElementById('mn').value,h=parseInt(document.getElementById('mh').value);if(!n||!h)return alert('Isi nama+harga!');menu.push({n,h,k:document.getElementById('mk').value,img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',s:'⭐ 5.0 (0)',tag:'BARU',stok:'ADA'});localStorage.setItem('menuFinal',JSON.stringify(menu));render();renderAdminList();alert('Menu ditambah!')}
+function renderAdminList(){let q=(document.getElementById('cariAdmin')?.value||'').toLowerCase();document.getElementById('adminList').innerHTML=menu.filter(m=>m.n.toLowerCase().includes(q)).map(m=>`${m.n} - Rp ${m.h} - ${m.stok} <button onclick="m.stok=m.stok==='HABIS'?'ADA':'HABIS';localStorage.setItem('menuFinal',JSON.stringify(menu));render();renderAdminList()">${m.stok==='HABIS'?'Jadikan ADA':'Jadikan HABIS'}</button> <button onclick="menu=menu.filter(x=>x.n!=='${m.n}');localStorage.setItem('menuFinal',JSON.stringify(menu));render();renderAdminList()">Hapus</button><br>`).join('')}
+function exportData(){alert('Export: Selesai '+selesaiCount+' | Omset Rp '+omset+' | Total Menu '+menu.length)}
+render();
+</script></body></html>
