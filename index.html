@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOESANTARA FINAL - Lengkap + Cakep</title>
+<title>NOESANTARA - Menu Asli</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui;margin:0;background:#fff7ed;color:#222}body.dark{background:#1c1917;color:#fff}body.dark .card,body.dark .box{background:#292524;color:#fff}
 .top{background:linear-gradient(135deg,#7c2d12,#ea580c);color:#fff;padding:16px 14px 12px;border-radius:0 0 24px 24px;position:sticky;top:0;z-index:10}
@@ -10,7 +10,7 @@
 .promo{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
 .promo b{font-size:18px}.promo span{background:#fff;color:#ea580c;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
 .search{width:100%;padding:12px;border:1px solid #fed7aa;border-radius:24px;margin:10px 0;background:#fff}
-.cats{display:flex;gap:6px;overflow:auto}.cats button{white-space:nowrap;border:1px solid #fed7aa;background:#fff;padding:8px 14px;border-radius:20px;font-weight:700}.cats button.on{background:#7c2d12;color:#fff}
+.cats{display:flex;gap:6px;overflow:auto;padding-bottom:4px}.cats button{white-space:nowrap;border:1px solid #fed7aa;background:#fff;padding:8px 14px;border-radius:20px;font-weight:700}.cats button.on{background:#7c2d12;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .card,.box{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:14px;margin-top:12px}
 .card{padding:0}.card img{width:100%;height:110px;object-fit:cover}.card .in{padding:10px}.card b{font-size:14px}.stars{font-size:12px;color:#f59e0b}
@@ -22,68 +22,149 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 button{cursor:pointer}
 </style></head>
 <body>
-<div class="top"><div style="display:flex;justify-content:space-between"><div><h1>☕ NOESANTARA</h1><p>Ujungnegoro, Kesesi • Buka 10.00-22.00 • <span id="statusBuka"></span></p></div><span class="open">● BUKA</span></div>
+<div class="top"><div style="display:flex;justify-content:space-between"><div><h1>☕ NOESANTARA</h1><p>Kopi dan Resto Noesantara Kesesi • Buka 10.00-22.00 • <span id="statusBuka"></span></p></div><span class="open">● BUKA</span></div>
 <div class="tabs"><button class="on" onclick="show('p',this)">PELANGGAN</button><button onclick="show('d',this)">DAPUR</button><button onclick="show('a',this)">KASIR/ADMIN</button></div>
 <button onclick="document.body.classList.toggle('dark')" style="margin-top:8px;width:100%;padding:8px;border-radius:20px;border:0">🌙 Mode Gelap / Terang</button></div>
 <div class="wrap">
 <div id="p">
 <div class="promo"><div><span>🔥 PROMO</span><br><b>NOESANTARA10 Diskon 10%</b><br><small>BARU15 Diskon 15% • Poin 50k=1 Poin, 10 Poin=Gratis Es Teh</small></div><div style="font-size:44px">🍗</div></div>
-<div class="flex"><input class="search" id="cari" placeholder="🔍 Cari menu... Ayam Pitung" oninput="render()"><button onclick="cariSuara()" style="border-radius:24px;background:#ef4444;color:#fff;border:0;padding:0 16px">🎤</button></div>
+<div class="flex"><input class="search" id="cari" placeholder="🔍 Cari menu... Ayam Pitung, Bebek, Kopi..." oninput="render()"><button onclick="cariSuara()" style="border-radius:24px;background:#ef4444;color:#fff;border:0;padding:0 16px">🎤</button></div>
 <div id="riwayat" style="font-size:12px;color:#888"></div>
-<div class="cats"><button class="on" onclick="setK('Semua',this)">Semua</button><button onclick="setK('Makanan',this)">🍗 Makanan</button><button onclick="setK('Paket',this)">📦 Paket</button><button onclick="setK('Minuman',this)">🥤 Minuman</button><button onclick="setK('Cemilan',this)">🍟 Cemilan</button></div>
+<div class="cats"><button class="on" onclick="setK('Semua',this)">Semua</button><button onclick="setK('Makanan',this)">🍗 Utama</button><button onclick="setK('Paket',this)">📦 Paket</button><button onclick="setK('Pelengkap',this)">🍚 Pelengkap</button><button onclick="setK('Minuman',this)">🥤 Minuman</button><button onclick="setK('Cemilan',this)">🍟 Cemilan</button></div>
 <div><b>🔥 Trending Hari Ini</b><div id="trending" style="font-size:13px"></div></div>
 <div class="grid" id="list"></div>
 <div class="box"><b>🛒 Keranjang</b><div id="cart">Keranjang masih kosong</div>
-<input id="nama" placeholder="Nama kamu (contoh: TES)"><select id="tipe" onchange="renderCart()"><option>Dine In - Meja 1</option><option>Bungkus</option><option>Delivery - Kesesi (5k)</option><option>Delivery - Kajen (10k)</option><option>Delivery - Kota (15k)</option><option>Delivery - Luar (20k)</option></select>
+<input id="nama" placeholder="Nama kamu"><select id="tipe" onchange="renderCart()"><option>Dine In - Meja 1</option><option>Bungkus</option><option>Delivery - Kesesi (5k)</option><option>Delivery - Kajen (10k)</option><option>Delivery - Kota (15k)</option><option>Delivery - Luar (20k)</option></select>
 <div class="flex"><select id="pedas"><option>Pedas: Normal</option><option>Pedas: Sedang</option><option>Pedas: Pedas Banget</option><option>Pedas: Tidak Pedas</option></select><select id="gula"><option>Gula: Normal</option><option>Gula: Sedikit</option><option>Gula: Tanpa Gula</option><option>Gula: Manis Banget</option></select></div>
 <input id="catatan" placeholder="Catatan lain..."><input id="promo" placeholder="Kode Promo: NOESANTARA10 / BARU15" oninput="renderCart()">
 <div id="total" style="font-weight:800;margin:8px 0"></div><div>Poin Kamu: <b id="poin">0</b> | <button onclick="tukarPoin()">Tukar 10 Poin = Gratis Es Teh</button></div>
 <button class="big" onclick="pesan()">PESAN VIA WA + MASUK DAPUR</button><button onclick="pesanLagi()" style="width:100%;margin-top:6px;padding:10px;border-radius:12px">🔁 Pesan Lagi (Terakhir)</button><div id="st"></div>
-<div style="margin-top:10px"><b>📦 Lacak Pesanan:</b> <span id="lacak">Belum ada pesanan</span><div id="progress" style="background:#eee;height:10px;border-radius:20px;margin-top:4px"><div id="progBar" style="background:#16a34a;height:10px;width:0%;border-radius:20px"></div></div><small>Kurir: Budi • Lagi di jalan, 5 menit lagi sampai • <a href="https://maps.google.com/?q=Ujungnegoro+Kesesi" target="_blank">Lihat Maps</a></small></div>
+<div style="margin-top:10px"><b>📦 Lacak Pesanan:</b> <span id="lacak">Belum ada pesanan</span><div id="progress" style="background:#eee;height:10px;border-radius:20px;margin-top:4px"><div id="progBar" style="background:#16a34a;height:10px;width:0%;border-radius:20px"></div></div><small>Kurir: Budi • <a href="https://maps.google.com/?q=Kopi+dan+Resto+Noesantara+Kesesi" target="_blank">Lihat Maps</a></small></div>
 </div>
-<div class="box"><b>🎤 Karaoke - 3 Lagu / Orang</b><p>Sisa: <b id="sisa">3</b> | Antrian: <b id="antri">0 orang</b></p><select id="jam"><option>18.00</option><option>19.00</option><option>20.00</option><option>21.00</option></select><button class="big" style="background:#7c2d12" onclick="book()">BOOKING KARAOKE VIA WA</button><button onclick="lagu()" style="width:100%;margin-top:6px;padding:10px;border-radius:12px">PAKAI 1 LAGU 🎤</button></div>
-<div class="box"><b>🎡 Spin Berhadiah - SPIN BEBAS!</b><div id="spin">🎡</div><button class="big" style="background:#f59e0b;color:#000" onclick="spin()">PUTAR SPIN!</button><p id="hSpin" style="font-size:13px">Zonk 50% • Diskon 5% 25% • Es Teh 12% • Diskon 10% 8% • Kopi 4% • Diskon 25% 1% | 1 hadiah/pesanan, hadiah gede min. 50k</p></div>
+<div class="box"><b>🎤 Karaoke</b><p>Sisa: <b id="sisa">3</b> | Antrian: <b id="antri">0 orang</b></p><select id="jam"><option>18.00</option><option>19.00</option><option>20.00</option><option>21.00</option></select><button class="big" style="background:#7c2d12" onclick="book()">BOOKING KARAOKE VIA WA</button><button onclick="lagu()" style="width:100%;margin-top:6px;padding:10px;border-radius:12px">PAKAI 1 LAGU 🎤</button></div>
+<div class="box"><b>🎡 Spin Berhadiah</b><div id="spin">🎡</div><button class="big" style="background:#f59e0b;color:#000" onclick="spin()">PUTAR SPIN!</button><p id="hSpin" style="font-size:13px">Zonk 50% • Diskon 5% 25% • Es Teh 12% • Diskon 10% 8% • Kopi 4% • Diskon 25% 1%</p></div>
 <div class="box"><b>🎂 Voucher Ultah</b><input id="ultahNama" placeholder="Nama yang ultah"><input id="ultahTgl" type="date"><button onclick="voucherUltah()">BUAT VOUCHER ULTAH</button><div id="vUltah"></div></div>
 <div class="box"><b>📅 Reservasi Meja</b><input id="resNama" placeholder="Nama"><input id="resTanggal" type="date"><select id="resJam"><option>18.00</option><option>19.00</option><option>20.00</option></select><button onclick="reservasi()">RESERVASI VIA WA</button></div>
-<div class="box"><b>🖼️ Galeri Foto</b><div class="flex"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=300" style="width:100%;height:80px;object-fit:cover;border-radius:12px"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300" style="width:100%;height:80px;object-fit:cover;border-radius:12px"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300" style="width:100%;height:80px;object-fit:cover;border-radius:12px"></div></div>
 <div class="box"><b>⭐ Testimoni</b><p>Rina Amelia ⭐⭐⭐⭐⭐<br><i>"Ayam Pitungnya juara!"</i></p><select id="bin"><option value="5">⭐⭐⭐⭐⭐ 5</option><option value="4">⭐⭐⭐⭐ 4</option><option value="3">⭐⭐⭐ 3</option><option value="2">⭐⭐ 2</option><option value="1">⭐ 1</option></select><input id="tes" placeholder="Kesan kamu..."><button onclick="testi()">KIRIM TESTIMONI</button></div>
-<div class="box"><b>ℹ️ Info Warung</b><p>Noesantara • Ujungnegoro, Kesesi, Pekalongan • WA: 0812-3456-7890 • IG: @noesantara • TikTok: @noesantara • QRIS: Scan di kasir</p><p>📍 <a href="https://maps.google.com/?q=Ujungnegoro+Kesesi" target="_blank">Buka Maps</a></p></div>
+<div class="box"><b>ℹ️ Info Warung</b><p>Kopi dan Resto Noesantara Kesesi • IG: @kopidanresto_Noesantara • WA: 088980013785 • MAPS: Kopi dan Resto Noesantara Kesesi</p><p>📍 <a href="https://maps.google.com/?q=Kopi+dan+Resto+Noesantara+Kesesi" target="_blank">Buka Maps</a></p></div>
 </div>
 <div id="d" style="display:none"><div class="box"><b>🍳 DAPUR</b><p>Password: <input id="pd" type="password" placeholder="dapur123"><button onclick="bukaDapur()">BUKA DAPUR</button></p><div id="dList">Kunci dulu!</div><p>Omset: <b id="omset">Rp 0</b> | Selesai: <b id="selesai">0</b></p><div id="dKar">Antrian Karaoke: 0</div></div></div>
 <div id="a" style="display:none"><div class="box"><b>🔐 ADMIN SUPER</b><p>Password: <input id="pa" type="password" placeholder="admin123"><button onclick="bukaAdmin()">BUKA ADMIN</button></p><div id="ab" style="display:none">
-<p><b>WA Checkout:</b><input id="wa" value="6281234567890"></p><p><b>Ongkir:</b> Kesesi <input id="o1" value="5000"> Kajen <input id="o2" value="10000"> Kota <input id="o3" value="15000"> Luar <input id="o4" value="20000"></p><p><b>Jatah Karaoke:</b><input id="jk" value="3"></p><p><b>Promo Bar:</b><input id="promoBar" value="NOESANTARA10 Diskon 10%"></p><p><b>Hadiah Spin:</b><textarea id="hadiah">Zonk 50%, Diskon 5% 25%, Gratis Es Teh 12%, Diskon 10% 8%, Gratis Kopi Hitam 4%, Diskon 25% 1%</textarea></p><p><b>Trending 1-3:</b><input id="trendIn" value="Ayam Pitung, Paket Hemat, Es Teh"></p><p><b>Tambah Kode Promo Baru:</b><input id="newPromo" placeholder="Contoh: HEMAT20"><button onclick="tambahPromo()">TAMBAH PROMO</button></p><p><b>Galeri Foto (link):</b><input id="galeri" placeholder="Link foto..."></p><p><b>Ganti Password Dapur:</b><input id="newPassDapur" placeholder="Password dapur baru"><b>Ganti Password Admin:</b><input id="newPassAdmin" placeholder="Password admin baru"></p>
-<button class="big" onclick="simpanAdmin()">SIMPAN ADMIN - KE-SAVE SELAMANYA</button><p id="aMsg"></p><hr><b>Tambah Menu Baru</b><input id="mn" placeholder="Nama"><input id="mh" type="number" placeholder="Harga"><select id="mk"><option>Makanan</option><option>Minuman</option><option>Cemilan</option><option>Paket</option></select><input id="md" placeholder="Deskripsi"><button onclick="tambahMenu()">TAMBAH MENU</button><input id="cariAdmin" placeholder="Cari menu di Admin..." oninput="renderAdminList()"><div id="adminList"></div>
+<p><b>WA Checkout:</b><input id="wa" value="6288980013785"></p><p><b>Jatah Karaoke:</b><input id="jk" value="3"></p><p><b>Trending:</b><input id="trendIn" value="Ayam Pitung, Paket Ayam Pitung, Kopi Hitam"></p>
+<button class="big" onclick="simpanAdmin()">SIMPAN ADMIN</button><p id="aMsg"></p><hr><b>Tambah Menu Baru</b><input id="mn" placeholder="Nama"><input id="mh" type="number" placeholder="Harga"><select id="mk"><option>Makanan</option><option>Paket</option><option>Pelengkap</option><option>Minuman</option><option>Cemilan</option></select><button onclick="tambahMenu()">TAMBAH MENU</button><input id="cariAdmin" placeholder="Cari menu di Admin..." oninput="renderAdminList()"><div id="adminList"></div>
 </div></div>
-<div class="box"><b>📊 Laporan</b><div id="lap">Belum ada pesanan selesai</div><button onclick="exportData()">EXPORT DATA</button> <button onclick="resetSemua()">RESET</button></div></div>
+<div class="box"><b>📊 Laporan</b><div id="lap">Belum ada pesanan selesai</div><button onclick="exportData()">EXPORT DATA</button> <button onclick="resetSemua()">RESET - HAPUS DATA LAMA</button></div></div>
 </div></div>
 <script>
 let kat='Semua',cart=[],orders=JSON.parse(localStorage.getItem('orders')||'[]'),sisa=3,antri=0,omset=0,selesaiCount=0,poin=parseInt(localStorage.getItem('poin')||'0'),fav=JSON.parse(localStorage.getItem('fav')||'[]'),lastOrder=JSON.parse(localStorage.getItem('lastOrder')||'null');
-let menu=JSON.parse(localStorage.getItem('menuFinal')||'null')||[
-{n:'Ayam Pitung',h:35000,k:'Makanan',img:'https://images.unsplash.com/photo-1562967914-608f82629710?w=400',s:'⭐ 4.9 (320)',tag:'BEST SELLER',stok:'ADA'},
-{n:'Ayam Geprek',h:28000,k:'Makanan',img:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400',s:'⭐ 4.8 (210)',tag:'',stok:'ADA'},
-{n:'Nasi Goreng',h:25000,k:'Makanan',img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400',s:'⭐ 4.7 (180)',tag:'',stok:'ADA'},
-{n:'Tongseng Daging',h:32000,k:'Makanan',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',s:'⭐ 4.6 (90)',tag:'',stok:'HABIS'},
-{n:'Paket Hemat',h:30000,k:'Paket',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',s:'⭐ 4.9 (400)',tag:'HEMAT',stok:'ADA'},
-{n:'Paket Keluarga',h:120000,k:'Paket',img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400',s:'⭐ 4.9 (250)',tag:'',stok:'ADA'},
-{n:'Es Teh',h:8000,k:'Minuman',img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400',s:'⭐ 4.8 (500)',tag:'',stok:'ADA'},
-{n:'Es Jeruk',h:10000,k:'Minuman',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400',s:'⭐ 4.7 (200)',tag:'',stok:'ADA'},
-{n:'Kopi Hitam',h:12000,k:'Minuman',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400',s:'⭐ 4.9 (300)',tag:'',stok:'ADA'},
-{n:'Kopi Susu',h:15000,k:'Minuman',img:'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400',s:'⭐ 4.8 (260)',tag:'',stok:'ADA'},
-{n:'Kentang Goreng',h:15000,k:'Cemilan',img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400',s:'⭐ 4.7 (150)',tag:'',stok:'ADA'},
-{n:'Pisang Goreng Keju',h:18000,k:'Cemilan',img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400',s:'⭐ 4.8 (190)',tag:'',stok:'ADA'}
+let menuASLI=[
+{n:'Ayam Pitung',h:35000,k:'Makanan',s:'⭐ 4.9 (320)',tag:'BEST SELLER',stok:'ADA'},
+{n:'Ayam Kuda',h:30000,k:'Makanan',s:'⭐ 4.8 (210)',tag:'',stok:'ADA'},
+{n:'Ayam Rempah',h:33000,k:'Makanan',s:'⭐ 4.8 (180)',tag:'',stok:'ADA'},
+{n:'Bebek Pitung',h:38000,k:'Makanan',s:'⭐ 4.9 (150)',tag:'',stok:'ADA'},
+{n:'Bebek Rempah',h:35000,k:'Makanan',s:'⭐ 4.7 (120)',tag:'',stok:'ADA'},
+{n:'Pecak Panggang',h:13000,k:'Makanan',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Pecak Wader',h:25000,k:'Makanan',s:'⭐ 4.8 (110)',tag:'',stok:'ADA'},
+{n:'Pecak Belut',h:25000,k:'Makanan',s:'⭐ 4.8 (100)',tag:'',stok:'ADA'},
+{n:'Pecak Telor',h:13000,k:'Makanan',s:'⭐ 4.6 (80)',tag:'',stok:'ADA'},
+{n:'Sop Iga Sapi',h:35000,k:'Makanan',s:'⭐ 4.8 (140)',tag:'',stok:'ADA'},
+{n:'Tongseng Daging',h:45000,k:'Makanan',s:'⭐ 4.7 (130)',tag:'',stok:'ADA'},
+{n:'Ciken Pitung',h:20000,k:'Makanan',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Ayhot Rice Bowl',h:15000,k:'Makanan',s:'⭐ 4.6 (70)',tag:'',stok:'ADA'},
+{n:'Kepala Ayam',h:10000,k:'Makanan',s:'⭐ 4.5 (60)',tag:'',stok:'ADA'},
+{n:'Ati Ampela',h:10000,k:'Makanan',s:'⭐ 4.5 (50)',tag:'',stok:'ADA'},
+{n:'Paket Ayam Pitung',h:45000,k:'Paket',s:'⭐ 4.9 (400)',tag:'PAKET HEMAT',stok:'ADA'},
+{n:'Paket Ayam Kuda',h:40000,k:'Paket',s:'⭐ 4.8 (250)',tag:'',stok:'ADA'},
+{n:'Paket Ayam Rempah',h:43000,k:'Paket',s:'⭐ 4.8 (200)',tag:'',stok:'ADA'},
+{n:'Paket Bebek Pitung',h:48000,k:'Paket',s:'⭐ 4.9 (180)',tag:'',stok:'ADA'},
+{n:'Paket Bebek Rempah',h:45000,k:'Paket',s:'⭐ 4.8 (160)',tag:'',stok:'ADA'},
+{n:'Paket Pecak Panggang',h:30000,k:'Paket',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Paket Pecak Wader',h:35000,k:'Paket',s:'⭐ 4.7 (100)',tag:'',stok:'ADA'},
+{n:'Paket Pecak Belut',h:35000,k:'Paket',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Paket Pecak Telor',h:23000,k:'Paket',s:'⭐ 4.6 (80)',tag:'',stok:'ADA'},
+{n:'Paket Sop Iga Sapi',h:45000,k:'Paket',s:'⭐ 4.8 (120)',tag:'',stok:'ADA'},
+{n:'Paket Tongseng Daging',h:55000,k:'Paket',s:'⭐ 4.8 (110)',tag:'',stok:'ADA'},
+{n:'Paket Ciken Pitung',h:30000,k:'Paket',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Paket Ayhot Rice Bowl',h:20000,k:'Paket',s:'⭐ 4.6 (60)',tag:'',stok:'ADA'},
+{n:'Paket Kepala Ayam',h:20000,k:'Paket',s:'⭐ 4.5 (50)',tag:'',stok:'ADA'},
+{n:'Paket Ati Ampela',h:20000,k:'Paket',s:'⭐ 4.5 (50)',tag:'',stok:'ADA'},
+{n:'Nasi',h:5000,k:'Pelengkap',s:'⭐ 4.8 (500)',tag:'',stok:'ADA'},
+{n:'Tempe Asoy',h:8000,k:'Pelengkap',s:'⭐ 4.8 (300)',tag:'',stok:'ADA'},
+{n:'Tempe Tanpa Tepung',h:5000,k:'Pelengkap',s:'⭐ 4.6 (100)',tag:'',stok:'ADA'},
+{n:'Mie Telor Goreng / Rebus',h:13000,k:'Pelengkap',s:'⭐ 4.7 (150)',tag:'',stok:'ADA'},
+{n:'Mie Goreng / Rebus',h:9000,k:'Pelengkap',s:'⭐ 4.7 (200)',tag:'',stok:'ADA'},
+{n:'Cah Kangkung',h:12000,k:'Pelengkap',s:'⭐ 4.7 (120)',tag:'',stok:'ADA'},
+{n:'Cah Tauge',h:10000,k:'Pelengkap',s:'⭐ 4.6 (90)',tag:'',stok:'ADA'},
+{n:'Sayur Asem',h:7000,k:'Pelengkap',s:'⭐ 4.6 (110)',tag:'',stok:'ADA'},
+{n:'Kopi Hitam',h:5000,k:'Minuman',s:'⭐ 4.9 (500)',tag:'',stok:'ADA'},
+{n:'Kopi Lasem',h:10000,k:'Minuman',s:'⭐ 4.8 (200)',tag:'',stok:'ADA'},
+{n:'Kopi Lasem Susu',h:13000,k:'Minuman',s:'⭐ 4.8 (180)',tag:'',stok:'ADA'},
+{n:'Kopi Tahlil',h:9000,k:'Minuman',s:'⭐ 4.7 (120)',tag:'',stok:'ADA'},
+{n:'Kopi Jahe',h:9000,k:'Minuman',s:'⭐ 4.7 (100)',tag:'',stok:'ADA'},
+{n:'Kopi Susu',h:9000,k:'Minuman',s:'⭐ 4.8 (250)',tag:'',stok:'ADA'},
+{n:'Kopi White',h:8000,k:'Minuman',s:'⭐ 4.7 (150)',tag:'',stok:'ADA'},
+{n:'Es Kopi Susu Gula Aren',h:15000,k:'Minuman',s:'⭐ 4.9 (220)',tag:'',stok:'ADA'},
+{n:'Es Kopi Susu Matcha',h:17000,k:'Minuman',s:'⭐ 4.8 (140)',tag:'',stok:'ADA'},
+{n:'Es Kopi Capuchino',h:10000,k:'Minuman',s:'⭐ 4.7 (130)',tag:'',stok:'ADA'},
+{n:'Es Kopi Americano',h:8000,k:'Minuman',s:'⭐ 4.7 (110)',tag:'',stok:'ADA'},
+{n:'Es Kopi Susu',h:11000,k:'Minuman',s:'⭐ 4.8 (200)',tag:'',stok:'ADA'},
+{n:'Es Kopi Hitam',h:7000,k:'Minuman',s:'⭐ 4.8 (180)',tag:'',stok:'ADA'},
+{n:'Es Coklat',h:10000,k:'Minuman',s:'⭐ 4.8 (200)',tag:'',stok:'ADA'},
+{n:'Es Matcha',h:10000,k:'Minuman',s:'⭐ 4.7 (120)',tag:'',stok:'ADA'},
+{n:'Es Susu',h:9000,k:'Minuman',s:'⭐ 4.7 (150)',tag:'',stok:'ADA'},
+{n:'Es Susu Ambyar',h:13000,k:'Minuman',s:'⭐ 4.8 (130)',tag:'',stok:'ADA'},
+{n:'Es Soda Gembira',h:12000,k:'Minuman',s:'⭐ 4.8 (160)',tag:'',stok:'ADA'},
+{n:'Es Sweet Manggo',h:15000,k:'Minuman',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Wedang Rempah',h:10000,k:'Minuman',s:'⭐ 4.8 (180)',tag:'',stok:'ADA'},
+{n:'Wedang Rempah Susu',h:13000,k:'Minuman',s:'⭐ 4.8 (140)',tag:'',stok:'ADA'},
+{n:'Wedang Uwuh',h:13000,k:'Minuman',s:'⭐ 4.8 (150)',tag:'',stok:'ADA'},
+{n:'Wedang Jahe Sereh',h:8000,k:'Minuman',s:'⭐ 4.7 (110)',tag:'',stok:'ADA'},
+{n:'Wedang Jahe Susu',h:9000,k:'Minuman',s:'⭐ 4.7 (120)',tag:'',stok:'ADA'},
+{n:'Wedang Jahe',h:7000,k:'Minuman',s:'⭐ 4.8 (200)',tag:'',stok:'ADA'},
+{n:'Wedang Alang-Alang',h:8000,k:'Minuman',s:'⭐ 4.6 (80)',tag:'',stok:'ADA'},
+{n:'Jus Jambu',h:10000,k:'Minuman',s:'⭐ 4.7 (100)',tag:'',stok:'ADA'},
+{n:'Jus Naga',h:12000,k:'Minuman',s:'⭐ 4.8 (120)',tag:'',stok:'ADA'},
+{n:'Jus Alpukat',h:15000,k:'Minuman',s:'⭐ 4.9 (200)',tag:'',stok:'ADA'},
+{n:'Jus Tomat',h:9000,k:'Minuman',s:'⭐ 4.6 (70)',tag:'',stok:'ADA'},
+{n:'Jus Jeruk',h:9000,k:'Minuman',s:'⭐ 4.7 (110)',tag:'',stok:'ADA'},
+{n:'Choco Lava',h:11000,k:'Minuman',s:'⭐ 4.8 (130)',tag:'',stok:'ADA'},
+{n:'Teh Panas / Es',h:5000,k:'Minuman',s:'⭐ 4.8 (600)',tag:'',stok:'ADA'},
+{n:'Lemon Tea',h:12000,k:'Minuman',s:'⭐ 4.7 (150)',tag:'',stok:'ADA'},
+{n:'Teh Tarik Jasmine',h:10000,k:'Minuman',s:'⭐ 4.7 (120)',tag:'',stok:'ADA'},
+{n:'Jeruk Panas / Es',h:7000,k:'Minuman',s:'⭐ 4.7 (180)',tag:'',stok:'ADA'},
+{n:'Bajigur',h:10000,k:'Minuman',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Sartem',h:18000,k:'Minuman',s:'⭐ 4.6 (60)',tag:'',stok:'ADA'},
+{n:'Mix Platter',h:13000,k:'Cemilan',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Kentang Goreng',h:12000,k:'Cemilan',s:'⭐ 4.8 (200)',tag:'',stok:'ADA'},
+{n:'Sosis Goreng',h:10000,k:'Cemilan',s:'⭐ 4.7 (120)',tag:'',stok:'ADA'},
+{n:'Nuget',h:10000,k:'Cemilan',s:'⭐ 4.7 (110)',tag:'',stok:'ADA'},
+{n:'Dimsum Goreng Keju',h:18000,k:'Cemilan',s:'⭐ 4.9 (180)',tag:'',stok:'ADA'},
+{n:'Dimsum Saos Mentai',h:18000,k:'Cemilan',s:'⭐ 4.9 (160)',tag:'',stok:'ADA'},
+{n:'Dimsum Ori',h:17000,k:'Cemilan',s:'⭐ 4.8 (150)',tag:'',stok:'ADA'},
+{n:'Tahu Bakso',h:16000,k:'Cemilan',s:'⭐ 4.8 (140)',tag:'',stok:'ADA'},
+{n:'Ketan Santan Susu',h:10000,k:'Cemilan',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Ketan Bakar',h:12000,k:'Cemilan',s:'⭐ 4.7 (80)',tag:'',stok:'ADA'},
+{n:'Pisang Goreng Cokju',h:10000,k:'Cemilan',s:'⭐ 4.8 (200)',tag:'',stok:'ADA'},
+{n:'Pisang Goreng Kristal',h:12000,k:'Cemilan',s:'⭐ 4.8 (130)',tag:'',stok:'ADA'},
+{n:'Pisang Bakar',h:15000,k:'Cemilan',s:'⭐ 4.7 (100)',tag:'',stok:'ADA'},
+{n:'Roti Bakar Cokju',h:11000,k:'Cemilan',s:'⭐ 4.7 (110)',tag:'',stok:'ADA'},
+{n:'Roti Bakar Pisang',h:10000,k:'Cemilan',s:'⭐ 4.7 (90)',tag:'',stok:'ADA'},
+{n:'Cireng',h:5000,k:'Cemilan',s:'⭐ 4.7 (150)',tag:'',stok:'ADA'}
 ];
+let menu=JSON.parse(localStorage.getItem('menuFinalV2')||'null')||menuASLI;
+menu.forEach(m=>{if(!m.img)m.img='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400'});
 document.getElementById('poin').innerText=poin;
-document.getElementById('trending').innerText='1. Ayam Pitung  2. Paket Hemat  3. Es Teh';
+document.getElementById('trending').innerText='1. Ayam Pitung  2. Paket Ayam Pitung  3. Kopi Hitam';
 let jamNow=new Date().getHours(); document.getElementById('statusBuka').innerText=(jamNow>=10&&jamNow<22?'BUKA':'TUTUP');
 function show(id,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['p','d','a'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';if(id==='d')renderD();if(id==='a')renderAdminList()}
 function setK(k,b){kat=k;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()}
-function cariSuara(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window))return alert('Mic belum diizinin / buka di Chrome Android + HTTPS, ketik manual aja ya!');let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='id-ID';r.onresult=e=>{document.getElementById('cari').value=e.results[0][0].transcript;render()};alert('Lagi dengerin... ngomong menu-nya!');r.start()}
+function cariSuara(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window))return alert('Mic belum diizinin, ketik manual aja ya!');let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='id-ID';r.onresult=e=>{document.getElementById('cari').value=e.results[0][0].transcript;render()};alert('Lagi dengerin...');r.start()}
 function render(){let q=(document.getElementById('cari').value||'').toLowerCase();if(q)localStorage.setItem('riwayat',q);document.getElementById('riwayat').innerText='Riwayat: '+(localStorage.getItem('riwayat')||'');let f=menu.filter(m=>(kat==='Semua'||m.k===kat)&&m.n.toLowerCase().includes(q));document.getElementById('list').innerHTML=f.map(m=>`<div class="card"><img src="${m.img}"><div class="in"><div style="font-size:11px;color:#ea580c;font-weight:800">${m.tag||'&nbsp;'}</div><b>${m.n}</b> <button onclick="toggleFav('${m.n}')" style="border:0;background:none">${fav.includes(m.n)?'❤️':'🤍'}</button><div class="stars">${m.s}</div><div class="price">Rp ${m.h.toLocaleString('id-ID')} ${m.stok==='HABIS'?'<span class="habis">• HABIS</span>':''}</div><button class="add" ${m.stok==='HABIS'?'disabled':''} onclick="add(${menu.indexOf(m)})">${m.stok==='HABIS'?'HABIS':'+ TAMBAH'}</button></div></div>`).join('');renderCart()}
 function toggleFav(n){if(fav.includes(n)){fav=fav.filter(x=>x!==n)}else{fav.push(n)}localStorage.setItem('fav',JSON.stringify(fav));render()}
 function add(i){let c=cart.find(x=>x.n===menu[i].n);if(c){c.q++}else{cart.push({...menu[i],q:1})}renderCart()}
-function renderCart(){let t=0,html='';cart.forEach((c,i)=>{t+=c.h*c.q;html+=`${c.n} x${c.q} = Rp ${(c.h*c.q).toLocaleString('id-ID')} <button onclick="hapusCart(${i})">x</button><br>`});let tp=document.getElementById('tipe').value;let ong=tp.includes('Kesesi')?5000:tp.includes('Kajen')?10000:tp.includes('Kota')?15000:tp.includes('Luar')?20000:0;let pr=document.getElementById('promo').value;let d=pr==='NOESANTARA10'?t*0.1:pr==='BARU15'?t*0.15:pr==='SPIN10'?t*0.1:0;document.getElementById('cart').innerHTML=html||'Keranjang masih kosong';document.getElementById('total').innerText=`Subtotal ${t.toLocaleString('id-ID')} | Ongkir ${ong} | Diskon ${d} | TOTAL Rp ${(t+ong-d).toLocaleString('id-ID')}`}
+function renderCart(){let t=0,html='';cart.forEach((c,i)=>{t+=c.h*c.q;html+=`${c.n} x${c.q} = Rp ${(c.h*c.q).toLocaleString('id-ID')} <button onclick="hapusCart(${i})">x</button><br>`});let tp=document.getElementById('tipe').value;let ong=tp.includes('Kesesi')?5000:tp.includes('Kajen')?10000:tp.includes('Kota')?15000:tp.includes('Luar')?20000:0;let pr=document.getElementById('promo').value;let d=pr==='NOESANTARA10'?t*0.1:pr==='BARU15'?t*0.15:0;document.getElementById('cart').innerHTML=html||'Keranjang masih kosong';document.getElementById('total').innerText=`Subtotal ${t.toLocaleString('id-ID')} | Ongkir ${ong} | Diskon ${d} | TOTAL Rp ${(t+ong-d).toLocaleString('id-ID')}`}
 function hapusCart(i){cart.splice(i,1);renderCart()}
-function pesan(){if(!cart.length)return alert('Keranjang kosong!');let nm=document.getElementById('nama').value||'TES';let o={nama:nm,items:JSON.parse(JSON.stringify(cart)),tipe:document.getElementById('tipe').value,pedas:document.getElementById('pedas').value,gula:document.getElementById('gula').value,catatan:document.getElementById('catatan').value,waktu:new Date().toLocaleString('id-ID')};orders.push(o);localStorage.setItem('orders',JSON.stringify(orders));localStorage.setItem('lastOrder',JSON.stringify(o));let total=cart.reduce((a,c)=>a+c.h*c.q,0);poin+=Math.floor(total/50000);localStorage.setItem('poin',poin);document.getElementById('poin').innerText=poin;let wa=document.getElementById('wa')?document.getElementById('wa').value:'6281234567890';let teks='Halo Noesantara! Saya '+nm+', pesan: '+cart.map(c=>c.n+' x'+c.q).join(', ')+' | '+o.tipe+' | '+o.pedas+' | '+o.gula+' | '+o.catatan;document.getElementById('st').innerHTML='✅ Pesanan masuk! Status: Diterima...<br><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(teks)+'" target="_blank">Buka WA</a>';document.getElementById('lacak').innerText='Diterima - Lagi disiapin dapur...';document.getElementById('progBar').style.width='30%';cart=[];render();alert('PESANAN MASUK DAPUR! Cek Tab DAPUR!')}
+function pesan(){if(!cart.length)return alert('Keranjang kosong!');let nm=document.getElementById('nama').value||'TES';let o={nama:nm,items:JSON.parse(JSON.stringify(cart)),tipe:document.getElementById('tipe').value,pedas:document.getElementById('pedas').value,gula:document.getElementById('gula').value,catatan:document.getElementById('catatan').value,waktu:new Date().toLocaleString('id-ID')};orders.push(o);localStorage.setItem('orders',JSON.stringify(orders));localStorage.setItem('lastOrder',JSON.stringify(o));let total=cart.reduce((a,c)=>a+c.h*c.q,0);poin+=Math.floor(total/50000);localStorage.setItem('poin',poin);document.getElementById('poin').innerText=poin;let wa=document.getElementById('wa')?document.getElementById('wa').value:'6288980013785';let teks='Halo Noesantara! Saya '+nm+', pesan: '+cart.map(c=>c.n+' x'+c.q).join(', ')+' | '+o.tipe+' | '+o.pedas+' | '+o.gula+' | '+o.catatan;document.getElementById('st').innerHTML='✅ Pesanan masuk! Status: Diterima...<br><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(teks)+'" target="_blank">Buka WA</a>';document.getElementById('lacak').innerText='Diterima - Lagi disiapin dapur...';document.getElementById('progBar').style.width='30%';cart=[];render();alert('PESANAN MASUK DAPUR! Cek Tab DAPUR!')}
 function pesanLagi(){if(!lastOrder)return alert('Belum ada pesanan terakhir!');cart=JSON.parse(JSON.stringify(lastOrder.items));renderCart();alert('Menu terakhir dimasukin ke keranjang!')}
 function tukarPoin(){if(poin>=10){poin-=10;localStorage.setItem('poin',poin);document.getElementById('poin').innerText=poin;alert('Tukar berhasil! Gratis Es Teh!')}else{alert('Poin belum cukup, butuh 10!')}}
 function bukaDapur(){if(document.getElementById('pd').value==='dapur123'){renderD()}else{alert('Salah!')}}
@@ -92,19 +173,18 @@ function mulaiMasak(i){orders[i].status='Mulai Masak';localStorage.setItem('orde
 function selesaiMasak(i){orders[i].status='Selesai';localStorage.setItem('orders',JSON.stringify(orders));renderD();alert('Selesai Masak!')}
 function antarPesanan(i){omset+=50000;selesaiCount++;orders.splice(i,1);localStorage.setItem('orders',JSON.stringify(orders));document.getElementById('omset').innerText='Rp '+omset;document.getElementById('selesai').innerText=selesaiCount;document.getElementById('lap').innerText='Selesai: '+selesaiCount+' | Omset: Rp '+omset;renderD()}
 function book(){antri++;document.getElementById('antri').innerText=antri+' orang';document.getElementById('dKar').innerText='Antrian Karaoke: '+antri+' orang - Jam '+document.getElementById('jam').value;alert('Booking Karaoke jam '+document.getElementById('jam').value+' berhasil!')}
-function lagu(){if(sisa>0){sisa--;document.getElementById('sisa').innerText=sisa;if(sisa===0){alert('Jatah 3 lagu habis! Ganti orang, mau lagi antri belakang!');sisa=3;document.getElementById('sisa').innerText=3}}}
-function spin(){let e=document.getElementById('spin');e.style.transform='rotate('+(360*5+Math.floor(Math.random()*360))+'deg)';setTimeout(()=>{let h=['Zonk','Diskon 5%','Gratis Es Teh','Diskon 10%','Gratis Kopi Hitam','Diskon 25%'];document.getElementById('hSpin').innerText='Kamu dapat: '+h[Math.floor(Math.random()*h.length)]+'! (1 hadiah/pesanan, hadiah gede min. 50k)'},3100)}
-function voucherUltah(){let n=document.getElementById('ultahNama').value||'Kamu';let kode='ULTAH'+Math.floor(1000+Math.random()*9000);document.getElementById('vUltah').innerHTML='🎂 Selamat Ultah '+n+'! Kode kamu: <b>'+kode+'</b> - Gratis Es Teh! <a href="https://wa.me/6281234567890?text='+encodeURIComponent('Halo, saya '+n+' mau klaim voucher ultah '+kode)+'" target="_blank">Kirim ke WA</a>'}
-function reservasi(){let n=document.getElementById('resNama').value||'TES';let wa=document.getElementById('wa')?document.getElementById('wa').value:'6281234567890';window.open('https://wa.me/'+wa+'?text='+encodeURIComponent('Halo, saya '+n+' mau reservasi meja tanggal '+document.getElementById('resTanggal').value+' jam '+document.getElementById('resJam').value))}
+function lagu(){if(sisa>0){sisa--;document.getElementById('sisa').innerText=sisa;if(sisa===0){alert('Jatah 3 lagu habis!');sisa=3;document.getElementById('sisa').innerText=3}}}
+function spin(){let e=document.getElementById('spin');e.style.transform='rotate('+(360*5+Math.floor(Math.random()*360))+'deg)';setTimeout(()=>{let h=['Zonk','Diskon 5%','Gratis Es Teh','Diskon 10%','Gratis Kopi Hitam','Diskon 25%'];document.getElementById('hSpin').innerText='Kamu dapat: '+h[Math.floor(Math.random()*h.length)]+'!'},3100)}
+function voucherUltah(){let n=document.getElementById('ultahNama').value||'Kamu';let kode='ULTAH'+Math.floor(1000+Math.random()*9000);document.getElementById('vUltah').innerHTML='🎂 Selamat Ultah '+n+'! Kode kamu: <b>'+kode+'</b> - Gratis Es Teh! <a href="https://wa.me/6288980013785?text='+encodeURIComponent('Halo, saya '+n+' mau klaim voucher ultah '+kode)+'" target="_blank">Kirim ke WA</a>'}
+function reservasi(){let n=document.getElementById('resNama').value||'TES';let wa=document.getElementById('wa')?document.getElementById('wa').value:'6288980013785';window.open('https://wa.me/'+wa+'?text='+encodeURIComponent('Halo, saya '+n+' mau reservasi meja tanggal '+document.getElementById('resTanggal').value+' jam '+document.getElementById('resJam').value))}
 function testi(){let b=document.getElementById('bin').value;if(b>=4){alert('Makasih! Testimoni bintang '+b+' tampil publik!')}else{alert('Makasih! Testimoni bintang '+b+' dikirim privat ke WA!')}}
 function bukaAdmin(){if(document.getElementById('pa').value==='admin123'){document.getElementById('ab').style.display='block';renderAdminList()}else{alert('Salah!')}}
-function simpanAdmin(){localStorage.setItem('settingFinal',JSON.stringify({wa:document.getElementById('wa').value,jatah:document.getElementById('jk').value}));sisa=parseInt(document.getElementById('jk').value)||3;document.getElementById('sisa').innerText=sisa;document.getElementById('trending').innerText=document.getElementById('trendIn').value;document.getElementById('aMsg').innerText='✅ Tersimpan selamanya! Refresh pun gak balik!'}
-function tambahPromo(){let p=document.getElementById('newPromo').value;if(p){alert('Promo '+p+' ditambah!')}}
-function tambahMenu(){let n=document.getElementById('mn').value,h=parseInt(document.getElementById('mh').value);if(!n||!h)return alert('Isi nama+harga!');menu.push({n:n,h:h,k:document.getElementById('mk').value,img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',s:'⭐ 5.0 (0)',tag:'BARU',stok:'ADA'});localStorage.setItem('menuFinal',JSON.stringify(menu));render();renderAdminList();alert('Menu ditambah!')}
+function simpanAdmin(){localStorage.setItem('settingFinal',JSON.stringify({wa:document.getElementById('wa').value,jatah:document.getElementById('jk').value}));sisa=parseInt(document.getElementById('jk').value)||3;document.getElementById('sisa').innerText=sisa;document.getElementById('trending').innerText=document.getElementById('trendIn').value;document.getElementById('aMsg').innerText='✅ Tersimpan!'}
+function tambahMenu(){let n=document.getElementById('mn').value,h=parseInt(document.getElementById('mh').value);if(!n||!h)return alert('Isi nama+harga!');menu.push({n:n,h:h,k:document.getElementById('mk').value,img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',s:'⭐ 5.0 (0)',tag:'BARU',stok:'ADA'});localStorage.setItem('menuFinalV2',JSON.stringify(menu));render();renderAdminList();alert('Menu ditambah!')}
 function renderAdminList(){let q=(document.getElementById('cariAdmin')?document.getElementById('cariAdmin').value:'').toLowerCase();let html='';menu.forEach((m,idx)=>{if(m.n.toLowerCase().includes(q)){html+=m.n+' - Rp '+m.h+' - '+m.stok+' <button onclick="ubahStok('+idx+')">'+(m.stok==='HABIS'?'Jadikan ADA':'Jadikan HABIS')+'</button> <button onclick="hapusMenu('+idx+')">Hapus</button><br>'}});document.getElementById('adminList').innerHTML=html}
-function ubahStok(idx){menu[idx].stok=menu[idx].stok==='HABIS'?'ADA':'HABIS';localStorage.setItem('menuFinal',JSON.stringify(menu));render();renderAdminList()}
-function hapusMenu(idx){if(confirm('Hapus '+menu[idx].n+'?')){menu.splice(idx,1);localStorage.setItem('menuFinal',JSON.stringify(menu));render();renderAdminList()}}
+function ubahStok(idx){menu[idx].stok=menu[idx].stok==='HABIS'?'ADA':'HABIS';localStorage.setItem('menuFinalV2',JSON.stringify(menu));render();renderAdminList()}
+function hapusMenu(idx){if(confirm('Hapus '+menu[idx].n+'?')){menu.splice(idx,1);localStorage.setItem('menuFinalV2',JSON.stringify(menu));render();renderAdminList()}}
 function exportData(){alert('Export: Selesai '+selesaiCount+' | Omset Rp '+omset+' | Total Menu '+menu.length)}
-function resetSemua(){if(confirm('Reset semua?')){localStorage.clear();location.reload()}}
+function resetSemua(){if(confirm('Reset semua? Menu balik ke menu asli foto!')){localStorage.removeItem('menuFinal');localStorage.removeItem('menuFinalV2');location.reload()}}
 render();
 </script></body></html>
