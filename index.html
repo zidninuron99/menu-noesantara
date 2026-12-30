@@ -212,7 +212,7 @@ localStorage.setItem("noes_last",kode);await simpanOnline();
 const teks="Halo "+setting.nama+", pesanan "+kode+"\nSaya "+nama+" (Meja "+(meja||"-")+", "+tipe+")\n"+
 items().map(i=>"- "+i.nama+" x"+i.jumlah+" = "+rp(i.harga*i.jumlah)).join("\n")+
 "\nTotal: "+rp(total())+(alamat?"\nAlamat: "+alamat:"")+(cat?"\nCatatan: "+cat:"");
-location.href="https://wa.me/"+setting.wa+"?text="+encodeURIComponent(teks)}
+try{kirimTG2(teks)}catch(e){};location.href="https://wa.me/"+setting.wa+"?text="+encodeURIComponent(teks)}
 function formWA(jenis){tampil("<h2>"+(jenis==="karaoke"?"🎤 Karaoke":"📅 Reservasi")+"</h2>"+
 "<label>Nama</label><input id='fnama'><label>Tanggal & jam</label><input id='fwaktu'>"+
 "<label>Jumlah orang</label><input id='forang' inputmode='numeric'>"+
