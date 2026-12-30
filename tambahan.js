@@ -94,4 +94,38 @@ pasang();
     }catch(e){}
     return hasil;
   };
-})();
+})();// Notif Telegram dari tombol WA
+const TG2_TOKEN = "9250273052:AAHjzaZ5nrvu2PCcGq7VfwS4Irko_BHn4IE";
+const TG2_CHAT = "-1004399595492";
+function kirimTG2(teks) {
+  try {
+    fetch("https://api.telegram.org/bot" + TG2_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: TG2_CHAT, text: "🔔 Pesanan baru masuk!\n\n" + teks }),
+      keepalive: true
+    });
+  } catch (e) {}
+}
+const bukaAsli = window.open;
+window.open = function (url) {
+  try {
+    const u = String(url || "");
+    if (u.includes("wa.me") || u.includes("whatsapp")) {
+      const t = new URL(u).searchParams.get("text");
+      kirimTG2(t ? decodeURIComponent(t) : "Ada pesanan baru, cek WA dapur/kasir ya.");
+    }
+  } catch (e) {}
+  return bukaAsli.apply(this, arguments);
+};
+document.addEventListener("click", function (e) {
+  const el = e.target.closest("a,button");
+  if (!el) return;
+  const href = el.href || "";
+  if (href.includes("wa.me") || href.includes("whatsapp")) {
+    try {
+      const t = new URL(href).searchParams.get("text");
+      if (t) kirimTG2(decodeURIComponent(t));
+    } catch (err) {}
+  }
+}, true);
