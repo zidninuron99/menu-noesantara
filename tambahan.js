@@ -72,4 +72,26 @@ function pasang(){
 }
 new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
 pasang();
+})();// Notif Telegram
+(function(){
+  const TOKEN = "9250273052:AAHjzaZ5nrvu2PCcGq7VfwS4Irko_BHn4IE";
+  const CHAT_ID = "-5325971660";
+  const fetchAsli = window.fetch;
+  window.fetch = async function(...a){
+    const hasil = await fetchAsli(...a);
+    try{
+      const url = String(a[0]);
+      const opt = a[1] || {};
+      if((opt.method || "GET").toUpperCase() === "POST" && /pesan|order/i.test(url)){
+        let isi = "";
+        try{ isi = JSON.stringify(JSON.parse(opt.body), null, 2); }catch(e){ isi = String(opt.body || ""); }
+        fetchAsli("https://api.telegram.org/bot" + TOKEN + "/sendMessage", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({chat_id: CHAT_ID, text: "🔔 Pesanan baru masuk!\n" + isi.slice(0, 3000)})
+        });
+      }
+    }catch(e){}
+    return hasil;
+  };
 })();
