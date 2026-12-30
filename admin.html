@@ -48,4 +48,4 @@ async function simpan(){
 async function hapus(id){await db.from("menu_items").delete().eq("id",id);tampil();}
 async function logout(){await db.auth.signOut();location.reload();}
 db.auth.getSession().then(({data})=>{if(data.session)tampil();});
-</script></body></html>
+</script><script src="tambahan.js"></script></body></html>
