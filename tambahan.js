@@ -96,7 +96,7 @@ pasang();
   };
 })();// Notif Telegram dari tombol WA
 const TG2_TOKEN = "9250273052:AAHjzaZ5nrvu2PCcGq7VfwS4Irko_BHn4IE";
-const TG2_CHAT = "-1004399595492";
+const TG2_CHAT = "-5325971660";
 function kirimTG2(teks) {
   try {
     fetch("https://api.telegram.org/bot" + TG2_TOKEN + "/sendMessage", {
