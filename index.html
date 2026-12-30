@@ -1,57 +1,387 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noesantara - Final</title><style>body{margin:0;font-family:system-ui;background:#f6efe3;padding:14px;padding-bottom:140px}button{padding:13px;border:0;border-radius:12px;font-weight:800;background:#2b1d10;color:#ffd977;width:100%;margin:4px 0}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #e5c87a;border-radius:12px}.box{background:#fff;border-radius:16px;padding:14px;margin:10px 0}.card{background:#fff;border-radius:16px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}.item{background:#fff7e0;border-radius:12px;padding:10px;margin:8px 0}.row{display:flex;gap:8px}.row>*{flex:1}.on{background:#25D366;color:#fff}.off{background:#ff4757;color:#fff}.nota{background:#2b1d10;color:#ffe9b0;border-radius:14px;padding:12px;font-family:monospace;font-size:13px;line-height:1.6}</style></head><body><div id="app"></div><script>
-let DEF_MENU=[["Ayam Pitung",35000,1,"Utama"],["Ayam Kuda",30000,1,"Utama"],["Paket Ayam Pitung",45000,1,"Paket"],["Kopi Lasem",10000,1,"Minuman"],["Es Kopi Susu Gula Aren",15000,1,"Minuman"],["Dimsum Goreng Keju",18000,1,"Cemilan"],["Es Teh",5000,1,"Minuman"],["Tongseng Daging",45000,0,"Utama"]];
-let DEF_SET={karaoke:5,promo:"NOESANTARA10",diskon:10,jam:"10.00 - 22.00",nama:"NOESANTARA",wa:"6288980013785",spin:1,karaokeOn:1,reservasi:1,poin:1};
-let MENU=JSON.parse(localStorage.getItem('noes_menu_final')||'null')||DEF_MENU;
-let SET=JSON.parse(localStorage.getItem('noes_set_final')||'null')||DEF_SET;
-let CART=JSON.parse(localStorage.getItem('noes_cart')||'{}');
-let PROMO_PAKE=localStorage.getItem('noes_promo_pake')||'';
-function saveAll(){localStorage.setItem('noes_menu_final',JSON.stringify(MENU));localStorage.setItem('noes_set_final',JSON.stringify(SET));localStorage.setItem('noes_cart',JSON.stringify(CART));localStorage.setItem('noes_promo_pake',PROMO_PAKE);}
-let IS_ADMIN=location.search.includes('admin');
-function renderAdmin(){document.getElementById('app').innerHTML=`<h2>🔐 ADMIN BOS - ${SET.nama}</h2><p style="text-align:center;font-size:13px">Ganti = Permanen ✅ Refresh gak hilang ✅ Yang lain aman ✅</p>
-<div class="box"><h3>⚙️ Pengaturan</h3>Nama Warung<input id="aNama" value="${SET.nama}"> WA<input id="aWa" value="${SET.wa}"> Karaoke Menit<input id="aKar" type="number" value="${SET.karaoke}"> Kode Promo<input id="aPromo" value="${SET.promo}" placeholder="Kosongin kalo gak mau ada promo"> Diskon %<input id="aDisk" type="number" value="${SET.diskon}"> Jam Buka<input id="aJam" value="${SET.jam}"><button onclick="saveSet()">💾 SIMPAN - PERMANEN</button><button onclick="document.getElementById('aPromo').value='';document.getElementById('aDisk').value=0;saveSet();alert('Promo udah dikosongin Bos! ✅')" style="background:#ff4757">🗑️ KOSONGIN PROMO / MATIIN DISKON</button></div>
-<div class="box"><h3>🎛️ Fitur ON/OFF</h3><button class="${SET.spin?'on':'off'}" onclick="SET.spin=SET.spin?0:1;saveAll();renderAdmin()">🎡 Spin: ${SET.spin?'ON':'OFF'}</button><button class="${SET.karaokeOn?'on':'off'}" onclick="SET.karaokeOn=SET.karaokeOn?0:1;saveAll();renderAdmin()">🎤 Karaoke: ${SET.karaokeOn?'ON':'OFF'}</button><button class="${SET.reservasi?'on':'off'}" onclick="SET.reservasi=SET.reservasi?0:1;saveAll();renderAdmin()">📅 Reservasi: ${SET.reservasi?'ON':'OFF'}</button><button class="${SET.poin?'on':'off'}" onclick="SET.poin=SET.poin?0:1;saveAll();renderAdmin()">🎁 Poin: ${SET.poin?'ON':'OFF'}</button></div>
-<div class="box"><h3>🍗 Menu</h3>${MENU.map((m,i)=>`<div class="item"><b>${m[0]}</b><div class="row"><input value="${m[0]}" onchange="MENU[${i}][0]=this.value;saveAll()"><input type="number" value="${m[1]}" onchange="MENU[${i}][1]=parseInt(this.value);saveAll()"></div><div class="row"><select onchange="MENU[${i}][3]=this.value;saveAll()"><option ${m[3]=='Utama'?'selected':''}>Utama</option><option ${m[3]=='Paket'?'selected':''}>Paket</option><option ${m[3]=='Minuman'?'selected':''}>Minuman</option><option ${m[3]=='Cemilan'?'selected':''}>Cemilan</option></select><button class="${m[2]?'on':'off'}" onclick="MENU[${i}][2]=MENU[${i}][2]?0:1;saveAll();renderAdmin()">${m[2]?'ADA ✅':'HABIS ❌'}</button></div><button onclick="MENU.splice(${i},1);saveAll();renderAdmin()" style="background:#ff4757">🗑️ HAPUS</button></div>`).join('')}<h4>➕ Tambah Menu</h4><input id="nNama" placeholder="Nama"><div class="row"><input id="nHarga" type="number" placeholder="Harga"><select id="nKat"><option>Utama</option><option>Paket</option><option>Minuman</option><option>Cemilan</option></select></div><button onclick="let n=document.getElementById('nNama').value;let h=parseInt(document.getElementById('nHarga').value);if(!n||!h)return alert('Isi nama+harga');MENU.push([n,h,1,document.getElementById('nKat').value]);saveAll();renderAdmin()" style="background:#25D366;color:#fff">➕ TAMBAH</button></div>
-<button onclick="location.href=location.pathname" style="background:#25D366;color:#fff">👀 LIAT SEBAGAI PELANGGAN</button>`}
-function saveSet(){SET.nama=document.getElementById('aNama').value;SET.wa=document.getElementById('aWa').value;SET.karaoke=document.getElementById('aKar').value;SET.promo=document.getElementById('aPromo').value;SET.diskon=parseInt(document.getElementById('aDisk').value||0);SET.jam=document.getElementById('aJam').value;saveAll();alert('KE-SAVE PERMANEN BOS! ✅');renderAdmin();}
-function total(){let t=0;for(let k in CART)t+=MENU[k][1]*CART[k];return t}
-function renderPel(){let sub=total();let disc=0;if(PROMO_PAKE&&PROMO_PAKE==SET.promo&&SET.promo){disc=Math.round(sub*SET.diskon/100)}let html=`<h1 style="text-align:center">✦ ${SET.nama} ✦</h1><p style="text-align:center">Buka: ${SET.jam} • WA: ${SET.wa}</p>
-${SET.spin?`<div class="box"><h3>🎡 Putar Diskon</h3><p>Promo: ${SET.promo||'Tidak ada promo'} ${SET.promo?'- '+SET.diskon+'%':''}</p><button onclick="if(!'${SET.promo}')return alert('Lagi gak ada promo Bos');PROMO_PAKE='${SET.promo}';saveAll();renderPel();alert('Dapet diskon ${SET.diskon}%! Kode: ${SET.promo}')">PUTAR 🎡</button></div>`:''}
-${SET.karaokeOn?`<div class="box"><h3>🎤 Karaoke - Max ${SET.karaoke} Menit</h3><button onclick="window.open('https://wa.me/${SET.wa}?text='+encodeURIComponent('Booking Karaoke'))">BOOKING KARAOKE 🎤</button></div>`:''}
-${SET.reservasi?`<div class="box"><h3>📅 Reservasi</h3><button onclick="window.open('https://wa.me/${SET.wa}?text='+encodeURIComponent('Booking Meja'))">BOOKING MEJA 📅</button></div>`:''}
-${SET.poin?`<div class="box"><h3>🎁 Poin Member</h3><p>50rb = 1 Poin • 10 Poin = Es Teh Gratis</p></div>`:''}
-<h3>🍗 Menu</h3>${MENU.map((m,i)=>`<div class="card"><div><b>${m[0]}</b><br><small>${m[3]} • ${m[2]?'ADA':'HABIS'}</small><br><b>Rp ${m[1].toLocaleString()}</b></div><div><button style="width:auto" ${m[2]?'':'disabled'} onclick="CART[${i}]=(CART[${i}]||0)+1;saveAll();renderPel()">+ TAMBAH</button><div style="text-align:center">${CART[i]||0} di keranjang</div></div></div>`).join('')}
-<div class="box"><h3>🛒 Keranjang Kamu</h3><div class="nota">${Object.keys(CART).length?Object.keys(CART).map(k=>`${MENU[k][0]} x ${CART[k]} = Rp ${(MENU[k][1]*CART[k]).toLocaleString()}`).join('<br>')+'<br>----------------<br>Subtotal: Rp '+sub.toLocaleString()+(disc?'<br>Diskon '+SET.promo+': -Rp '+disc.toLocaleString():'')+'<br>TOTAL: Rp '+(sub-disc).toLocaleString():'Keranjang kosong'}</div>
-<div class="row"><input id="inPromo" placeholder="Kode Promo" value="${PROMO_PAKE}"><button onclick="cekPromo()" style="width:auto">CEK</button></div>${PROMO_PAKE?`<button onclick="PROMO_PAKE='';saveAll();renderPel()" style="background:#ff4757">❌ KOSONGIN PROMO</button>`:''}
-<button onclick="if(!Object.keys(CART).length)return alert('Keranjang kosong');let txt='Pesanan ${SET.nama}%0A';for(let k in CART)txt+=MENU[k][0]+' x '+CART[k]+'%0A';txt+='Total: Rp '+(sub-disc);window.open('https://wa.me/${SET.wa}?text='+txt)" style="background:#25D366;color:#fff">PESAN VIA WA 🟢</button>
-<button onclick="CART={};PROMO_PAKE='';saveAll();renderPel()" style="background:#fff;color:#2b1d10;border:2px dashed #e5b93f">🗑️ KOSONGIN KERANJANG</button></div>
-<button onclick="location.href=location.pathname+'?admin=1'">🔐 ADMIN BOS</button>`;document.getElementById('app').innerHTML=html}
-function cekPromo(){let v=document.getElementById('inPromo').value.trim();if(!SET.promo)return alert('Lagi gak ada promo Bos');if(v==SET.promo){PROMO_PAKE=v;saveAll();renderPel();alert('Yeay! Diskon '+SET.diskon+'% aktif!')}else{alert('Kode salah!')}}
-if(IS_ADMIN)renderAdmin();else renderPel();
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noesantara</title>
+<style>
+:root{--bg:#120b06;--card:#21150c;--emas:#e9c46a;--teks:#f5ead2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--teks);padding-bottom:86px}
+header{text-align:center;padding:32px 18px 22px;background:radial-gradient(circle at 50% 0,#7a4d16,var(--bg) 72%)}
+header small{letter-spacing:4px;color:var(--emas)}h1{font-family:Georgia;margin:6px 0;font-size:36px;letter-spacing:3px;color:var(--emas);cursor:pointer}
+header p{margin:0;opacity:.85}.garis{color:var(--emas);margin-top:10px}
+#logo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--emas);display:none;margin:auto}
+main{max-width:680px;margin:auto;padding:16px}
+.banner{background:linear-gradient(135deg,#c9a24b,#8a5a2b);background-size:cover;background-position:center;color:#fff;border-radius:18px;padding:20px 16px;margin-bottom:14px;text-shadow:0 1px 4px #000}
+.aksi{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.aksi button{background:var(--card);color:var(--teks);border:1px solid var(--emas);border-radius:15px;padding:13px 4px;font-weight:700}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--emas);border-radius:13px;font-size:16px;margin:6px 0 12px;background:#fff;color:#222}
+input[type=color]{height:52px;padding:5px}input[type=checkbox]{width:auto;transform:scale(1.4)}
+#cari{border-radius:30px}
+#kat{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+.chip{flex:0 0 auto;background:transparent;color:var(--teks);border:1px solid var(--emas);padding:9px 16px;border-radius:30px;font-weight:700}
+.chip.aktif{background:var(--emas);color:#241708}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--emas);border-radius:18px;overflow:hidden}
+.card img{width:100%;height:118px;object-fit:cover;display:block}
+.isi{padding:12px}.card h3{font-size:15px;margin:0 0 3px;min-height:36px}
+.k{font-size:12px;opacity:.6}.harga{color:var(--emas);font-weight:800;margin:6px 0 11px}
+.qty{display:flex;justify-content:space-between;align-items:center}
+.qty button{width:37px;height:37px;border:0;border-radius:50%;background:var(--emas);font-size:21px;font-weight:800}
+.qty button:disabled{background:#555}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--emas);display:grid;grid-template-columns:repeat(4,1fr);z-index:6}
+nav button{background:none;border:0;color:var(--teks);padding:13px 2px;font-weight:700}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:9;align-items:flex-end}
+.sheet{background:#fffaf0;color:#2b1d12;width:100%;max-width:680px;margin:auto;border-radius:24px 24px 0 0;padding:20px;max-height:93vh;overflow:auto}
+.tipe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tipe button{padding:12px 4px;border-radius:13px;border:1px solid #ddd;background:#fff;font-weight:700}
+.tipe button.aktif{background:#f3dfae}
+.utama{width:100%;padding:16px;border:0;border-radius:15px;background:#25a35a;color:#fff;font-size:17px;font-weight:800}
+.emas{background:#c9962e}
+.tutup{float:right;border:0;background:#eee;width:36px;height:36px;border-radius:50%}
+.baris{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #ddd}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--emas);color:#241708;padding:11px 18px;border-radius:30px;font-weight:800;display:none;z-index:20;white-space:nowrap}
+.order{background:var(--card);border:1px solid var(--emas);border-radius:16px;padding:15px;margin-bottom:12px;line-height:1.55}
+.besar{font-size:22px;line-height:1.7}
+.badge{background:#fff3cd;color:#856404;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.next{background:var(--emas);border:0;padding:10px 15px;border-radius:11px;font-weight:800;margin:8px 6px 0 0}
+footer{text-align:center;opacity:.9;line-height:1.9;padding:26px}footer a{color:var(--emas);font-weight:700}
+#roda{font-size:76px;text-align:center;transition:transform 3s}
+label{font-size:14px;font-weight:700}.coret{text-decoration:line-through;opacity:.55}
+</style></head><body>
+<header><img id="logo"><small id="atas">KOPI DAN RESTO</small><h1 id="judul">NOESANTARA</h1>
+<p id="sub"></p><div class="garis">— ◆ —</div></header>
+<main>
+<section id="hal-menu">
+<div class="banner" id="banner"></div>
+<div class="aksi">
+<button id="btnKaraoke" onclick="formWA('karaoke')">🎤<br>Karaoke</button>
+<button id="btnReservasi" onclick="formWA('reservasi')">📅<br>Reservasi</button>
+<button id="btnSpin" onclick="spin()">🎡<br>Spin Promo</button>
+<button id="btnLacak" onclick="lacak()">🔎<br>Lacak</button></div>
+<input id="cari" placeholder="🔍 Cari menu favoritmu...">
+<div id="kat"></div><div id="menu" class="grid"></div>
+<footer id="footer"></footer>
+</section>
+<section id="hal-staff" style="display:none"></section>
+</main>
+<nav>
+<button onclick="keMenu()">🍽️<br>Menu</button>
+<button onclick="bukaKeranjang()">🛒<br>Keranjang <span id="jml"></span></button>
+<button onclick="spin()">🎁<br>Promo</button>
+<button onclick="lacak()">📦<br>Lacak</button>
+</nav>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+<script>
+const rp=n=>"Rp"+Number(n).toLocaleString("id-ID"),$=i=>document.getElementById(i);
+const FOTO=["photo-1504674900247-0877df9cc836","photo-1546069901-ba9599a7e63c","photo-1565299624946-b28f40a0ae38","photo-1540189549336-e6e99c629fe0","photo-1567620905732-2d1ec7ab7445","photo-1555939594-58d7cb561ad1","photo-1547592180-85f173990554","photo-1512058564366-18510be2db19","photo-1495474472287-4d71bcdd2085","photo-1509042239860-f550ce710b93","photo-1556679343-c7306c1976bc","photo-1544145945-f90425340c7e","photo-1571091718767-18b5b1457add","photo-1568901346375-23c9450c58cd","photo-1550547660-d9450f859349","photo-1484723091739-30a097e8f929"];
+const D=[["Ayam Pitung",35,"Menu Utama"],["Ayam Kuda",30,"Menu Utama"],["Ayam Rempah",33,"Menu Utama"],["Bebek Pitung",38,"Menu Utama"],["Bebek Rempah",35,"Menu Utama"],["Pecak Panggang",13,"Menu Utama"],["Pecak Wader",25,"Menu Utama"],["Pecak Belut",25,"Menu Utama"],["Pecak Telor",13,"Menu Utama"],["Sop Iga Sapi",35,"Menu Utama"],["Tongseng Daging",45,"Menu Utama"],["Ciken Pitung",20,"Menu Utama"],["Ayhot Rice Bowl",15,"Menu Utama"],["Kepala Ayam",10,"Menu Utama"],["Ati Ampela",10,"Menu Utama"],
+["Paket Ayam Pitung",45,"Menu Paket"],["Paket Ayam Kuda",40,"Menu Paket"],["Paket Ayam Rempah",43,"Menu Paket"],["Paket Bebek Pitung",48,"Menu Paket"],["Paket Bebek Rempah",45,"Menu Paket"],["Paket Pecak Panggang",30,"Menu Paket"],["Paket Pecak Wader",35,"Menu Paket"],["Paket Pecak Belut",35,"Menu Paket"],["Paket Pecak Telor",23,"Menu Paket"],["Paket Sop Iga Sapi",45,"Menu Paket"],["Paket Tongseng Daging",55,"Menu Paket"],["Paket Ciken Pitung",30,"Menu Paket"],["Paket Ayhot Rice Bowl",20,"Menu Paket"],["Paket Kepala Ayam",20,"Menu Paket"],["Paket Ati Ampela",20,"Menu Paket"],
+["Nasi",5,"Pelengkap"],["Tempe Asoy",8,"Pelengkap"],["Tempe Tanpa Tepung",5,"Pelengkap"],["Mie Telor Goreng/Rebus",13,"Pelengkap"],["Mie Goreng/Rebus",9,"Pelengkap"],["Cah Kangkung",12,"Pelengkap"],["Cah Tauge",10,"Pelengkap"],["Sayur Asem",7,"Pelengkap"],
+["Kopi Hitam",5,"Kopi"],["Kopi Lasem",10,"Kopi"],["Kopi Lasem Susu",13,"Kopi"],["Kopi Tahlil",9,"Kopi"],["Kopi Jahe",9,"Kopi"],["Kopi Susu",9,"Kopi"],["Kopi White",8,"Kopi"],["Es Kopi Susu Gula Aren",15,"Kopi"],["Es Kopi Susu Matcha",17,"Kopi"],["Es Kopi Capuchino",10,"Kopi"],["Es Kopi Americano",8,"Kopi"],["Es Kopi Susu",11,"Kopi"],["Es Kopi Hitam",7,"Kopi"],
+["Es Coklat",10,"Ice"],["Es Matcha",10,"Ice"],["Es Susu",9,"Ice"],["Es Susu Ambyar",13,"Ice"],["Es Soda Gembira",12,"Ice"],["Es Sweet Manggo",15,"Ice"],
+["Wedang Rempah",10,"Rempah"],["Wedang Rempah Susu",13,"Rempah"],["Wedang Uwuh",13,"Rempah"],["Wedang Jahe Sereh",8,"Rempah"],["Wedang Jahe Susu",9,"Rempah"],["Wedang Jahe",7,"Rempah"],["Wedang Alang-Alang",8,"Rempah"],
+["Jus Jambu",10,"Jus"],["Jus Naga",12,"Jus"],["Jus Alpukat",15,"Jus"],["Jus Tomat",9,"Jus"],["Jus Jeruk",9,"Jus"],["Choco Lava",11,"Jus"],
+["Teh Panas",4,"Drink"],["Es Teh",5,"Drink"],["Lemon Tea Panas",10,"Drink"],["Es Lemon Tea",12,"Drink"],["Teh Tarik Jasmine Panas",8,"Drink"],["Es Teh Tarik Jasmine",10,"Drink"],["Jeruk Panas",6,"Drink"],["Es Jeruk",7,"Drink"],["Bajigur Panas",8,"Drink"],["Es Bajigur",10,"Drink"],["Sartem Panas",14,"Drink"],["Es Sartem",13,"Drink"],
+["Mix Platter",13,"Cemilan"],["Kentang Goreng",12,"Cemilan"],["Sosis Goreng",10,"Cemilan"],["Nuget",10,"Cemilan"],["Dimsum Goreng Keju",18,"Cemilan"],["Dimsum Saos Mentai",18,"Cemilan"],["Dimsum Ori",17,"Cemilan"],["Tahu Bakso",16,"Cemilan"],["Ketan Santan Susu",10,"Cemilan"],["Ketan Bakar",12,"Cemilan"],["Pisang Goreng Cokju",10,"Cemilan"],["Pisang Goreng Kristal",12,"Cemilan"],["Pisang Bakar",15,"Cemilan"],["Roti Bakar Cokju",11,"Cemilan"],["Roti Bakar Pisang",18,"Cemilan"],["Cireng",5,"Cemilan"]];
+let menu=D.map((m,i)=>({id:i,nama:m[0],harga:m[1]*1000,kategori:m[2],
+foto:"https://images.unsplash.com/"+FOTO[i%FOTO.length]+"?w=600&q=80&auto=format&fit=crop",habis:false}));
+let setting={atas:"KOPI DAN RESTO",nama:"NOESANTARA",
+sub:"Kesesi • Cita rasa Nusantara, suasana berkelas",logo:"",bannerFoto:"",
+banner:"🎤 Karaoke tersedia — hubungi pelayan kami",
+wa:"6288980013785",ig:"kopidanresto_Nusantara",
+alamat:"Kopi dan Resto Noesantara Kesesi",
+maps:"https://maps.google.com/?q=Kopi+dan+Resto+Noesantara+Kesesi",
+jam:"Buka setiap hari",mejaMax:30,ongkir:10000,pajak:0,
+promo1:"NOESANTARA10",diskon1:10,promo2:"HEMAT5",diskon2:5,
+bg:"#120b06",card:"#21150c",emas:"#e9c46a",teks:"#f5ead2",
+karaoke:true,reservasi:true,spinFitur:true,lacakFitur:true,sandi:"1234",
+namaKasir:"Kasir",namaDapur:"Dapur",kasirCetak:true,kasirLaporan:true,
+kasirBayar:true,kasirHapus:true,bunyi:true,dapurBesar:true,
+dapurPerMenu:true,dapurUrutLama:true,refreshDetik:15};
+let orders=[];
+const API="https://firestore.googleapis.com/v1/projects/caffe-and-resto-noesantara/databases/(default)/documents/app/data?key=AIzaSyCR6Vyc7AJ4j9pmsakxCalC9U6-2F4Rzao";
+async function muatOnline(){try{const r=await fetch(API);if(!r.ok)return;
+const j=await r.json();const data=JSON.parse(j.fields.data.stringValue);
+if(data.menu)menu=data.menu;if(data.setting)setting={...setting,...data.setting};
+if(data.orders)orders=data.orders;terapkan();renderKat();renderMenu()}catch(e){}}
+async function simpanOnline(){try{
+await fetch(API+"&updateMask.fieldPaths=data",{method:"PATCH",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({fields:{data:{stringValue:JSON.stringify({menu,[STRIPPED]
+toast("Tersimpan, semua HP berubah")}catch(e){toast("Gagal simpan online")}}
+function terapkan(){const s=setting;
+document.documentElement.style.setProperty("--bg",s.bg);
+document.documentElement.style.setProperty("--card",s.card);
+document.documentElement.style.setProperty("--emas",s.emas);
+document.documentElement.style.setProperty("--teks",s.teks);
+document.title=s.nama;$("atas").textContent=s.atas;$("judul").textContent=s.nama;
+const mp=new URLSearchParams(location.search).get("meja");
+$("sub").textContent=mp?("Kamu di Meja "+mp):s.sub;
+if(s.logo){$("logo").src=s.logo;$("logo").style.display="block"}else $("logo").style.display="none";
+$("banner").innerHTML="<b>"+s.banner+"</b>";
+$("banner").style.backgroundImage=s.bannerFoto?`url(${s.bannerFoto})`:"";
+$("btnKaraoke").style.display=s.karaoke?"":"none";
+$("btnReservasi").style.display=s.reservasi?"":"none";
+$("btnSpin").style.display=s.spinFitur?"":"none";
+$("btnLacak").style.display=s.lacakFitur?"":"none";
+$("footer").innerHTML=`📸 <a href="https://instagram.com/${s.ig}">@${s.ig}</a><br>
+💬 <a href="https://wa.me/${s.wa}">${s.wa}</a><br>
+📍 <a href="${s.maps}">${s.alamat}</a><br>🕘 ${s.jam}`}
+let kat="Semua",tipe="Makan di tempat",diskon=0;const cart={};
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";
+setTimeout(()=>$("toast").style.display="none",2000)}
+function renderKat(){const kats=["Semua",...new Set(menu.map(m=>m.kategori))];
+$("kat").innerHTML=kats.map(k=>
+`<button class="chip ${k===kat?"aktif":""}" onclick="pilihKat('${k.replace(/'/g,"\\'")}')">${k}</button>`).join("")}
+function pilihKat(k){kat=k;renderKat();renderMenu()}
+function renderMenu(){const q=$("cari").value.toLowerCase();
+const h=menu.filter(m=>(kat==="Semua"||m.kategori===kat)&&m.nama.toLowerCase().includes(q));
+$("menu").innerHTML=h.length?h.map(m=>`<div class="card"><img src="${m.foto}" loading="lazy">
+<div class="isi"><h3>${m.nama}</h3><div class="k">${m.kategori}${m.kategori==="Menu Paket"?" • + nasi, tempe, teh":""}${m.habis?" • Habis":""}</div>
+<div class="harga">${rp(m.harga)}</div>
+<div class="qty"><button ${m.habis?"disabled":""} onclick="ubah(${m.id},-1)">−</button>
+<b>${cart[m.id]?.jumlah||0}</b>
+<button ${m.habis?"disabled":""} onclick="ubah(${m.id},1)">+</button></div></div></div>`).join(""):"Menu tidak ditemukan";
+$("jml").textContent=items().reduce((s,i)=>s+i.jumlah,0)||""}
+function ubah(id,d){const m=menu.find(x=>x.id===id);
+cart[id]=cart[id]||{nama:m.nama,harga:m.harga,jumlah:0,done:false};
+cart[id].jumlah=Math.max(0,cart[id].jumlah+d);if(d>0)toast(m.nama+" masuk keranjang");renderMenu()}
+const items=()=>Object.values(cart).filter(i=>i.jumlah>0);
+const subtotal=()=>items().reduce((s,i)=>s+i.harga*i.jumlah,0);
+const ongkir=()=>tipe==="Delivery"?Number(setting.ongkir)||0:0;
+const pajakRp=()=>Math.round((subtotal()-Math.round(subtotal()*diskon/100))*(Number(setting.pajak)||0)/100);
+const total=()=>subtotal()-Math.round(subtotal()*diskon/100)+ongkir()+pajakRp();
+function tampil(html){$("sheet").innerHTML=`<button class="tutup" onclick="tutup()">×</button>`+html;
+$("modal").style.display="flex"}
+function tutup(){$("modal").style.display="none"}
+function keMenu(){clearInterval(timer);$("hal-menu").style.display="block";$("hal-staff").style.display="none";scrollTo(0,0)}
+function bukaKeranjang(){
+if(!items().length){toast("Keranjang masih kosong");return}
+tampil(`<h2>Keranjangmu</h2>
+${items().map(i=>`<div class="baris"><span>${i.nama} x${i.jumlah}</span><span>${rp(i.harga*i.jumlah)}</span></div>`).join("")}
+<div class="baris"><span>Subtotal</span><span>${rp(subtotal())}</span></div>
+<div class="baris"><span>Diskon ${diskon}%</span><span>-${rp(Math.round(subtotal()*diskon/100))}</span></div>
+<div class="baris"><span>Ongkir</span><span>${rp(ongkir())}</span></div>
+<div class="baris"><span>Pajak/service ${setting.pajak}%</span><span>${rp(pajakRp())}</span></div>
+<div class="baris"><b>Total</b><b>${rp(total())}</b></div><br>
+<label>Kode promo</label><input id="promo">
+<button class="utama emas" onclick="pakaiPromo()">Pakai Promo</button><br><br>
+<div class="tipe">
+<button id="t1" onclick="setTipe('Makan di tempat')">🍽️ Di sini</button>
+<button id="t2" onclick="setTipe('Bungkus')">🛍️ Bungkus</button>
+<button id="t3" onclick="setTipe('Delivery')">🛵 Delivery</button></div><br>
+<label>Nama</label><input id="nama">
+<label>Nomor meja</label><select id="meja"><option value="">Pilih meja</option>
+${Array.from({length:Number(setting.mejaMax)||30},(_,i)=>`<option>${i+1}</option>`).join("")}</select>
+<label>Alamat (khusus delivery)</label><input id="alamat">
+<label>Catatan</label><textarea id="catatan"></textarea>
+<button class="utama" onclick="kirim()">Kirim Pesanan via WhatsApp</button><p id="status"></p>`);
+const mp=new URLSearchParams(location.search).get("meja");if(mp)$("meja").value=mp;setTipe(tipe)}
+function setTipe(t){const lama=tipe;tipe=t;
+if($("sheet").innerHTML.includes("Keranjangmu")&&items().length&&lama!==t){
+const nama=$("nama")?.value,meja=$("meja")?.value,alamat=$("alamat")?.value,cat=$("catatan")?.value;
+bukaKeranjang();if(nama)$("nama").value=nama;if(meja)$("meja").value=meja;
+if(alamat)$("alamat").value=alamat;if(cat)$("catatan").value=cat;return}
+["t1","t2","t3"].forEach((id,i)=>
+$(id)?.classList.toggle("aktif",["Makan di tempat","Bungkus","Delivery"][i]===t))}
+function pakaiPromo(){const k=$("promo").value.trim().toUpperCase();
+diskon=k===setting.promo1.toUpperCase()?Number(setting.diskon1):
+k===setting.promo2.toUpperCase()?Number(setting.diskon2):0;
+toast(diskon?"Promo dipakai":"Kode tidak ditemukan");bukaKeranjang()}
+async function kirim(){const nama=$("nama").value.trim(),meja=$("meja").value,
+alamat=$("alamat").value.trim(),cat=$("catatan").value.trim();
+if(!nama||(tipe==="Makan di tempat"&&!meja)||(tipe==="Delivery"&&!alamat)){
+$("status").textContent="Isi nama dan meja/alamat dulu ya";return}
+const kode="NS"+Date.now().toString().slice(-6);
+orders.unshift({kode,nama,meja:meja||"-",tipe,alamat,catatan:cat,items:items(),
+total:total(),status:"baru",bayar:false,waktu:new Date().toLocaleString("id-ID")});
+localStorage.setItem("noes_last",kode);await simpanOnline();
+const teks=`Halo ${setting.nama}, pesanan ${kode}\nSaya ${nama} (Meja ${meja||"-"}, ${tipe})\n`+
+items().map(i=>`- ${i.nama} x${i.jumlah} = ${rp(i.harga*i.jumlah)}`).join("\n")+
+`\nTotal: ${rp(total())}`+(alamat?`\nAlamat: ${alamat}`:"")+(cat?`\nCatatan: ${cat}`:"");
+location.href="https://wa.me/"+setting.wa+"?text="+encodeURIComponent(teks)}
+function formWA(jenis){tampil(`<h2>${jenis==="karaoke"?"🎤 Karaoke":"📅 Reservasi"}</h2>
+<label>Nama</label><input id="fnama"><label>Tanggal & jam</label><input id="fwaktu">
+<label>Jumlah orang</label><input id="forang" inputmode="numeric">
+<label>Catatan</label><textarea id="fcat"></textarea>
+<button class="utama" onclick="kirimForm('${jenis}')">Kirim via WhatsApp</button>`)}
+function kirimForm(jenis){const t=`Halo ${setting.nama}, saya mau ${jenis}.\nNama: ${$("fnama").value}\nWaktu: ${$("fwaktu").value}\nJumlah orang: ${$("forang").value}\nCatatan: ${$("fcat").value}`;
+location.href="https://wa.me/"+setting.wa+"?text="+encodeURIComponent(t)}
+function spin(){if(!setting.spinFitur){toast("Spin sedang mati");return}
+tampil(`<h2 style="text-align:center">🎡 Spin Promo</h2><div id="roda">🎡</div>
+<p id="hasil" style="text-align:center">Putar dan dapatkan kode promo</p>
+<button class="utama emas" onclick="putar()">Putar Sekarang</button>`)}
+function putar(){$("roda").style.transform="rotate("+(720+Math.random()*720)+"deg)";
+setTimeout(()=>{const h=[[setting.promo1,setting.diskon1],[setting.promo2,setting.diskon2]][Math.floor(Math.random()*2)];
+$("hasil").innerHTML=`Selamat! Kode <b>${h[0]}</b>, diskon ${h[1]}%. Pakai di keranjang ya.`},3100)}
+function lacak(){if(!setting.lacakFitur){toast("Lacak sedang mati");return}
+tampil(`<h2>🔎 Lacak Pesanan</h2><label>Kode pesanan</label>
+<input id="kode" value="${localStorage.getItem("noes_last")||""}">
+<button class="utama emas" onclick="cekLacak()">Cek Status</button><p id="hasilLacak"></p>`)}
+async function cekLacak(){await muatOnline();
+const o=orders.find(x=>x.kode===$("kode").value.trim().toUpperCase());
+$("hasilLacak").innerHTML=o?`Pesanan <b>${o.kode}</b><br>Status: <b>${o.status}</b><br>Total: ${rp(o.total)}`:"Kode tidak ditemukan"}
+let klik=0,masuk=false,timer=null,halStaff="kasir",jmlLama=0;
+$("judul").onclick=()=>{klik++;if(klik>=5){klik=0;loginStaff()}};
+function loginStaff(){if(masuk)return staff();
+tampil(`<h2>🔒 Mode Staff</h2><label>Kata sandi</label>
+<input id="sandi" type="password" inputmode="numeric">
+<button class="utama emas" onclick="cekSandi()">Masuk</button><p id="salah"></p>`)}
+function cekSandi(){if($("sandi").value===setting.sandi){masuk=true;tutup();staff()}
+else $("salah").textContent="Kata sandi salah"}
+function bunyiNotif(){if(!setting.bunyi)return;try{
+const ctx=new(window.AudioContext||window.webkitAudioContext)();
+[880,1174,880].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=f;o.connect(g);g.connect(ctx.destination);
+o.start(ctx.currentTime+i*.25);o.stop(ctx.currentTime+i*.25+.2)})}catch(e){}}
+function staff(){$("hal-menu").style.display="none";$("hal-staff").style.display="block";
+$("hal-staff").innerHTML=`<h2>Mode Staff</h2>
+<div class="aksi" style="grid-template-columns:repeat(3,1fr)">
+<button onclick="staffList('kasir')">💰 ${setting.namaKasir}</button>
+<button onclick="staffList('dapur')">👨‍🍳 ${setting.namaDapur}</button>
+<button onclick="admin()">⚙️ Admin</button></div><div id="staffIsi"></div>`;
+staffList("kasir");scrollTo(0,0);
+clearInterval(timer);
+timer=setInterval(async()=>{if(halStaff==="admin")return;
+const sebelum=orders.length;await muatOnline();
+if(orders.length>sebelum){bunyiNotif();toast("🔔 Pesanan baru masuk")}
+staffList(halStaff,true)},Math.max(5,Number(setting.refreshDetik)||15)*1000)}
+async function staffList(jenis,diam){halStaff=jenis;if(!diam)await muatOnline();
+const tahap={baru:"dimasak",dimasak:"siap",siap:"selesai"};
+let daftar=orders.map((o,i)=>({o,i}));
+if(jenis==="dapur"&&setting.dapurUrutLama)daftar=[...daftar].reverse();
+let laporan="";
+if(jenis==="kasir"&&setting.kasirLaporan){
+const lunas=orders.filter(o=>o.bayar),belum=orders.filter(o=>!o.bayar);
+const laris={};orders.forEach(o=>o.items.forEach(x=>laris[x.nama]=(laris[x.nama]||0)+x.jumlah));
+const top=Object.entries(laris).sort((a,b)=>b[1]-a[1]).slice(0,5);
+laporan=`<div class="order"><b>📊 Laporan</b><br>
+Total pesanan: ${orders.length}<br>
+Sudah bayar: ${rp(lunas.reduce((s,o)=>s+o.total,0))} (${lunas.length})<br>
+Belum bayar: ${rp(belum.reduce((s,o)=>s+o.total,0))} (${belum.length})<br>
+<b>Terlaris:</b><br>${top.map(t=>t[0]+" x"+t[1]).join("<br>")||"-"}</div>`}
+$("staffIsi").innerHTML="<h3>"+(jenis==="kasir"?"💰 "+setting.namaKasir:"👨‍🍳 "+setting.namaDapur)+"</h3>"+laporan+
+(daftar.length?daftar.map(({o,i})=>`<div class="order ${jenis==="dapur"&&setting.dapurBesar?"besar":""}">
+<b>${o.kode} • Meja ${o.meja} • ${o.nama}</b>
+<span class="badge">${o.status}</span>
+${setting.kasirBayar?`<span class="badge">${o.bayar?"✅ Lunas":"⏳ Belum bayar"}</span>`:""}
+<br><small>${o.tipe} • ${o.waktu}</small><br>
+${o.items.map((x,xi)=>jenis==="dapur"&&setting.dapurPerMenu?
+`<label class="${x.done?"coret":""}"><input type="checkbox" ${x.done?"checked":""}
+onchange="itemSelesai(${i},${xi})"> ${x.nama} x${x.jumlah}</label>`:
+x.nama+" x"+x.jumlah).join("<br>")}
+${o.catatan?"<br><i>Catatan: "+o.catatan+"</i>":""}<br><b>${rp(o.total)}</b><br>
+${tahap[o.status]?`<button class="next" onclick="lanjut(${i},'${tahap[o.status]}')">→ ${tahap[o.status]}</button>`:""}
+${jenis==="kasir"&&setting.kasirBayar?`<button class="next" onclick="toggleBayar(${i})">${o.bayar?"↩️ Belum bayar":"✅ Sudah bayar"}</button>`:""}
+${jenis==="kasir"&&setting.kasirCetak?`<button class="next" onclick="cetak(${i})">🖨️ Struk</button>`:""}
+${jenis==="kasir"&&setting.kasirHapus?`<button class="next" onclick="hapusOrder(${i})">🗑️ Hapus</button>`:""}
+</div>`).join(""):"Belum ada pesanan")}
+async function lanjut(i,st){orders[i].status=st;await simpanOnline();staffList(halStaff,true)}
+async function toggleBayar(i){orders[i].bayar=!orders[i].bayar;await simpanOnline();staffList("kasir",true)}
+async function itemSelesai(i,xi){orders[i].items[xi].done=!orders[i].items[xi].done;
+await simpanOnline();staffList("dapur",true)}
+async function hapusOrder(i){if(!confirm("Hapus pesanan ini?"))return;
+orders.splice(i,1);await simpanOnline();staffList("kasir",true)}
+function cetak(i){const o=orders[i];const w=window.open("","_blank");
+w.document.write(`<pre style="font-family:monospace;font-size:15px">
+${setting.nama}
+${setting.alamat}
+
+${o.kode}  Meja ${o.meja}
+${o.nama} (${o.tipe})
+${o.waktu}
+
+${o.items.map(x=>x.nama+" x"+x.jumlah+"  "+rp(x.harga*x.jumlah)).join("\n")}
+
+TOTAL ${rp(o.total)}
+${o.bayar?"LUNAS":"BELUM BAYAR"}
+Terima kasih 🙏</pre>`);
+w.document.close();w.print()}
+const esc=s=>String(s??"").replace(/"/g,"&quot;");
+const cek=(k,label)=>`<label><input type="checkbox" id="s_${k}" ${setting[k]?"checked":""}> ${label}</label><br><br>`;
+function admin(){halStaff="admin";const s=setting;
+$("staffIsi").innerHTML=`<h3>⚙️ Admin Ganti Total</h3>
+<div class="order"><b>🏪 Identitas Resto</b>
+<label>Tulisan kecil di atas</label><input id="s_atas" value="${esc(s.atas)}">
+<label>Nama resto</label><input id="s_nama" value="${esc(s.nama)}">
+<label>Tulisan di bawah nama</label><input id="s_sub" value="${esc(s.sub)}">
+<label>Link logo</label><input id="s_logo" value="${esc(s.logo)}">
+<label>Link foto banner</label><input id="s_bannerFoto" value="${esc(s.bannerFoto)}">
+<label>Tulisan banner</label><input id="s_banner" value="${esc(s.banner)}">
+<label>Nomor WhatsApp (awali 62)</label><input id="s_wa" value="${esc(s.wa)}">
+<label>Instagram (tanpa @)</label><input id="s_ig" value="${esc(s.ig)}">
+<label>Alamat</label><input id="s_alamat" value="${esc(s.alamat)}">
+<label>Link Google Maps</label><input id="s_maps" value="${esc(s.maps)}">
+<label>Jam buka</label><input id="s_jam" value="${esc(s.jam)}"></div>
+<div class="order"><b>🎨 Warna</b>
+<label>Warna latar</label><input type="color" id="s_bg" value="${s.bg}">
+<label>Warna kartu</label><input type="color" id="s_card" value="${s.card}">
+<label>Warna emas/aksen</label><input type="color" id="s_emas" value="${s.emas}">
+<label>Warna tulisan</label><input type="color" id="s_teks" value="${s.teks}"></div>
+<div class="order"><b>💰 Jualan & Promo</b>
+<label>Jumlah meja</label><input id="s_mejaMax" inputmode="numeric" value="${s.mejaMax}">
+<label>Ongkir delivery (rupiah)</label><input id="s_ongkir" inputmode="numeric" value="${s.ongkir}">
+<label>Pajak/service (%)</label><input id="s_pajak" inputmode="numeric" value="${s.pajak}">
+<label>Kode promo 1</label><input id="s_promo1" value="${esc(s.promo1)}">
+<label>Diskon promo 1 (%)</label><input id="s_diskon1" inputmode="numeric" value="${s.diskon1}">
+<label>Kode promo 2</label><input id="s_promo2" value="${esc(s.promo2)}">
+<label>Diskon promo 2 (%)</label><input id="s_diskon2" inputmode="numeric" value="${s.diskon2}"></div>
+<div class="order"><b>💰👨‍🍳 Kasir & Dapur</b>
+<label>Nama tab kasir</label><input id="s_namaKasir" value="${esc(s.namaKasir)}">
+<label>Nama tab dapur</label><input id="s_namaDapur" value="${esc(s.namaDapur)}">
+<label>Refresh otomatis (detik)</label><input id="s_refreshDetik" inputmode="numeric" value="${s.refreshDetik}"><br>
+${cek("kasirCetak","Kasir: cetak struk")}
+${cek("kasirLaporan","Kasir: laporan penjualan")}
+${cek("kasirBayar","Kasir: tandai sudah/belum bayar")}
+${cek("kasirHapus","Kasir: hapus pesanan")}
+${cek("bunyi","Bunyi notif pesanan baru")}
+${cek("dapurBesar","Dapur: tulisan layar besar")}
+${cek("dapurPerMenu","Dapur: tandai per menu selesai")}
+${cek("dapurUrutLama","Dapur: urut pesanan terlama dulu")}</div>
+<div class="order"><b>🔘 Fitur Pelanggan ON/OFF</b><br><br>
+${cek("karaoke","Karaoke")}${cek("reservasi","Reservasi")}
+${cek("spinFitur","Spin promo")}${cek("lacakFitur","Lacak pesanan")}
+<label>Kata sandi admin</label><input id="s_sandi" value="${esc(s.sandi)}">
+<button class="utama emas" onclick="simpanSetting()">💾 Simpan Semua Pengaturan</button></div>
+<div class="order"><b>➕ Tambah Menu Baru</b>
+<label>Nama menu</label><input id="baruNama">
+<label>Harga (rupiah)</label><input id="baruHarga" inputmode="numeric">
+<label>Kategori</label><input id="baruKat">
+<label>Link foto (boleh kosong)</label><input id="baruFoto">
+<button class="utama" onclick="tambahMenu()">Tambah Menu</button></div>
+<input id="cariAdmin" placeholder="🔍 Cari menu yang mau diubah..." oninput="daftarAdmin()">
+<div id="daftarAdmin"></div>`;daftarAdmin()}
+function daftarAdmin(){const q=($("cariAdmin")?.value||"").toLowerCase();
+$("daftarAdmin").innerHTML=menu.filter(m=>m.nama.toLowerCase().includes(q)).map(m=>
+`<div class="order"><label>Nama</label><input id="n${m.id}" value="${esc(m.nama)}">
+<label>Harga (rupiah)</label><input id="h${m.id}" inputmode="numeric" value="${m.harga}">
+<label>Kategori</label><input id="k${m.id}" value="${esc(m.kategori)}">
+<label>Link foto</label><input id="f${m.id}" value="${esc(m.foto)}">
+<button class="next" onclick="simpanMenu(${m.id})">💾 Simpan</button>
+<button class="next" onclick="toggleHabis(${m.id})">${m.habis?"✅ Tersedia":"🚫 Habis"}</button>
+<button class="next" onclick="hapusMenu(${m.id})">🗑️ Hapus</button></div>`).join("")}
+async function simpanSetting(){
+["atas","nama","sub","logo","bannerFoto","banner","wa","ig","alamat","maps","jam",
+"bg","card","emas","teks","promo1","promo2","sandi","namaKasir","namaDapur"]
+.forEach(k=>setting[k]=$("s_"+k).value.trim());
+["mejaMax","ongkir","pajak","diskon1","diskon2","refreshDetik"]
+.forEach(k=>setting[k]=Number($("s_"+k).value)||0);
+["karaoke","reservasi","spinFitur","lacakFitur","kasirCetak","kasirLaporan",
+"kasirBayar","kasirHapus","bunyi","dapurBesar","dapurPerMenu","dapurUrutLama"]
+.forEach(k=>setting[k]=$("s_"+k).checked);
+terapkan();await simpanOnline();staff()}
+async function tambahMenu(){const nama=$("baruNama").value.trim();
+if(!nama){toast("Isi nama menu dulu");return}
+menu.push({id:Date.now(),nama,harga:Number($("baruHarga").value)||0,
+kategori:$("baruKat").value.trim()||"Menu",
+foto:$("baruFoto").value.trim()||"https://images.unsplash.com/"+FOTO[0]+"?w=600&q=80&auto=format&fit=crop",
+habis:false});renderKat();renderMenu();await simpanOnline();admin()}
+async function simpanMenu(id){const m=menu.find(x=>x.id===id);
+m.nama=$("n"+id).value.trim();m.harga=Number($("h"+id).value)||0;
+m.kategori=$("k"+id).value.trim();m.foto=$("f"+id).value.trim();
+renderKat();renderMenu();await simpanOnline()}
+async function toggleHabis(id){const m=menu.find(x=>x.id===id);m.habis=!m.habis;
+renderMenu();await simpanOnline();daftarAdmin()}
+async function hapusMenu(id){if(!confirm("Hapus menu ini?"))return;
+menu=menu.filter(x=>x.id!==id);renderKat();renderMenu();await simpanOnline();daftarAdmin()}
+$("cari").oninput=renderMenu;terapkan();renderKat();renderMenu();muatOnline();
 </script></body></html>
-<style>
-body{background:#f7f1e5!important;color:#1c1710!important;font-family:Georgia,serif!important}
-.box{background:#fffdf8!important;border:1px solid #d8c49a!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(60,40,10,.14)!important;padding:18px!important;margin:14px!important}
-h1,h2,h3{color:#171310!important;letter-spacing:.5px}
-button{background:#171310!important;color:#e8c877!important;border:1px solid #c9a44c!important;border-radius:999px!important;padding:10px 18px!important;font-weight:bold!important}
-input,select,textarea{background:#fff!important;border:1px solid #d8c49a!important;border-radius:12px!important;padding:10px!important}
-img{border-radius:14px!important}
-</style>
-<style>
-*{box-sizing:border-box}
-body{margin:0!important;padding:0 0 40px!important;background:linear-gradient(#f7f1e5,#efe3cd)!important;color:#241b10!important;font-family:Arial,sans-serif!important}
-h1{background:#14100c!important;color:#e8c877!important;font-family:Georgia,serif!important;font-style:normal!important;letter-spacing:4px!important;text-align:center!important;padding:34px 10px 26px!important;margin:0 0 20px!important;border-bottom:4px solid #c9a44c!important;border-radius:0 0 30px 30px!important;box-shadow:0 12px 30px rgba(0,0,0,.25)!important}
-h2,h3{font-family:Georgia,serif!important;font-style:normal!important;color:#3a2a14!important;letter-spacing:2px!important;text-transform:uppercase!important;margin:26px 16px 10px!important;padding-bottom:8px!important;border-bottom:2px solid #c9a44c!important}
-.box{background:#fffdf8!important;border:1px solid #e0cda0!important;border-left:5px solid #c9a44c!important;border-radius:20px!important;box-shadow:0 12px 28px rgba(74,52,16,.14)!important;padding:18px!important;margin:14px!important}
-.box>div{padding:10px 0;border-bottom:1px solid #f0e2c4}
-.box b,.box strong{color:#8a6420!important;font-size:18px}
-p{color:#6b5a3e;line-height:1.5}
-button{background:#171310!important;color:#e8c877!important;border:1px solid #c9a44c!important;border-radius:999px!important;padding:11px 20px!important;font-weight:bold!important;letter-spacing:.5px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
-button:active{transform:scale(.97)}
-input,select,textarea{width:100%;background:#fff!important;border:1px solid #d8c49a!important;border-radius:14px!important;padding:12px!important;margin:6px 0!important;font-size:16px}
-img{width:100%;border-radius:16px!important;box-shadow:0 8px 20px rgba(0,0,0,.15)}
-table{width:100%;border-collapse:collapse;background:#fffdf8;border-radius:16px;overflow:hidden}
-td,th{padding:12px!important;border-bottom:1px solid #eee0c3!important;text-align:left}
-th{background:#171310!important;color:#e8c877!important}
-a{color:#8a6420!important;font-weight:bold}
-hr{border:none;border-top:2px solid #d8c49a;margin:22px 16px}
-</style>
