@@ -28,3 +28,11 @@ ${SET.poin?`<div class="box"><h3>🎁 Poin Member</h3><p>50rb = 1 Poin • 10 Po
 function cekPromo(){let v=document.getElementById('inPromo').value.trim();if(!SET.promo)return alert('Lagi gak ada promo Bos');if(v==SET.promo){PROMO_PAKE=v;saveAll();renderPel();alert('Yeay! Diskon '+SET.diskon+'% aktif!')}else{alert('Kode salah!')}}
 if(IS_ADMIN)renderAdmin();else renderPel();
 </script></body></html>
+<style>
+body{background:#f7f1e5!important;color:#1c1710!important;font-family:Georgia,serif!important}
+.box{background:#fffdf8!important;border:1px solid #d8c49a!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(60,40,10,.14)!important;padding:18px!important;margin:14px!important}
+h1,h2,h3{color:#171310!important;letter-spacing:.5px}
+button{background:#171310!important;color:#e8c877!important;border:1px solid #c9a44c!important;border-radius:999px!important;padding:10px 18px!important;font-weight:bold!important}
+input,select,textarea{background:#fff!important;border:1px solid #d8c49a!important;border-radius:12px!important;padding:10px!important}
+img{border-radius:14px!important}
+</style>
