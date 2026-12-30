@@ -1,49 +1,70 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Import Menu</title>
-<style>body{font-family:system-ui;padding:24px;background:#faf6f0;color:#3b2a1e}
-button{background:#8a5a2b;color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;width:100%}
-#s{white-space:pre-wrap;margin-top:16px;line-height:1.6}</style></head><body>
-<h2>Import Menu Lama ke Supabase</h2>
-<button id="b">Mulai Import</button><div id="s">Siap.</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Kopi dan Resto Noesantara Kesesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#17100b;color:#f3e5cf}
+header{padding:36px 20px 24px;text-align:center;background:radial-gradient(circle at 50% 0,#6b4423,#17100b 72%)}
+h1{margin:0;font-size:31px;color:#e9c46a}.sub{font-style:italic;opacity:.85}
+.bar{position:sticky;top:0;padding:12px;background:#17100bee;z-index:5}
+#cari{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #c9962e;background:#ffffff14;color:#fff;font-size:16px}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding-top:12px;scrollbar-width:none}
+#tabs button{white-space:nowrap;border:1px solid #c9962e;background:transparent;color:#f3e5cf;border-radius:20px;padding:9px 16px}
+#tabs button.aktif{background:linear-gradient(135deg,#c9962e,#e9c46a);color:#241708;font-weight:bold}
+main{max-width:640px;margin:auto;padding:0 14px 110px}
+h2{color:#e9c46a;border-bottom:1px solid #c9962e55;padding-bottom:6px}
+.ket{font-style:italic;opacity:.8;margin-top:-8px}
+.item{display:flex;align-items:center;gap:12px;background:#ffffff0d;border:1px solid #c9962e33;border-radius:16px;padding:13px 14px;margin:10px 0}
+.nama{font-weight:bold}.harga{color:#e9c46a;font-weight:bold;margin-top:3px}
+.qty{margin-left:auto;display:flex;align-items:center;gap:9px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:linear-gradient(135deg,#c9962e,#e9c46a);font-size:18px;font-weight:bold}
+#bar{position:fixed;left:12px;right:12px;bottom:12px;width:calc(100% - 24px);padding:17px;border:0;border-radius:18px;background:#22c55e;color:#fff;font-size:17px;font-weight:bold;display:none;z-index:6}
+footer{text-align:center;padding:10px 18px 30px;line-height:1.9}footer a{color:#e9c46a;font-weight:bold;text-decoration:none}
+</style></head><body>
+<header><h1>☕ Noesantara</h1><p class="sub">Kopi dan Resto Noesantara Kesesi</p></header>
+<div class="bar"><input id="cari" placeholder="🔍 Cari menu..."><div id="tabs"></div></div>
+<main><div id="menu"></div>
+<footer>🎤 Karaoke, hubungi pelayan kami<br>
+<a href="https://instagram.com/kopidanresto_Nusantara">📸 @kopidanresto_Nusantara</a><br>
+<a href="https://wa.me/6288980013785">💬 WA 088980013785</a><br>
+<a href="https://maps.google.com/?q=Kopi+dan+Resto+Noesantara+Kesesi">📍 Lihat di Google Maps</a>
+</footer></main>
+<button id="bar" onclick="kirim()"></button>
 <script>
-const s=document.getElementById('s');
-document.getElementById('b').onclick=async()=>{
-try{
-s.textContent='Membaca admin.html...';
-const adm=await(await fetch('admin.html')).text();
-const url=adm.match(/https:\/\/[a-z0-9]+\.supabase\.co/)[0];
-const key=adm.match(/sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+/)[0];
-const tabel=adm.match(/\.from\(['"](\w+)['"]\)/)[1];
-const db=supabase.createClient(url,key);
-const {data:{session}}=await db.auth.getSession();
-if(!session){s.innerHTML='Belum login. <a href="admin.html">Login di admin dulu</a>, habis itu balik ke halaman ini.';return;}
-s.textContent='Membaca menu lama dari index.html...';
-const idx=await(await fetch('index.html')).text();
-let i=idx.indexOf('DATA'),j=idx.indexOf('{',i),d=0,k=j;
-for(;k<idx.length;k++){if(idx[k]=='{')d++;if(idx[k]=='}'&&--d==0)break;}
-const DATA=new Function('return '+idx.slice(j,k+1))();
-const {data:ada,error:e1}=await db.from(tabel).select('*').limit(1);
-if(e1)throw e1;
-const kolom=ada&&ada[0]?Object.keys(ada[0]):['nama','harga','kategori','deskripsi','foto'];
-const pilih=(...n)=>n.find(x=>kolom.includes(x));
-const cN=pilih('nama','name'),cH=pilih('harga','price'),cK=pilih('kategori','category'),
-cD=pilih('deskripsi','description','catatan','desc'),cF=pilih('foto','image_url','gambar','image');
-const {data:semua}=await db.from(tabel).select(cN);
-const sudah=new Set((semua||[]).map(r=>String(r[cN]).toLowerCase()));
-let rows=[];
-for(const kat in DATA)for(const m of DATA[kat]){
- if(sudah.has(String(m[0]).toLowerCase()))continue;
- sudah.add(String(m[0]).toLowerCase());
- const r={};r[cN]=m[0];if(cH)r[cH]=m[1];if(cK)r[cK]=kat;
- if(cD)r[cD]=m[2]||'';if(cF)r[cF]=m[3]||'';rows.push(r);
-}
-if(!rows.length){s.textContent='Semua menu sudah ada di Supabase, tidak ada yang perlu diimport.';return;}
-s.textContent='Mengimport '+rows.length+' menu...';
-const {error}=await db.from(tabel).insert(rows);
-if(error)throw error;
-s.textContent='✅ Berhasil! '+rows.length+' menu masuk ke Supabase.\n\n'+rows.map(r=>'- '+r[cN]).join('\n');
-}catch(e){s.textContent='❌ Gagal: '+(e.message||e);}
+const WA='6288980013785';
+const DATA={
+"Menu Utama":[["Ayam Pitung",35000],["Ayam Kuda",30000],["Ayam Rempah",33000],["Bebek Pitung",38000],["Bebek Rempah",35000],["Pecak Panggang",13000],["Pecak Wader",25000],["Pecak Belut",25000],["Pecak Telor",13000],["Sop Iga Sapi",35000],["Tongseng Daging",45000],["Ciken Pitung",20000],["Ayhot Rice Bowl",15000],["Kepala Ayam",10000],["Ati Ampela",10000]],
+"Menu Paket":[["Paket Ayam Pitung",45000],["Paket Ayam Kuda",40000],["Paket Ayam Rempah",43000],["Paket Bebek Pitung",48000],["Paket Bebek Rempah",45000],["Paket Pecak Panggang",30000],["Paket Pecak Wader",35000],["Paket Pecak Belut",35000],["Paket Pecak Telor",23000],["Paket Sop Iga Sapi",45000],["Paket Tongseng Daging",55000],["Paket Ciken Pitung",30000],["Paket Ayhot Rice Bowl",20000],["Paket Kepala Ayam",20000],["Paket Ati Ampela",20000]],
+"Menu Pelengkap":[["Nasi",5000],["Tempe Asoy",8000],["Tempe Tanpa Tepung",5000],["Mie Telor Goreng/Rebus",13000],["Mie Goreng/Rebus",9000],["Cah Kangkung",12000],["Cah Tauge",10000],["Sayur Asem",7000]],
+"Kopi":[["Kopi Hitam",5000],["Kopi Lasem",10000],["Kopi Lasem Susu",13000],["Kopi Tahlil",9000],["Kopi Jahe",9000],["Kopi Susu",9000],["Kopi White",8000],["Es Kopi Susu Gula Aren",15000],["Es Kopi Susu Matcha",17000],["Es Kopi Capuchino",10000],["Es Kopi Americano",8000],["Es Kopi Susu",11000],["Es Kopi Hitam",7000]],
+"Ice":[["Es Coklat",10000],["Es Matcha",10000],["Es Susu",9000],["Es Susu Ambyar",13000],["Es Soda Gembira",12000],["Es Sweet Manggo",15000]],
+"Rempah":[["Wedang Rempah",10000],["Wedang Rempah Susu",13000],["Wedang Uwuh",13000],["Wedang Jahe Sereh",8000],["Wedang Jahe Susu",9000],["Wedang Jahe",7000],["Wedang Alang-Alang",8000]],
+"Jus":[["Jus Jambu",10000],["Jus Naga",12000],["Jus Alpukat",15000],["Jus Tomat",9000],["Jus Jeruk",9000],["Choco Lava",11000]],
+"Drink":[["Teh Hot",4000],["Teh Ice",5000],["Lemon Tea Hot",10000],["Lemon Tea Ice",12000],["Teh Tarik Jamine Hot",8000],["Teh Tarik Jamine Ice",10000],["Jeruk Hot",6000],["Jeruk Ice",7000],["Bajigur Hot",8000],["Bajigur Ice",10000],["Sartem Hot",14000],["Sartem Ice",15000]],
+"Cemilan":[["Mix Platter",13000],["Kentang Goreng",12000],["Sosis Goreng",10000],["Nuget",10000],["Dimsum Goreng Keju",18000],["Dimsum Saos Mentai",18000],["Dimsum Ori",17000],["Tahu Bakso",16000],["Ketan Santan Susu",10000],["Ketan Bakar",12000],["Pisang Goreng Cokju",10000],["Pisang Goreng Kristal",12000],["Pisang Bakar",15000],["Roti Bakar Cokju",11000],["Tempe Asoy",8000],["Roti Bakar Pisang",18000],["Cireng",5000]]
 };
+const items=[];for(const k in DATA)DATA[k].forEach(([nama,harga])=>items.push({kat:k,nama,harga}));
+let cart={},katAktif='Semua';
+const rp=n=>'Rp'+n.toLocaleString('id-ID'),$=id=>document.getElementById(id);
+const meja=new URLSearchParams(location.search).get('meja');
+function tabs(){const ks=['Semua',...Object.keys(DATA)];
+$('tabs').innerHTML=ks.map(k=>`<button class="${k===katAktif?'aktif':''}" onclick="pilih('${k}')">${k}</button>`).join('');}
+function pilih(k){katAktif=k;tabs();render();}
+function render(){const q=$('cari').value.toLowerCase();let html='',last='';
+items.forEach((m,i)=>{if(katAktif!=='Semua'&&m.kat!==katAktif)return;
+if(!m.nama.toLowerCase().includes(q))return;
+if(m.kat!==last){last=m.kat;html+=`<h2>${m.kat}</h2>`+(m.kat==='Menu Paket'?'<p class="ket">Menu utama + nasi + tempe + teh panas/es</p>':'');}
+html+=`<div class="item"><div><div class="nama">${m.nama}</div><div class="harga">${rp(m.harga)}</div></div>
+<div class="qty"><button onclick="ubah(${i},-1)">−</button><b>${cart[i]||0}</b><button onclick="ubah(${i},1)">+</button></div></div>`;});
+$('menu').innerHTML=html||'Menu tidak ditemukan.';
+const n=Object.values(cart).reduce((a,b)=>a+b,0);
+const t=Object.entries(cart).reduce((s,[i,j])=>s+items[i].harga*j,0);
+$('bar').style.display=n?'block':'none';
+$('bar').textContent=`🛒 ${n} item • ${rp(t)} • Pesan via WhatsApp`;}
+function ubah(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(!cart[i])delete cart[i];render();}
+function kirim(){const list=Object.entries(cart);if(!list.length)return;
+const t=list.reduce((s,[i,j])=>s+items[i].harga*j,0);
+let teks='Halo Noesantara, saya mau pesan:\n\n'+list.map(([i,j])=>`• ${items[i].nama} x${j} = ${rp(items[i].harga*j)}`).join('\n')
++`\n\nTotal: ${rp(t)}`+(meja?`\nMeja: ${meja}`:'');
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(teks));}
+$('cari').oninput=render;tabs();render();
 </script></body></html>
