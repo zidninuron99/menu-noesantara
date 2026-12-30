@@ -41,7 +41,7 @@ function gambar(){
 }
 function pasang(){
   if($("#kotakTambahan"))return;
-  const judul=$$("h1,h2,h3,div").find(e=>e.children.length===0&&e.textContent.trim()==="Panel Admin");
+  const judul=$$("h1,h2,h3,div").find(e=>e.children.length===0&&e.textContent.trim()==="Admin Menu Noesantara");
   if(!judul)return;
   let root=judul;for(let i=0;i<3&&root.parentElement;i++)root=root.parentElement;
   const kotak=document.createElement("div");kotak.id="kotakTambahan";
