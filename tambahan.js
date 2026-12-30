@@ -74,7 +74,7 @@ new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true}
 pasang();
 })();// Notif Telegram
 (function(){
-  const TOKEN = "9250273052:AAHjzaZ5nrvu2PCcGq7VfwS4Irko_BHn4IE";
+  const TOKEN = "9250273052:AAHXHM_nHyHd3n0dOf3YM3mduDa2c20yztE";
   const CHAT_ID = "-5325971660";
   const fetchAsli = window.fetch;
   window.fetch = async function(...a){
@@ -95,7 +95,7 @@ pasang();
     return hasil;
   };
 })();// Notif Telegram dari tombol WA
-const TG2_TOKEN = "9250273052:AAHjzaZ5nrvu2PCcGq7VfwS4Irko_BHn4IE";
+const TG2_TOKEN = "9250273052:AAHXHM_nHyHd3n0dOf3YM3mduDa2c20yztE";
 const TG2_CHAT = "-5325971660";
 function kirimTG2(teks) {
   try {
@@ -129,7 +129,7 @@ document.addEventListener("click", function (e) {
     } catch (err) {}
   }
 }, true);
-const TG3_TOKEN = " 9250273052:AAHjzaZ5nrvu2PCcGq7VfwS4Irko_BHn4IE";
+const TG3_TOKEN = "9250273052:AAHXHM_nHyHd3n0dOf3YM3mduDa2c20yztE";
 document.addEventListener("click", function (e) {
   const el = e.target.closest("a,button");
   if (!el) return;
