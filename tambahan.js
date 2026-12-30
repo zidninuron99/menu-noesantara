@@ -130,7 +130,7 @@ document.addEventListener("click", function (e) {
   }
 }, true);
 const TG3_TOKEN = "9250273052:AAHXHM_nHyHd3n0dOf3YM3mduDa2c20yztE";
-document.addEventListener("click", function (e) {
+false&&document.addEventListener("click", function (e) {
   const el = e.target.closest("a,button");
   if (!el) return;
   const tulisan = (el.innerText || el.textContent || "");
