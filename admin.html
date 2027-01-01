@@ -31,7 +31,7 @@ const db=supabase.createClient("https://fejltysvlvsgyfctbyjo.supabase.co","sb_pu
 async function login(){
  const{error}=await db.auth.signInWithPassword({email:email.value,password:password.value});
  if(error)return alert(error.message);
- tampil();
+ cekMFA();
 }
 async function tampil(){
  loginBox.style.display="none";formBox.style.display="block";
@@ -69,4 +69,35 @@ b.textContent='✅ Foto kepilih, tinggal Simpan';URL.revokeObjectURL(img.src)};
 img.src=URL.createObjectURL(file)};
 inp.after(b);b.after(f)});
 },1000);
+</script>
+<script>
+async function cekMFA(){
+let{data:aal}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+if(aal.nextLevel=='aal2'&&aal.currentLevel!='aal2')return mintaKode();
+if(aal.nextLevel!='aal2')return daftarMFA();
+tampil();
+}
+async function mintaKode(){
+let{data}=await db.auth.mfa.listFactors();
+let f=data.totp.find(x=>x.status=='verified');
+let code=prompt('Masukkan kode 6 digit dari Authenticator');
+if(!code)return;
+let{error}=await db.auth.mfa.challengeAndVerify({factorId:f.id,code:code.trim()});
+if(error)return alert('Kode salah: '+error.message);
+tampil();
+}
+async function daftarMFA(){
+let{data,error}=await db.auth.mfa.enroll({factorType:'totp',friendlyName:'Admin Noesantara'});
+if(error)return alert(error.message);
+let d=document.createElement('div');
+d.style.cssText='position:fixed;inset:0;background:#fff;color:#000;padding:20px;overflow:auto;z-index:99';
+d.innerHTML='<h3>Pasang Keamanan Ganda</h3><p>1. Salin kunci rahasia ini:</p><p style="word-break:break-all;background:#eee;padding:10px"><b>'+data.totp.secret+'</b></p><p>2. Buka aplikasi Google Authenticator, tambah akun, pilih masukkan kunci penyiapan, tempel kuncinya.</p><p>3. Masukkan kode 6 digit yang muncul:</p><input id="kodeMFA" type="number" placeholder="123456" style="width:100%;padding:12px;font-size:20px"><button id="btnMFA" style="width:100%;padding:14px;margin-top:10px;background:#16a34a;color:#fff;border:0;border-radius:10px;font-weight:bold">Aktifkan</button>';
+document.body.appendChild(d);
+document.getElementById('btnMFA').onclick=async()=>{
+let code=document.getElementById('kodeMFA').value.trim();
+let{error}=await db.auth.mfa.challengeAndVerify({factorId:data.id,code});
+if(error)return alert('Kode salah: '+error.message);
+d.remove();alert('✅ Keamanan ganda aktif');tampil();
+};
+}
 </script>
