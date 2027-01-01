@@ -48,4 +48,25 @@ async function simpan(){
 async function hapus(id){await db.from("menu_items").delete().eq("id",id);tampil();}
 async function logout(){await db.auth.signOut();location.reload();}
 db.auth.getSession().then(({data})=>{if(data.session)tampil();});
-</script><script src="tambahan.js"></script></body></html>
+</script><script src="tambahan.js"></script></body></html><script>
+setInterval(()=>{
+document.querySelectorAll('input').forEach(inp=>{
+let t=((inp.placeholder||'')+(inp.id||'')+(inp.name||'')).toLowerCase();
+if(!/foto|gambar|image|link|url/.test(t)||inp.dataset.up)return;
+inp.dataset.up=1;
+let b=document.createElement('button');b.type='button';b.textContent='📷 Upload Foto dari Galeri';
+b.style.cssText='display:block;width:100%;padding:12px;margin:8px 0;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:bold';
+let f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';
+b.onclick=()=>f.click();
+f.onchange=()=>{let file=f.files[0];if(!file)return;let img=new Image();
+img.onload=()=>{let s=Math.min(1,800/Math.max(img.width,img.height));
+let c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+inp.value=c.toDataURL('image/jpeg',0.82);
+inp.dispatchEvent(new Event('input',{bubbles:true}));
+inp.dispatchEvent(new Event('change',{bubbles:true}));
+b.textContent='✅ Foto kepilih, tinggal Simpan';URL.revokeObjectURL(img.src)};
+img.src=URL.createObjectURL(file)};
+inp.after(b);b.after(f)});
+},1000);
+</script>
