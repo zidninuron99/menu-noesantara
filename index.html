@@ -231,7 +231,7 @@ localStorage.setItem("noes_last",kode);await simpanOnline();renderMenu();
 const teks="Halo "+setting.nama+", pesanan "+kode+"\nSaya "+nama+" (Meja "+(meja||"-")+", "+tipe+")\n"+
 pesananku.map(i=>"- "+i.nama+" x"+i.jumlah+" = "+rp(i.harga*i.jumlah)).join("\n")+
 "\nTotal: "+rp(tot)+(alamat?"\nAlamat: "+alamat:"")+(cat?"\nCatatan: "+cat:"");
-try{await fetch(supabaseUrl+"/functions/v1/clever-endpoint",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({teks:teks})})}catch(e){}
+try{await fetch(supabaseUrl+"/functions/v1/clever-endpoint",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({teks:teks})})}catch(e){};location.href="https://wa.me/"+setting.wa+"?text="+encodeURIComponent(teks)
 function formWA(jenis){tampil("<h2>"+(jenis==="karaoke"?"🎤 Karaoke":"📅 Reservasi")+"</h2>"+
 "<label>Nama</label><input id='fnama'><label>Tanggal & jam</label><input id='fwaktu'>"+
 "<label>Jumlah orang</label><input id='forang' inputmode='numeric'>"+
