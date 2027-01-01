@@ -424,4 +424,69 @@ renderMenu();await simpanOnline();daftarAdmin()}
 async function hapusMenu(id){if(!confirm("Hapus menu ini?"))return;
 menu=menu.filter(x=>x.id!==id);renderKat();renderMenu();await simpanOnline();daftarAdmin()}
 $("cari").oninput=renderMenu;terapkan();renderKat();renderMenu();muatOnline();
+</script><script>
+// === FOTO OTOMATIS + UPLOAD FOTO ===
+const FOTO_MAP=[
+["kopi","photo-1495474472287-4d71bcdd2085"],["americano","photo-1509042239860-f550ce710b93"],
+["matcha","photo-1556679343-c7306c1976bc"],["teh","photo-1556679343-c7306c1976bc"],
+["jus","photo-1544145945-f90425340c7e"],["jeruk","photo-1544145945-f90425340c7e"],
+["soda","photo-1544145945-f90425340c7e"],["susu","photo-1556679343-c7306c1976bc"],
+["coklat","photo-1484723091739-30a097e8f929"],["choco","photo-1484723091739-30a097e8f929"],
+["wedang","photo-1556679343-c7306c1976bc"],["jahe","photo-1556679343-c7306c1976bc"],
+["bajigur","photo-1556679343-c7306c1976bc"],["sartem","photo-1556679343-c7306c1976bc"],
+["sop","photo-1547592180-85f173990554"],["tongseng","photo-1547592180-85f173990554"],
+["rice bowl","photo-1512058564366-18510be2db19"],["nasi","photo-1512058564366-18510be2db19"],
+["mie","photo-1546069901-ba9599a7e63c"],["kangkung","photo-1546069901-ba9599a7e63c"],
+["tauge","photo-1546069901-ba9599a7e63c"],["sayur","photo-1540189549336-e6e99c629fe0"],
+["tempe","photo-1540189549336-e6e99c629fe0"],["pecak","photo-1555939594-58d7cb561ad1"],
+["bebek","photo-1555939594-58d7cb561ad1"],["ayam","photo-1555939594-58d7cb561ad1"],
+["ciken","photo-1567620905732-2d1ec7ab7445"],["kepala","photo-1555939594-58d7cb561ad1"],
+["ati","photo-1555939594-58d7cb561ad1"],["kentang","photo-1571091718767-18b5b1457add"],
+["sosis","photo-1550547660-d9450f859349"],["nuget","photo-1567620905732-2d1ec7ab7445"],
+["dimsum","photo-1546069901-ba9599a7e63c"],["tahu","photo-1540189549336-e6e99c629fe0"],
+["ketan","photo-1484723091739-30a097e8f929"],["pisang","photo-1484723091739-30a097e8f929"],
+["roti","photo-1484723091739-30a097e8f929"],["cireng","photo-1567620905732-2d1ec7ab7445"],
+["mix platter","photo-1504674900247-0877df9cc836"]];
+function fotoUsulan(m){const n=m.nama.toLowerCase();
+for(const [k,id] of FOTO_MAP)if(n.includes(k))
+return "https://images.unsplash.com/"+id+"?w=600&q=80&auto=format&fit=crop";
+return m.foto}
+function pratinjauFoto(){
+tampil("<h2>📸 Pratinjau Foto Otomatis</h2><p>Centang yang cocok saja. Yang tidak dicentang tidak berubah.</p>"+
+menu.map(m=>"<div class='baris'><span><input type='checkbox' class='pilihFoto' value='"+m.id+"' checked> "+m.nama+"</span>"+
+"<img src='"+fotoUsulan(m)+"' style='width:74px;height:52px;object-fit:cover;border-radius:9px'></div>").join("")+
+"<br><button class='utama emas' onclick='simpanFotoAuto()'>💾 Simpan Foto Tercentang</button>")}
+async function simpanFotoAuto(){
+document.querySelectorAll(".pilihFoto:checked").forEach(c=>{
+const m=menu.find(x=>x.id==c.value);if(m)m.foto=fotoUsulan(m)});
+renderMenu();await simpanOnline();tutup();
+if(typeof daftarAdmin==="function"&&document.getElementById("daftarAdmin"))daftarAdmin();
+toast("Foto tersimpan")}
+function kompresFoto(file,cb){const img=new Image(),url=URL.createObjectURL(file);
+img.onload=()=>{const s=Math.min(1,600/img.width),cv=document.createElement("canvas");
+cv.width=img.width*s;cv.height=img.height*s;
+cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+URL.revokeObjectURL(url);cb(cv.toDataURL("image/jpeg",0.72))};
+img.src=url}
+function pasangUpload(){
+const cari=document.getElementById("cariAdmin");
+if(cari&&!document.getElementById("btnFotoAuto")){
+const b=document.createElement("button");b.id="btnFotoAuto";b.className="utama emas";
+b.textContent="📸 Isi Foto Otomatis (pratinjau dulu)";
+b.onclick=pratinjauFoto;cari.parentNode.insertBefore(b,cari);
+const br=document.createElement("br");cari.parentNode.insertBefore(br,cari)}
+document.querySelectorAll("input[id^='f']").forEach(inp=>{
+const id=inp.id.slice(1);if(!/^\d+$/.test(id)||inp.dataset.up)return;inp.dataset.up=1;
+const up=document.createElement("input");up.type="file";up.accept="image/*";
+up.onchange=()=>{if(!up.files[0])return;kompresFoto(up.files[0],async d=>{
+const m=menu.find(x=>x.id==id);if(!m)return;m.foto=d;inp.value=d;
+renderMenu();await simpanOnline();toast("Foto "+m.nama+" terupload")})};
+inp.parentNode.insertBefore(up,inp.nextSibling)});
+const bf=document.getElementById("baruFoto");
+if(bf&&!bf.dataset.up){bf.dataset.up=1;
+const up=document.createElement("input");up.type="file";up.accept="image/*";
+up.onchange=()=>{if(up.files[0])kompresFoto(up.files[0],d=>{bf.value=d;toast("Foto siap, tap Tambah Menu")})};
+bf.parentNode.insertBefore(up,bf.nextSibling)}}
+new MutationObserver(pasangUpload).observe(document.body,{childList:true,subtree:true});
+pasangUpload();
 </script></body></html>
