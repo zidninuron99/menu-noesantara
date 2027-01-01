@@ -99,6 +99,4 @@ let{error}=await db.auth.mfa.challengeAndVerify({factorId:data.id,code});
 if(error)return alert('Kode salah: '+error.message);
 d.remove();alert('✅ Keamanan ganda aktif');tampil();
 };
-}db.auth.onAuthStateChange(async(e)=>{if(e==='PASSWORD_RECOVERY'){let p=prompt('Bikin kata sandi baru, minimal 6 huruf');if(p){let {error}=await db.auth.updateUser({password:p});alert(error?error.message:'Kata sandi berhasil diganti');await db.auth.signOut();location.href='admin.html';}}});
-</script>
-db.auth.onAuthStateChange(async(e)=>{if(e==='PASSWORD_RECOVERY'){let p=prompt('Bikin kata sandi baru, minimal 6 huruf');if(p){let {error}=await db.auth.updateUser({password:p});alert(error?error.message:'Kata sandi berhasil diganti');await db.auth.signOut();location.href='admin.html';}}});
+}</script>
