@@ -113,7 +113,7 @@ const stokOf=m=>(m.stok===undefined||m.stok===null||m.stok==="")?-1:Number(m.sto
 const menuHabis=m=>m.habis||stokOf(m)===0;
 async function muatOnline(){try{const r=await fetch(API);if(!r.ok)return;
 const j=await r.json();const data=JSON.parse(j.fields.data.stringValue);
-if(data.menu)menu=data.menu;if(data.setting)setting=Object.assign({},setting,data.setting);
+if(data.menu&&data.menu.length)menu=data.menu;if(data.setting)setting=Object.assign({},setting,data.setting);
 if(data.orders)orders=data.orders;terapkan();renderKat();renderMenu()}catch(e){}}
 async function simpanOnline(){try{
 const payload={menu:menu,setting:setting,orders:orders};
