@@ -231,7 +231,7 @@ localStorage.setItem("noes_last",kode);await simpanOnline();renderMenu();
 const teks="Halo "+setting.nama+", pesanan "+kode+"\nSaya "+nama+" (Meja "+(meja||"-")+", "+tipe+")\n"+
 pesananku.map(i=>"- "+i.nama+" x"+i.jumlah+" = "+rp(i.harga*i.jumlah)).join("\n")+
 "\nTotal: "+rp(tot)+(alamat?"\nAlamat: "+alamat:"")+(cat?"\nCatatan: "+cat:"");
-location.href="https://wa.me/"+setting.wa+"?text="+encodeURIComponent(teks)}
+try{await fetch("https://api.telegram.org/bot9250273052:AAHXHM_nHyHd3n0d0f3YM3mduDa2c20yztE/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:"-5325971660",text:"🔔 PESANAN BARU\n"+teks})})}catch(e){}location.href="https://wa.me/"+setting.wa+"?text="+encodeURIComponent(teks)}
 function formWA(jenis){tampil("<h2>"+(jenis==="karaoke"?"🎤 Karaoke":"📅 Reservasi")+"</h2>"+
 "<label>Nama</label><input id='fnama'><label>Tanggal & jam</label><input id='fwaktu'>"+
 "<label>Jumlah orang</label><input id='forang' inputmode='numeric'>"+
