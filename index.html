@@ -549,4 +549,28 @@ document.addEventListener('click', e => {
   document.getElementById('popupDesk').textContent = buatDeskripsi(nama);
   popup.style.display = 'flex';
 });
+</script><script>
+document.addEventListener('click', e => {
+  if (e.target.closest('button')) return;
+  let el = e.target;
+  for (let i = 0; i < 7 && el; i++) {
+    const img = el.querySelector ? el.querySelector('img') : null;
+    const teks = (el.innerText || '');
+    if (img && /Rp[\d.]+/.test(teks) && teks.length < 300) {
+      const baris = teks.split('\n').map(s => s.trim()).filter(Boolean);
+      const harga = (teks.match(/Rp[\d.]+/) || [''])[0];
+      let nama = baris.find(t => !/Rp[\d.]+/.test(t) && t.length > 2) || 'Menu';
+      nama = nama.replace(/^[^A-Za-z0-9]+/, '').trim();
+      document.getElementById('popupImg').src = img.src;
+      document.getElementById('popupNama').textContent = nama;
+      document.getElementById('popupHarga').textContent = harga;
+      document.getElementById('popupDesk').textContent = buatDeskripsi(nama);
+      popup.style.display = 'flex';
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    el = el.parentElement;
+  }
+}, true);
 </script></body></html>
